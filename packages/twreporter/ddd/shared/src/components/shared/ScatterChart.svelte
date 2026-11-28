@@ -368,6 +368,10 @@
     fill: none;
     pointer-events: none;
   }
+  .trend-line {
+    stroke-width: 1.5;
+    stroke: var(--neutral-gray-700);
+  }
   text {
     fill: var(--neutral-gray-700);
     transition: opacity 150ms ease;
