@@ -353,7 +353,7 @@
     margin: 0;
     color: var(--neutral-gray-600);
     font-size: var(--text-xs);
-    line-height: 1.3;
+    line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     letter-spacing: 0.01em;

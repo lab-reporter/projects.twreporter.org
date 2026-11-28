@@ -24,6 +24,17 @@
     ),
   )
   let legendWidth = $state(0)
+  let legendElement = $state<HTMLUListElement>()
+  let touchedItem = $state<string>()
+  function toggleItem(label: string) {
+    touchedItem = touchedItem === label ? undefined : label
+    onhover?.(touchedItem)
+  }
+  function clearTouch() {
+    if (touchedItem === undefined) return
+    touchedItem = undefined
+    onhover?.(undefined)
+  }
   let itemWidth = $state(0)
   const columns = $derived(
     Math.max(
@@ -70,8 +81,16 @@
   }
 </script>
 
+<svelte:window
+  onpointerdown={(event) => {
+    if (event.target instanceof Node && !legendElement?.contains(event.target))
+      clearTouch()
+  }}
+/>
+
 <ul
   class="legend"
+  bind:this={legendElement}
   bind:clientWidth={legendWidth}
   use:measureItems
   style:--legend-columns={balancedColumns * 2}
@@ -86,6 +105,20 @@
 >
   {#each visibleItems as item, index (item.label)}
     <li
+      role={onhover ? 'button' : undefined}
+      tabindex={onhover ? 0 : undefined}
+      aria-pressed={onhover ? touchedItem === item.label : undefined}
+      onclick={() => {
+        if (onhover) toggleItem(item.label)
+      }}
+      onkeydown={(event) => {
+        if (!onhover) return
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          toggleItem(item.label)
+        }
+        if (event.key === 'Escape') clearTouch()
+      }}
       style:--legend-row={placements[index]?.row}
       style:--legend-column={placements[index]?.column}
       style:opacity={active !== undefined &&
@@ -97,8 +130,10 @@
       onpointerenter={(event) => {
         if (event.pointerType !== 'touch') onhover?.(item.label)
       }}
-      onpointerleave={() => onhover?.(undefined)}
-      onpointercancel={() => onhover?.(undefined)}
+      onpointerleave={(event) => {
+        if (event.pointerType !== 'touch') onhover?.(touchedItem)
+      }}
+      onpointercancel={clearTouch}
     >
       <span style:background-color={item.color}></span>
       {#if children}

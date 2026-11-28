@@ -412,7 +412,7 @@
   }
 
   function hoverBar(
-    event: PointerEvent,
+    event: { clientX: number; clientY: number; pointerType?: string },
     bar: BarChartBar,
     group: { label?: string; bars: readonly BarChartBar[] },
   ) {
@@ -451,7 +451,11 @@
   }
 </script>
 
-<svelte:window onscrollcapture={hideTooltip} onresize={hideTooltip} />
+<svelte:window
+  onscrollcapture={hideTooltip}
+  onresize={hideTooltip}
+  onpointerdown={hideTooltip}
+/>
 
 {#if bars.length}
   <div
@@ -579,10 +583,35 @@
                 {@const visibleLength = Math.max(0, length - before - after)}
                 {@const center = bar.offset + band / 2}
                 <g
-                  role="group"
+                  role="button"
+                  tabindex="0"
+                  aria-label={`${group.label ?? bar.label ?? ''} ${bar.series} ${formatValue(bar.value)}`}
+                  onclick={(event) =>
+                    hoverBar(
+                      { clientX: event.clientX, clientY: event.clientY },
+                      bar,
+                      group,
+                    )}
+                  onkeydown={(event) => {
+                    if (event.key === 'Escape') hideTooltip()
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      const bounds = event.currentTarget.getBoundingClientRect()
+                      hoverBar(
+                        {
+                          clientX: bounds.x + bounds.width / 2,
+                          clientY: bounds.y + bounds.height / 2,
+                        },
+                        bar,
+                        group,
+                      )
+                    }
+                  }}
                   onpointerenter={(event) => hoverBar(event, bar, group)}
                   onpointermove={(event) => hoverBar(event, bar, group)}
-                  onpointerleave={hideTooltip}
+                  onpointerleave={(event) => {
+                    if (event.pointerType !== 'touch') hideTooltip()
+                  }}
                   onpointercancel={hideTooltip}
                 >
                   <rect

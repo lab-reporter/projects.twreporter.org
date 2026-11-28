@@ -192,7 +192,7 @@
   }
   @container (width < 600px) {
     .map-frame {
-      flex: none;
+      flex: 1 1 auto;
       width: 100%;
     }
     .comparison-tooltip :global(.tooltip-rows) {
