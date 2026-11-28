@@ -534,10 +534,7 @@
     color: var(--neutral-gray-800);
   }
   .single-map-heading {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 2;
+    flex-shrink: 0;
     width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 350px) minmax(0, 1fr);
@@ -632,6 +629,8 @@
     paint-order: stroke fill;
   }
   .turnout {
+    -webkit-text-stroke: 3px var(--neutral-gray-100);
+    paint-order: stroke fill;
     position: absolute;
     bottom: 8px;
     right: 8px;
