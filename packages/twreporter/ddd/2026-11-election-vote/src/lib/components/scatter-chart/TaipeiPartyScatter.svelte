@@ -98,6 +98,7 @@
             hoverFocusXAxis={entry.hoverFocusXAxis}
             hoverFocusYAxis={entry.hoverFocusYAxis}
             pointRadius={entry.pointRadius}
+            pointOpacity={entry.pointOpacity}
             xTickCount={entry.xTickCount}
             yLabelHorizontalTexts={entry.yLabelHorizontalTexts}
             yTickCount={entry.yTickCount}

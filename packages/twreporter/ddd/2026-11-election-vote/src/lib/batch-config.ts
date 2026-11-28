@@ -56,6 +56,7 @@ export type GraphicDefaults = Pick<
   xAxisFontSize?: number
   yAxisFontSize?: number
   pointRadius?: number
+  pointOpacity?: number
   xTickCount?: number
   mobileXTickCount?: number
   mobileYTickCount?: number
@@ -116,6 +117,7 @@ type GraphicDefinition = Pick<GraphicDefaults, 'title'> &
     xAxisFontSize?: number
     yAxisFontSize?: number
     pointRadius?: number
+    pointOpacity?: number
     xTickCount?: number
     mobileXTickCount?: number
     mobileYTickCount?: number
@@ -445,6 +447,15 @@ function graphicConfig(defaults: GraphicDefaults) {
               .max(20)
               .default(defaults.pointRadius)
               .meta({ title: '圓點半徑（px）' }),
+            pointOpacity: z
+              .number()
+              .min(0)
+              .max(1)
+              .default(defaults.pointOpacity ?? 0.8)
+              .meta({
+                title: '圓點透明度',
+                description: '0 為透明，1 為完全不透明。',
+              }),
             xTickCount: z
               .number()
               .int()
@@ -545,6 +556,7 @@ function graphicConfig(defaults: GraphicDefaults) {
         ...(defaults.pointRadius !== undefined
           ? [
               'pointRadius',
+              'pointOpacity',
               'xTickCount',
               'yLabelHorizontalTexts',
               'yTickCount',
@@ -663,6 +675,7 @@ export function defineElectionBatch({
         xAxisFontSize,
         yAxisFontSize,
         pointRadius,
+        pointOpacity = 0.8,
         xTickCount,
         mobileXTickCount,
         mobileYTickCount,
@@ -727,6 +740,7 @@ export function defineElectionBatch({
         ...(pointRadius !== undefined
           ? {
               pointRadius,
+              pointOpacity,
               xTickCount,
               xMin,
               showTrendLine,

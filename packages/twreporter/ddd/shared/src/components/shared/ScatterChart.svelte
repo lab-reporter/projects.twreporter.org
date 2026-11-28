@@ -22,6 +22,7 @@
     hoverFocusXAxis = true,
     hoverFocusYAxis = true,
     pointRadius = 4,
+    pointOpacity = 0.8,
     showTrendLine = false,
     xLabel,
     yLabel,
@@ -47,6 +48,7 @@
     hoverFocusYAxis?: boolean
     showTrendLine?: boolean
     pointRadius?: number
+    pointOpacity?: number
     xLabel?: string
     yLabel?: string
     yLabelHorizontalTexts?: readonly string[]
@@ -268,6 +270,7 @@
               cy={yScale(point.y)}
               r={hovered === point ? pointRadius + 1 : pointRadius}
               fill={color(point.series)}
+              fill-opacity={pointOpacity}
             />
           </g>
         {/each}
