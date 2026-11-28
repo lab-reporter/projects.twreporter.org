@@ -175,6 +175,7 @@
         (a, b) => b.count - a.count || b.candidate.得票數 - a.candidate.得票數,
       )
       .map(({ candidate, count }) => ({
+        party: resolvePartyColor(candidate.政黨).label,
         label: candidate.姓名.trim(),
         mobilizationRate: candidate.催票率.text,
         count: districtResults ? count : null,
@@ -337,38 +338,78 @@
   </div>
 {/snippet}
 
+{#snippet gradientLegend()}
+  <div
+    class="gradient-legend"
+    aria-label={`兩黨催票率差：左為國民黨勝出，右為民進黨勝出；中央為0，兩端為${comparisonMax}個百分點以上`}
+  >
+    <div class="gradient-labels">
+      <span
+        >{!previous
+          ? (rankedCandidates.find((item) => item.party === '中國國民黨')
+              ?.label ?? '國民黨')
+          : '國民黨'}勝出</span
+      >
+      <span class="gradient-title">催票率差異（百分點）</span>
+      <span
+        >{!previous
+          ? (rankedCandidates.find((item) => item.party === '民主進步黨')
+              ?.label ?? '民進黨')
+          : '民進黨'}勝出</span
+      >
+    </div>
+    <div class="gradient-scale">
+      <div class="gradient-bar" aria-hidden="true"></div>
+      <div class="gradient-ticks">
+        {#each [comparisonMax, comparisonMax / 2, 0, comparisonMax / 2, comparisonMax] as tick, index}
+          <span style:left="{index * 25}%"
+            >{index === 0 || index === 4 ? `>${tick}` : tick}</span
+          >
+        {/each}
+      </div>
+    </div>
+    {#if areaColors.has(noLeader)}
+      <div class="gradient-neutral">
+        <span style:background="var({noLeader})"></span>未分出領先者
+      </div>
+    {/if}
+  </div>
+{/snippet}
+
 <div class="city-maps" bind:clientWidth={containerWidth}>
-  {#if !previous || results.data || historicalQuery.data}
+  {#if !previous}
+    <div class="single-map-heading">
+      {#each majorParties as party, index}
+        {@const candidate = rankedCandidates.find(
+          (item) => item.party === party,
+        )}
+        {#if index === 1}
+          <div class="single-gradient-legend">{@render gradientLegend()}</div>
+        {/if}
+        <div class="single-candidate" class:dpp={index === 1}>
+          {#if candidate}
+            <span>{candidate.mobilizationRate}%</span>
+            <span
+              >{candidate.count === null
+                ? '—'
+                : focus
+                  ? `${formatNumber(candidate.count)}票`
+                  : `${candidate.count}區`}</span
+            >
+          {:else}
+            <span>{shortPartyName(party)}：—</span>
+          {/if}
+        </div>
+      {/each}
+    </div>
+  {/if}
+  {#if previous && (results.data || historicalQuery.data)}
     <div class="legend-container" class:ranked={!previous}>
       {#if !previous && focus}
         <p class="district-name">{focus.properties.name}</p>
       {/if}
       {#if previous && comparisonGradient}
-        <div
-          class="gradient-legend"
-          aria-label={`兩黨催票率差：左為國民黨勝出，右為民進黨勝出；中央為0，兩端為${comparisonMax}個百分點以上`}
-        >
-          <div class="gradient-labels">
-            <span>國民黨勝出</span>
-            <span class="gradient-title">催票率差異（百分點）</span>
-            <span>民進黨勝出</span>
-          </div>
-          <div class="gradient-scale">
-            <div class="gradient-bar" aria-hidden="true"></div>
-            <div class="gradient-ticks">
-              {#each [comparisonMax, comparisonMax / 2, 0, comparisonMax / 2, comparisonMax] as tick, index}
-                <span style:left="{index * 25}%"
-                  >{index === 0 || index === 4 ? `>${tick}` : tick}</span
-                >
-              {/each}
-            </div>
-          </div>
-          {#if areaColors.has(noLeader)}
-            <div class="gradient-neutral">
-              <span style:background="var({noLeader})"></span>未分出領先者
-            </div>
-          {/if}
-        </div>
+        {@render gradientLegend()}
       {:else}
         <Legend
           align="center"
@@ -491,6 +532,58 @@
     min-width: 0;
     font-size: var(--text-xs);
     color: var(--neutral-gray-800);
+  }
+  .single-map-heading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 350px) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--neutral-gray-800);
+    -webkit-text-stroke: 3px var(--neutral-gray-100);
+    paint-order: stroke fill;
+    pointer-events: none;
+  }
+  .single-candidate {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding-top: 16px;
+    line-height: 16px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .single-candidate.dpp {
+    justify-content: flex-start;
+  }
+  .single-candidate > span + span {
+    padding-left: 6px;
+    border-left: 1px solid var(--neutral-gray-300);
+  }
+  @media (max-width: 580px) {
+    .single-map-heading {
+      grid-template-columns: max-content minmax(0, 1fr) max-content;
+      gap: 6px;
+    }
+    .single-candidate {
+      font-size: 10px;
+      gap: 3px;
+      padding-top: 34px;
+    }
+    .single-gradient-legend .gradient-labels {
+      flex-wrap: wrap;
+      font-size: 10px;
+    }
+    .single-gradient-legend .gradient-title {
+      order: -1;
+      width: 100%;
+    }
   }
   .legend-container :global(.legend) {
     margin: 0;

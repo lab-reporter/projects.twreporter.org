@@ -103,14 +103,9 @@
         key: districtCode,
         geometry,
         label: `查看${name}村里`,
-        fill:
-          counterpart && !comparisonGradient
-            ? `var(${areaColor(results.data?.get(districtCode))})`
-            : areaFill(
-                results.data?.get(districtCode),
-                Boolean(counterpart),
-                comparisonMax,
-              ),
+        fill: !comparisonGradient
+          ? `var(${areaColor(results.data?.get(districtCode))})`
+          : areaFill(results.data?.get(districtCode), true, comparisonMax),
       }),
     )}
     details={districtVillages.map(
@@ -118,14 +113,9 @@
         key: villageCode,
         geometry,
         label: `查看${name ?? villageCode}得票`,
-        fill:
-          counterpart && !comparisonGradient
-            ? `var(${areaColor(results.data?.get(villageCode))})`
-            : areaFill(
-                results.data?.get(villageCode),
-                Boolean(counterpart),
-                comparisonMax,
-              ),
+        fill: !comparisonGradient
+          ? `var(${areaColor(results.data?.get(villageCode))})`
+          : areaFill(results.data?.get(villageCode), true, comparisonMax),
       }),
     )}
     containTooltip={counterpart !== undefined}
