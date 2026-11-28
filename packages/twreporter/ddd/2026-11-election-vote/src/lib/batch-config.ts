@@ -52,7 +52,7 @@ export type GraphicDefaults = Pick<
   sortOrder?: 'original' | 'ascending' | 'descending'
   sortBy?: string
   showTotals?: boolean
-  valuePosition?: 'left' | 'center' | 'outside'
+  valuePosition?: 'left' | 'center' | 'outside' | 'stretch'
   xAxisFontSize?: number
   yAxisFontSize?: number
   pointRadius?: number
@@ -112,7 +112,7 @@ type GraphicDefinition = Pick<GraphicDefaults, 'title'> &
     sortOrder?: 'original' | 'ascending' | 'descending'
     sortBy?: string
     showTotals?: boolean
-    valuePosition?: 'left' | 'center' | 'outside'
+    valuePosition?: 'left' | 'center' | 'outside' | 'stretch'
     xAxisFontSize?: number
     yAxisFontSize?: number
     pointRadius?: number

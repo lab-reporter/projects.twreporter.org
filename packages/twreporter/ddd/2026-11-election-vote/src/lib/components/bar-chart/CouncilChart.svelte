@@ -62,6 +62,15 @@
   const history = $derived(
     kind === 'party' ? partyHistory : kind === 'age' ? ageHistory : sexHistory,
   )
+  const partyLegendOrder = $derived(
+    [...parties]
+      .sort(
+        (a, b) =>
+          (partyHistory.data?.[0]?.[b.column] ?? 0) -
+          (partyHistory.data?.[0]?.[a.column] ?? 0),
+      )
+      .map(({ series }) => series),
+  )
   const groups = $derived(
     kind === 'party'
       ? (partyHistory.data ?? []).map((row) => ({
@@ -75,7 +84,12 @@
               value: row[party.column],
               valueLabel: `${row[party.column]}`,
             }))
-            .sort((a, b) => b.value - a.value),
+            .sort(
+              (a, b) =>
+                b.value - a.value ||
+                partyLegendOrder.indexOf(a.series) -
+                  partyLegendOrder.indexOf(b.series),
+            ),
         }))
       : kind === 'age'
         ? (ageHistory.data ?? []).map((row) => ({
@@ -83,6 +97,12 @@
             bars: ages.map((age) => ({
               series: age.series,
               value: row[age.column],
+              valuePosition:
+                age.series === '未滿40歲'
+                  ? ('left' as const)
+                  : age.series === '60歲以上'
+                    ? ('right' as const)
+                    : ('center' as const),
             })),
           }))
         : (sexHistory.data ?? []).map((row) => ({
@@ -122,6 +142,11 @@
     <div class="chart-container" class:party={kind === 'party'}>
       <BarChart
         {...barChartOptions(entry)}
+        valuePosition={kind === 'party'
+          ? 'left'
+          : kind === 'sex'
+            ? (entry.valuePosition ?? 'stretch')
+            : entry.valuePosition}
         valueTopN={kind === 'party' ? 3 : undefined}
         {groups}
         {colors}

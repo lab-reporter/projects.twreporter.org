@@ -76,11 +76,11 @@ export const barChartGroupGapSchema = z.number().nonnegative().meta({
   description: '一般／分組圖各組之間的額外間距；堆疊圖不使用此設定。',
 })
 export const barChartValuePositionSchema = z
-  .enum(['left', 'center', 'outside'])
+  .enum(['left', 'center', 'outside', 'stretch'])
   .optional()
   .meta({
     title: '數值位置',
-    'ui:enumNames': ['靠左', '置中', '外側'],
+    'ui:enumNames': ['靠左', '置中', '外側', '兩端對齊（中間置中）'],
     description: '留空時，堆疊圖置中，一般／分組圖放在外側。',
   })
 export const barChartShowValuesSchema = z
@@ -115,10 +115,11 @@ export type BarChartBar = {
   series: string
   value: number
   valueLabel?: string
+  valuePosition?: 'left' | 'right' | 'center' | 'outside'
   outsideValueLabel?: string
   valueLabels?: readonly {
     text: string
-    position: 'left' | 'center' | 'outside'
+    position: 'left' | 'right' | 'center' | 'outside'
   }[]
   label?: string
 }
@@ -152,7 +153,7 @@ export type BarChartProps = {
   valueSeries?: readonly string[]
   valueTopN?: number
   showTotals?: boolean
-  valuePosition?: 'left' | 'center' | 'outside'
+  valuePosition?: 'left' | 'center' | 'outside' | 'stretch'
   xAxisFontSize?: number
   yAxisFontSize?: number
   mobileXTickCount?: number

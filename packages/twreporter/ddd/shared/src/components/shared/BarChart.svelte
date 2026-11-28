@@ -134,7 +134,7 @@
       bar.valueLabels ?? [
         {
           text: bar.valueLabel ?? formatValue(bar.value),
-          position: labelPosition,
+          position: bar.valuePosition ?? labelPosition,
         },
         ...(bar.outsideValueLabel && labelPosition !== 'outside'
           ? [{ text: bar.outsideValueLabel, position: 'outside' as const }]
@@ -238,9 +238,7 @@
   )
   const categoryEdgeGutter = $derived(
     horizontal && (hasGroupLabels || hasBarLabels || showValues)
-      ? Math.ceil(
-          Math.max(yAxisFontSize ?? themeFontSize, themeFontSize) * 0.5,
-        )
+      ? Math.ceil(Math.max(yAxisFontSize ?? themeFontSize, themeFontSize) * 0.5)
       : 0,
   )
   const topGutter = $derived(
@@ -759,7 +757,19 @@
                   {@const visibleLength = Math.max(0, length - before - after)}
                   {@const center = bar.offset + band / 2}
                   {#each labelsFor(bar) as valueLabel}
-                    {@const position = valueLabel.position}
+                    {@const position =
+                      valueLabel.position === 'stretch'
+                        ? !stacked
+                          ? 'center'
+                          : bar === group.bars.find((item) => item.value !== 0)
+                            ? 'left'
+                            : bar ===
+                                [...group.bars]
+                                  .reverse()
+                                  .find((item) => item.value !== 0)
+                              ? 'right'
+                              : 'center'
+                        : valueLabel.position}
                     {#if showValues && ((valueTopN !== undefined ? [...group.bars]
                             .sort((a, b) => b.value - a.value)
                             .slice(0, valueTopN)
@@ -779,10 +789,14 @@
                             ? bar.end + (bar.value < 0 ? -6 : 6)
                             : position === 'left'
                               ? start + inset + 8
-                              : (bar.start + bar.end) / 2
+                              : position === 'right'
+                                ? start + inset + visibleLength - 8
+                                : (bar.start + bar.end) / 2
                           : position === 'left'
                             ? bar.offset + 4
-                            : center}
+                            : position === 'right'
+                              ? bar.offset + band - 4
+                              : center}
                         y={horizontal
                           ? center
                           : position === 'outside'
@@ -790,11 +804,13 @@
                             : (bar.start + bar.end) / 2}
                         text-anchor={position === 'left'
                           ? 'start'
-                          : horizontal && position === 'outside'
-                            ? bar.value < 0
-                              ? 'end'
-                              : 'start'
-                            : 'middle'}
+                          : position === 'right'
+                            ? 'end'
+                            : horizontal && position === 'outside'
+                              ? bar.value < 0
+                                ? 'end'
+                                : 'start'
+                              : 'middle'}
                         dominant-baseline={!horizontal && position === 'outside'
                           ? undefined
                           : 'middle'}>{valueLabel.text}</text

@@ -95,7 +95,7 @@ export const secondBatch = defineElectionBatch({
       chartBackdrop: false,
       showXAxis: false,
       showTotals: false,
-      valuePosition: 'center',
+      valuePosition: 'stretch',
     },
     '8-hualien': {
       title: '花蓮傅家歷屆催票率變化',
