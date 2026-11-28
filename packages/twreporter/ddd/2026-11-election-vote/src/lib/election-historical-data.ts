@@ -32,6 +32,7 @@ const areaResult = z.object({
   政黨: text,
   得票數: count,
   得票率: sheetPercentageWithText,
+  催票率: sheetPercentageWithText,
   選舉人數: count,
   投票數: count,
   有效票: count,

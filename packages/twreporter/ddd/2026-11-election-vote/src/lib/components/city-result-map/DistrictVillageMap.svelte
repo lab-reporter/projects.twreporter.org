@@ -151,7 +151,7 @@
               rows={result.majorPartyCandidates.map((candidate) => ({
                 label: candidate.姓名,
                 color: `var(${resolvePartyColor(candidate.政黨.trim()).colorVar})`,
-                value: `${formatNumber(candidate.得票數)}票\n（${candidate['得票率(%)'].text}%）`,
+                value: `${formatNumber(candidate.得票數)}票\n（${candidate.催票率.text}%）`,
               }))}
             />
           </div>

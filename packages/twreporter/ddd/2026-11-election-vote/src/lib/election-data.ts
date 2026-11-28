@@ -99,6 +99,7 @@ export const electionTabs = {
       ...county,
       ...candidateResults,
       '得票率(%)': sheetPercentageWithText,
+      催票率: sheetPercentageWithText,
     }),
   ),
   mayorByTownship: electionTab(
@@ -108,6 +109,7 @@ export const electionTabs = {
       ...township,
       ...candidateResults,
       '得票率(%)': sheetPercentageWithText,
+      催票率: sheetPercentageWithText,
     }),
   ),
   mayorByVillage: electionTab(
@@ -118,6 +120,7 @@ export const electionTabs = {
       ...village,
       ...candidate,
       '得票率(%)': sheetPercentageWithText,
+      催票率: sheetPercentageWithText,
       投開票所數: count,
       ...ballotTotals,
       選舉人數: count,

@@ -156,7 +156,7 @@ function graphicConfig(defaults: GraphicDefaults) {
                 description: '超過此差距使用最深色；同步更新圖例刻度。',
               }),
             comparisonGradient: z.boolean().default(true).meta({
-              title: '使用得票率差漸層',
+              title: '使用催票率差漸層',
               description: '關閉後依領先候選人的政黨顯示單色。',
             }),
           }

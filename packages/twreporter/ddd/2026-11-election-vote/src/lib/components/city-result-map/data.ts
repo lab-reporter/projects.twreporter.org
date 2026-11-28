@@ -19,7 +19,7 @@ type TownshipRow = Awaited<
 >[number]
 type VoteRow = Pick<
   TownshipRow,
-  '縣市代碼' | '號次' | '姓名' | '政黨' | '得票數' | '得票率(%)'
+  '縣市代碼' | '號次' | '姓名' | '政黨' | '得票數' | '催票率'
 >
 export type AreaResult = {
   leader: VoteRow | undefined
@@ -45,7 +45,6 @@ export function indexHistoricalAreaResults({
         ...row,
         縣市代碼: row.towncode.trim().padStart(8, '0').slice(0, 5),
         政黨: row.政黨.trim() === '無黨籍及未經政黨推薦' ? '無黨籍' : row.政黨,
-        '得票率(%)': row.得票率,
       })),
     cityCode,
     codeLength: villages ? 11 : 8,
@@ -73,7 +72,7 @@ export function areaFill(
       ({ 政黨 }) => 政黨.trim() === '民主進步黨',
     )
     if (!kmt || !dpp) return `var(${noLeader})`
-    const difference = kmt['得票率(%)'].value - dpp['得票率(%)'].value
+    const difference = kmt.催票率.value - dpp.催票率.value
     if (difference === 0) return `var(${noLeader})`
     return areaFill({
       leader: difference > 0 ? kmt : dpp,
@@ -132,7 +131,7 @@ export function indexAreaResults<Row extends VoteRow>({
 
     results.set(code, {
       leader,
-      intensity: leader ? leader['得票率(%)'].value / 100 : 0,
+      intensity: leader ? leader.催票率.value / 100 : 0,
       tied: leader !== undefined && runnerUp?.得票數 === leader.得票數,
       majorPartyCandidates: ranked.filter(({ 政黨 }) => {
         const party = 政黨.trim()

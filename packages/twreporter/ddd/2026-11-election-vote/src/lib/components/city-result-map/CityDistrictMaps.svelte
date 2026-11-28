@@ -176,7 +176,7 @@
       )
       .map(({ candidate, count }) => ({
         label: candidate.姓名.trim(),
-        share: candidate['得票率(%)'],
+        mobilizationRate: candidate.催票率.text,
         count: districtResults ? count : null,
         color: `var(${resolvePartyColor(candidate.政黨).colorVar})`,
       }))
@@ -258,7 +258,7 @@
     <table
       class="party-summary"
       class:district-summary={Boolean(focus)}
-      aria-label={`${year} ${focus ? `${villageSelected ? (villageName ?? selectedVillage) : focus.properties.name}各黨得票` : '各黨票數最高行政區數'}`}
+      aria-label={`${year} ${focus ? `${villageSelected ? (villageName ?? selectedVillage) : focus.properties.name}各黨得票與催票率` : '各黨票數最高行政區數'}`}
     >
       <thead>
         {#if mobileTabs}
@@ -308,9 +308,7 @@
               <td>
                 {#if candidate}
                   <span>{formatNumber(candidate.得票數)}票</span>
-                  <span class="district-share"
-                    >({candidate['得票率(%)'].text}%)</span
-                  >
+                  <span class="district-share">({candidate.催票率.text}%)</span>
                 {:else}
                   —
                 {/if}
@@ -348,7 +346,7 @@
       {#if previous && comparisonGradient}
         <div
           class="gradient-legend"
-          aria-label={`兩黨得票率差：左為國民黨勝出，右為民進黨勝出；中央為0，兩端為${comparisonMax}個百分點以上`}
+          aria-label={`兩黨催票率差：左為國民黨勝出，右為民進黨勝出；中央為0，兩端為${comparisonMax}個百分點以上`}
         >
           <div class="gradient-labels">
             <span>國民黨勝出</span>
@@ -388,7 +386,9 @@
             {#if candidate}
               <div class="candidate-legend-row">
                 <span class="candidate-name">{label}</span>
-                <span class="candidate-share">{candidate.share.text}%</span>
+                <span class="candidate-share"
+                  >{candidate.mobilizationRate}%</span
+                >
                 <span class="candidate-count"
                   >{candidate.count === null
                     ? '—'
