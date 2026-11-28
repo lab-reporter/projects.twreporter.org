@@ -9,12 +9,10 @@
     areaColor,
     indexAreaResults,
     indexHistoricalAreaResults,
-    noLeader,
-    type AreaResult,
     type HistoricalCityGeometry,
   } from './data.ts'
   import DistrictVillageMap from './DistrictVillageMap.svelte'
-  import { assignedVillagesInDistrict, type CityGeometry } from './geometry.ts'
+  import { type CityGeometry } from './geometry.ts'
 
   const {
     current,
@@ -127,27 +125,6 @@
     focus ? historicalVillages : historicalTownships,
   )
 
-  const areaColors = $derived(
-    new Set([
-      ...visibleColors(current, results.data),
-      ...(previous ? visibleColors(previous, historicalQuery.data) : []),
-    ]),
-  )
-
-  function visibleColors(
-    geometry: CityGeometry,
-    data?: ReadonlyMap<string, AreaResult>,
-  ) {
-    if (!data) return []
-    return focus
-      ? assignedVillagesInDistrict(
-          geometry.villages,
-          drilldown.selectedKey,
-        ).map(({ properties }) => areaColor(data.get(properties.villageCode)))
-      : geometry.districts.features.map(({ properties }) =>
-          areaColor(data.get(properties.districtCode)),
-        )
-  }
   const rankedCandidates = $derived.by(() => {
     if (previous) return []
     const districtResults = townshipQuery.data
@@ -368,11 +345,6 @@
         {/each}
       </div>
     </div>
-    {#if areaColors.has(noLeader)}
-      <div class="gradient-neutral">
-        <span style:background="var({noLeader})"></span>未分出領先者
-      </div>
-    {/if}
   </div>
 {/snippet}
 
@@ -411,15 +383,7 @@
       {#if previous && comparisonGradient}
         {@render gradientLegend()}
       {:else}
-        <Legend
-          align="center"
-          items={[
-            ...legend,
-            ...(areaColors.has(noLeader)
-              ? [{ label: '未分出領先者', color: `var(${noLeader})` }]
-              : []),
-          ]}
-        >
+        <Legend align="center" items={legend}>
           {#snippet children(label)}
             {@const candidate = !previous
               ? rankedCandidates.find((item) => item.label === label)
@@ -829,17 +793,5 @@
       var(--elec-dpp-3) 83.333333%,
       var(--elec-dpp-4) 100%
     );
-  }
-  .gradient-neutral {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 6px;
-    font-size: 12px;
-  }
-  .gradient-neutral span {
-    width: 12px;
-    height: 12px;
   }
 </style>
