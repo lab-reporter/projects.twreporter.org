@@ -43,5 +43,13 @@ export const firstBatch = defineElectionBatch({
       barGap: 4,
       hoverFocusXAxis: false,
     },
+    '5-council-historical-results': {
+      title: '22縣市各黨派歷屆議員席次變化',
+      subtitle: '2026全國議員選舉藍營席次減少，綠營、白營大增',
+      showValue: true,
+      showXGrid: true,
+      yTickCount: 5,
+      yMax: 500,
+    },
   },
 })

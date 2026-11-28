@@ -19,6 +19,9 @@ const blank = text
   .length(0)
   .transform(() => null)
 const nullableCount = count.or(blank).or(z.literal('—').transform(() => null))
+const councilSeatCount = nullableCount.or(
+  z.literal('null').transform(() => null),
+)
 const nullablePercentage = percentage.or(blank)
 const signedCount = number.pipe(z.int())
 
@@ -101,6 +104,17 @@ export const historicalElectionTabs = {
       '同意−門檻': signedCount.or(blank),
       結果: text,
       同日: text,
+    }),
+  ),
+  councilHistoricalResults: historicalTab(
+    '1782402173',
+    z.object({
+      政黨: text.trim().min(1),
+      2010: councilSeatCount,
+      2014: councilSeatCount,
+      2018: councilSeatCount,
+      2022: councilSeatCount,
+      2026: councilSeatCount,
     }),
   ),
   mayorTurnoutHistory: historicalTab(

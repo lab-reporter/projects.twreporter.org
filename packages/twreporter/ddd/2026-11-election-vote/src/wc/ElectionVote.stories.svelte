@@ -7,6 +7,7 @@
   import CityGrid from '../lib/components/city-grid/CityGrid.svelte'
   import PartyCityResult from '../lib/components/bar-chart/PartyCityResult.svelte'
   import RefResult from '../lib/components/bar-chart/RefResult.svelte'
+  import CouncilHistoricalResults from '../lib/components/line-chart/CouncilHistoricalResults.svelte'
 
   const { Story } = defineMeta({
     title: 'Components/ElectionVote',
@@ -32,6 +33,8 @@
           <PartyCityResult {config} {ratio} />
         {:else if key === '4-ref-result'}
           <RefResult {config} {ratio} />
+        {:else if key === '5-council-historical-results'}
+          <CouncilHistoricalResults {config} {ratio} />
         {:else}
           <ElectionGraphic
             batch={firstBatch}

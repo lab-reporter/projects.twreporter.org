@@ -175,6 +175,7 @@
   {#if batchConfig && entry && responsiveEntry}
     <Shell
       bind:title={entry.title}
+      bind:subtitle={entry.subtitle}
       bind:footnotes={
         () => localNotes,
         (notes) => {

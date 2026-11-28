@@ -29,7 +29,7 @@ export type ElectionGraphicKey = z.infer<typeof graphicKeySchema>
 
 export type GraphicDefaults = Pick<
   Parameters<typeof createShellConfigSchema>[0],
-  'title' | 'footnotes' | 'ratio'
+  'title' | 'subtitle' | 'footnotes' | 'ratio'
 > & {
   containerHeight?: number
   mobileContainerHeight?: number
@@ -83,6 +83,7 @@ type GraphicDefinition = Pick<GraphicDefaults, 'title'> &
   Partial<
     Pick<
       GraphicDefaults,
+      | 'subtitle'
       | 'footnotes'
       | 'containerHeight'
       | 'mobileContainerHeight'
@@ -142,7 +143,7 @@ export type ElectionBatchConfig = {
 
 function graphicConfig(defaults: GraphicDefaults) {
   return createShellConfigSchema({ ...defaults, wide: false, backdrop: true })
-    .pick({ title: true, footnotes: true, ratio: true })
+    .pick({ title: true, subtitle: true, footnotes: true, ratio: true })
     .extend({
       ...(defaults.comparisonMax !== undefined
         ? {
@@ -513,6 +514,7 @@ function graphicConfig(defaults: GraphicDefaults) {
       title: defaults.title,
       'ui:order': [
         'title',
+        'subtitle',
         'containerHeight',
         'mobileContainerHeight',
         'containerAspectRatio',
@@ -632,6 +634,7 @@ export function defineElectionBatch({
       entry,
       {
         title,
+        subtitle,
         footnotes = [],
         containerHeight,
         mobileContainerHeight,
@@ -687,6 +690,7 @@ export function defineElectionBatch({
       const key = graphicKeySchema.parse(entry)
       const fields = {
         title,
+        subtitle,
         footnotes,
         legendAlign,
         ...(comparisonMax !== undefined
