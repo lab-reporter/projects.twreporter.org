@@ -63,7 +63,7 @@
 <style>
   .legend {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: balance;
     justify-content: var(--legend-align, center);
     gap: 6px 20px;
     padding: 0;
