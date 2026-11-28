@@ -280,6 +280,9 @@
               r={hovered === point ? pointRadius + 1 : pointRadius}
               fill={color(point.series)}
               fill-opacity={hovered === point ? 1 : pointOpacity}
+              stroke={hovered === point ? 'var(--neutral-gray-100)' : 'none'}
+              stroke-width={hovered === point ? 2 : 0}
+              paint-order="stroke fill"
             />
           </g>
         {/each}
