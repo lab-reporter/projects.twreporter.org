@@ -154,6 +154,11 @@
               y2={yScale.range()[0]}
             />{/if}
           {#if showXAxis}<text
+              visibility={hovered &&
+              Math.abs(xScale(tick) - xScale(hovered.x)) <
+                (formatX(hovered.x).length + formatX(tick).length) * 4 + 6
+                ? 'hidden'
+                : undefined}
               class:dimmed={hoverFocusXAxis &&
                 !!hovered &&
                 tick !== nearest(xTicks, hovered.x)}
@@ -174,6 +179,10 @@
               y2={yScale(tick)}
             />{/if}
           {#if showYAxis}<text
+              visibility={hovered &&
+              Math.abs(yScale(tick) - yScale(hovered.y)) < 18
+                ? 'hidden'
+                : undefined}
               class:dimmed={hoverFocusYAxis &&
                 !!hovered &&
                 tick !== nearest(yTicks, hovered.y)}
@@ -274,6 +283,25 @@
             />
           </g>
         {/each}
+        {#if hovered}
+          {#if showXAxis}
+            <text
+              class="hover-axis-value"
+              x={xScale(hovered.x)}
+              y={height - 5}
+              text-anchor="middle">{formatX(hovered.x)}</text
+            >
+          {/if}
+          {#if showYAxis}
+            <text
+              class="hover-axis-value"
+              x={left - 8}
+              y={yScale(hovered.y)}
+              text-anchor="end"
+              dominant-baseline="middle">{formatY(hovered.y)}</text
+            >
+          {/if}
+        {/if}
       </svg>
     </div>
   </div>
@@ -382,6 +410,14 @@
   .focused {
     font-weight: 700;
     fill: var(--text-color);
+  }
+  .hover-axis-value {
+    fill: var(--text-color);
+    stroke: var(--neutral-gray-100);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
+    pointer-events: none;
   }
   .point {
     cursor: pointer;
