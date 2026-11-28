@@ -47,7 +47,7 @@
       {data}
       {colors}
       showAllXTicks
-      yLabel="席次（席）"
+      yLabel="席次"
     />
   {/snippet}
 </ElectionGraphic>
