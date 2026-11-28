@@ -98,7 +98,7 @@
   )
   const mayorNoteValues = createQuery(() => ({
     ...historicalElectionTabs.mayorWinners.options,
-    enabled: /\{\{self(?:KMT|DPP)\}\}/.test(footnoteTemplates),
+    enabled: /\{\{self(?:KMT|DPP|NoParty)\}\}/.test(footnoteTemplates),
     select: (rows) => {
       const declaredParties = rows
         .filter((row) => row.自行宣布當選.trim() === '*' && row.當選人.trim())
@@ -109,6 +109,9 @@
         ),
         selfDPP: String(
           declaredParties.filter((party) => party === '民主進步黨').length,
+        ),
+        selfNoParty: String(
+          declaredParties.filter((party) => party === '無黨籍').length,
         ),
       }
     },
@@ -137,7 +140,7 @@
       .map((note) => textReplace(note, noteValues))
       .filter(
         (note) =>
-          !/\{\{(?:v(?:Month|Day|Hour|Min|Progress)|selfKMT|selfDPP|women)\}\}/.test(
+          !/\{\{(?:v(?:Month|Day|Hour|Min|Progress)|self(?:KMT|DPP|NoParty)|women)\}\}/.test(
             note,
           ),
       )
