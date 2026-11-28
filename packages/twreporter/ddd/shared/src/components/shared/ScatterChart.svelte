@@ -270,7 +270,7 @@
               cy={yScale(point.y)}
               r={hovered === point ? pointRadius + 1 : pointRadius}
               fill={color(point.series)}
-              fill-opacity={pointOpacity}
+              fill-opacity={hovered === point ? 1 : pointOpacity}
             />
           </g>
         {/each}
