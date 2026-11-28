@@ -446,6 +446,9 @@
         showBackButton={!previous}
       />
       {#if !previous}
+        {#if focus}
+          <p class="district-name map-district-name">{focus.properties.name}</p>
+        {/if}
         <p class="turnout">
           投票率｜{cityCandidates.data?.[0]
             ? `${cityCandidates.data[0]['投票率(%)'].toLocaleString('zh-TW', { maximumFractionDigits: 1 })}%`
@@ -601,6 +604,14 @@
     font-weight: 700;
     -webkit-text-stroke: 3px var(--neutral-gray-100);
     paint-order: stroke fill;
+  }
+  .map-district-name {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    margin: 0;
+    pointer-events: none;
   }
   .turnout {
     -webkit-text-stroke: 3px var(--neutral-gray-100);
