@@ -569,17 +569,27 @@
       gap: 6px;
     }
     .single-candidate {
+      display: grid;
+      justify-content: stretch;
+      text-align: center;
       font-size: 10px;
-      gap: 3px;
-      padding-top: 34px;
+      gap: 0;
+      padding-top: 0;
+    }
+    .single-candidate > span:first-child {
+      grid-row: 2;
+      line-height: 24px;
+    }
+    .single-candidate > span + span {
+      grid-row: 1;
+      line-height: 10px;
+      padding-left: 0;
+      border-left: 0;
+      text-align: center;
     }
     .single-gradient-legend .gradient-labels {
-      flex-wrap: wrap;
       font-size: 10px;
-    }
-    .single-gradient-legend .gradient-title {
-      order: -1;
-      width: 100%;
+      gap: 2px;
     }
   }
   .legend-container :global(.legend) {
