@@ -225,6 +225,13 @@
   const right = $derived(
     Math.max(
       showXAxis ? Math.max(8, formatX(xExtent[1] ?? 0).length * 4) : 4,
+      ...validData
+        .filter(
+          (point) =>
+            showXAxis &&
+            (valueLabelPositions.get(point) ?? 0) + 4 >= yScale.range()[0],
+        )
+        .map((point) => labelFor(point).length * 8 + linePointRadius + 12),
       ...(showValue
         ? validData.map((point) => labelFor(point).length * 4)
         : []),
@@ -596,6 +603,15 @@
             >
               {#each group.points as point, pointIndex}
                 {#if (typeof showValue === 'function' ? showValue(group.label, point.x) : showValue) || hoveredLine === group.label || (hovered?.pointX === point.x && (hovered.rows !== undefined || hovered.series === group.label))}
+                  {@const labelY =
+                    valueLabelPositions.get(point) ?? yScale(point.value) - 13}
+                  {@const beside = showXAxis && labelY + 4 >= yScale.range()[0]}
+                  {@const onRight =
+                    pointIndex === group.points.length - 1 ||
+                    xScale(point.x) <= width / 2}
+                  {@const labelX =
+                    xScale(point.x) +
+                    (beside ? (onRight ? 1 : -1) * (linePointRadius + 6) : 0)}
                   <text
                     class="value"
                     style:fill={valueColor?.(group.label, point.x)}
@@ -610,19 +626,25 @@
                     class:highlighted={hovered?.pointX === point.x &&
                       (hovered.rows !== undefined ||
                         hovered.series === group.label)}
-                    x={xScale(point.x)}
-                    y={valueLabelPositions.get(point)}
-                    text-anchor={pointIndex === 0
-                      ? 'start'
-                      : pointIndex === group.points.length - 1
-                        ? 'end'
-                        : 'middle'}
+                    x={labelX}
+                    y={beside
+                      ? Math.min(yScale(point.value) + 4, yScale.range()[0] - 6)
+                      : labelY}
+                    text-anchor={beside
+                      ? onRight
+                        ? 'start'
+                        : 'end'
+                      : pointIndex === 0
+                        ? 'start'
+                        : pointIndex === group.points.length - 1
+                          ? 'end'
+                          : 'middle'}
                     pointer-events="none"
                   >
                     {#if valueTitle?.(group.label, point.x)}
                       {#each [valueTitle(group.label, point.x), labelFor(point)] as line, lineIndex}
                         <tspan
-                          x={xScale(point.x)}
+                          x={labelX}
                           dy={lineIndex === 0 ? '-1.2em' : '1.2em'}
                           >{line}</tspan
                         >

@@ -336,7 +336,7 @@
     margin: 0;
     color: var(--text-color);
     font-size: var(--text-l);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.5;
     letter-spacing: 0.01em;
     overflow-wrap: anywhere;
