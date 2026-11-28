@@ -27,13 +27,15 @@ const graphicKeySchema = z.templateLiteral([
 ])
 export type ElectionGraphicKey = z.infer<typeof graphicKeySchema>
 
-type GraphicDefaults = Pick<
+export type GraphicDefaults = Pick<
   Parameters<typeof createShellConfigSchema>[0],
   'title' | 'footnotes' | 'ratio'
 > & {
   containerHeight?: number
   mobileContainerHeight?: number
   containerAspectRatio?: number
+  comparisonMax?: number
+  comparisonGradient?: boolean
   legendAlign?: 'left' | 'center' | 'right'
   mode?: BarChartMode
   unitColumns?: number
@@ -93,6 +95,7 @@ type GraphicDefinition = Pick<GraphicDefaults, 'title'> &
   > & {
     name?: string
     city?: string
+    comparisonMax?: number
     mode?: BarChartMode
     unitColumns?: number
     unitGap?: number
@@ -141,6 +144,23 @@ function graphicConfig(defaults: GraphicDefaults) {
   return createShellConfigSchema({ ...defaults, wide: false, backdrop: true })
     .pick({ title: true, footnotes: true, ratio: true })
     .extend({
+      ...(defaults.comparisonMax !== undefined
+        ? {
+            comparisonMax: z
+              .number()
+              .positive()
+              .max(100)
+              .default(defaults.comparisonMax)
+              .meta({
+                title: '比較地圖色階最大差距（百分點）',
+                description: '超過此差距使用最深色；同步更新圖例刻度。',
+              }),
+            comparisonGradient: z.boolean().default(true).meta({
+              title: '使用得票率差漸層',
+              description: '關閉後依領先候選人的政黨顯示單色。',
+            }),
+          }
+        : {}),
       legendAlign: z
         .enum(['left', 'center', 'right'])
         .default(defaults.legendAlign ?? 'center')
@@ -498,6 +518,9 @@ function graphicConfig(defaults: GraphicDefaults) {
         'containerAspectRatio',
         'ratio',
         'legendAlign',
+        ...(defaults.comparisonMax !== undefined
+          ? ['comparisonGradient', 'comparisonMax']
+          : []),
         ...(defaults.unitColumns !== undefined || defaults.unitGap !== undefined
           ? ['unitColumns', 'unitGap', 'chartBackdrop', 'showTotals']
           : []),
@@ -615,6 +638,7 @@ export function defineElectionBatch({
         containerAspectRatio,
         ratio,
         legendAlign = 'center',
+        comparisonMax,
         name,
         city,
         mode,
@@ -665,6 +689,9 @@ export function defineElectionBatch({
         title,
         footnotes,
         legendAlign,
+        ...(comparisonMax !== undefined
+          ? { comparisonMax, comparisonGradient: true }
+          : {}),
         ratio,
         ...(containerHeight !== undefined ? { containerHeight } : {}),
         ...(mobileContainerHeight !== undefined

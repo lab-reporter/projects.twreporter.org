@@ -19,9 +19,13 @@
   const {
     current,
     previous,
+    comparisonMax = 20,
+    comparisonGradient = true,
   }: {
     current: CityGeometry
     previous?: HistoricalCityGeometry
+    comparisonMax?: number
+    comparisonGradient?: boolean
   } = $props()
 
   const drilldown = new MapDrilldown((key) =>
@@ -341,36 +345,64 @@
       {#if !previous && focus}
         <p class="district-name">{focus.properties.name}</p>
       {/if}
-      <Legend
-        align="center"
-        items={[
-          ...legend,
-          ...(areaColors.has(noLeader)
-            ? [{ label: '未分出領先者', color: `var(${noLeader})` }]
-            : []),
-        ]}
-      >
-        {#snippet children(label)}
-          {@const candidate = !previous
-            ? rankedCandidates.find((item) => item.label === label)
-            : undefined}
-          {#if candidate}
-            <div class="candidate-legend-row">
-              <span class="candidate-name">{label}</span>
-              <span class="candidate-share">{candidate.share.text}%</span>
-              <span class="candidate-count"
-                >{candidate.count === null
-                  ? '—'
-                  : focus
-                    ? `${formatNumber(candidate.count)}票`
-                    : `${candidate.count}區`}</span
-              >
+      {#if previous && comparisonGradient}
+        <div
+          class="gradient-legend"
+          aria-label={`兩黨得票率差：左為國民黨勝出，右為民進黨勝出；中央為0，兩端為${comparisonMax}個百分點以上`}
+        >
+          <div class="gradient-labels">
+            <span>國民黨勝出</span>
+            <span class="gradient-title">催票率差異（百分點）</span>
+            <span>民進黨勝出</span>
+          </div>
+          <div class="gradient-scale">
+            <div class="gradient-bar" aria-hidden="true"></div>
+            <div class="gradient-ticks">
+              {#each [comparisonMax, comparisonMax / 2, 0, comparisonMax / 2, comparisonMax] as tick, index}
+                <span style:left="{index * 25}%"
+                  >{index === 0 || index === 4 ? `>${tick}` : tick}</span
+                >
+              {/each}
             </div>
-          {:else}
-            {label}
+          </div>
+          {#if areaColors.has(noLeader)}
+            <div class="gradient-neutral">
+              <span style:background="var({noLeader})"></span>未分出領先者
+            </div>
           {/if}
-        {/snippet}
-      </Legend>
+        </div>
+      {:else}
+        <Legend
+          align="center"
+          items={[
+            ...legend,
+            ...(areaColors.has(noLeader)
+              ? [{ label: '未分出領先者', color: `var(${noLeader})` }]
+              : []),
+          ]}
+        >
+          {#snippet children(label)}
+            {@const candidate = !previous
+              ? rankedCandidates.find((item) => item.label === label)
+              : undefined}
+            {#if candidate}
+              <div class="candidate-legend-row">
+                <span class="candidate-name">{label}</span>
+                <span class="candidate-share">{candidate.share.text}%</span>
+                <span class="candidate-count"
+                  >{candidate.count === null
+                    ? '—'
+                    : focus
+                      ? `${formatNumber(candidate.count)}票`
+                      : `${candidate.count}區`}</span
+                >
+              </div>
+            {:else}
+              {label}
+            {/if}
+          {/snippet}
+        </Legend>
+      {/if}
       {#if !previous}
         {@render status(results)}
       {/if}
@@ -382,6 +414,8 @@
         {@render panelHeading(2022, historicalQuery)}
         <DistrictVillageMap
           geometry={previous}
+          {comparisonMax}
+          {comparisonGradient}
           counterpart={current}
           frame={current.districts}
           {drilldown}
@@ -397,6 +431,8 @@
       {/if}
       <DistrictVillageMap
         geometry={current}
+        {comparisonMax}
+        {comparisonGradient}
         counterpart={previous}
         frame={current.districts}
         {drilldown}
@@ -627,5 +663,81 @@
     .district-share {
       /* display: block; */
     }
+  }
+  .gradient-legend {
+    width: min(100%, 350px);
+    margin-inline: auto;
+    font-size: 12px;
+  }
+  .gradient-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .gradient-title {
+    text-align: center;
+    color: var(--neutral-gray-400);
+  }
+  .gradient-ticks {
+    position: relative;
+    height: 20px;
+    font-size: 12px;
+  }
+  .gradient-ticks span {
+    position: absolute;
+    padding-top: 2px;
+    transform: translateX(-50%);
+  }
+  .gradient-ticks span::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 1px;
+    height: 8px;
+    background: var(--neutral-gray-600);
+  }
+  .gradient-ticks span:first-child::before {
+    left: 0;
+  }
+  .gradient-ticks span:last-child::before {
+    left: auto;
+    right: 0;
+  }
+  .gradient-ticks span:first-child {
+    transform: none;
+  }
+  .gradient-ticks span:last-child {
+    transform: translateX(-100%);
+  }
+  .gradient-bar {
+    height: 16px;
+    margin-block: 4px;
+    margin-top: 6px;
+    background: linear-gradient(
+      to right,
+      var(--elec-kmt-4) 0%,
+      var(--elec-kmt-3) 16.666667%,
+      var(--elec-kmt-2) 33.333333%,
+      var(--elec-kmt-1) 50%,
+      var(--elec-dpp-1) 50%,
+      var(--elec-dpp-2) 66.666667%,
+      var(--elec-dpp-3) 83.333333%,
+      var(--elec-dpp-4) 100%
+    );
+  }
+  .gradient-neutral {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .gradient-neutral span {
+    width: 12px;
+    height: 12px;
   }
 </style>

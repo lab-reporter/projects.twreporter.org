@@ -2,7 +2,7 @@
   import Shell from '@lab-reporter/ddd-shared/components/shared/Shell.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import type { Snippet } from 'svelte'
-  import type { ElectionBatch } from './batch-config.ts'
+  import type { ElectionBatch, GraphicDefaults } from './batch-config.ts'
   import ElectionGraphic from './ElectionGraphic.svelte'
 
   const {
@@ -13,14 +13,14 @@
     city,
     wide,
     fitViewport = false,
-    children,
+    children: content,
   }: Pick<ComponentProps, 'config' | 'ratio'> & {
     batch: ElectionBatch
     name: string
     city?: string
     wide?: boolean
     fitViewport?: boolean
-    children?: Snippet<[string]>
+    children?: Snippet<[string, GraphicDefaults]>
   } = $props()
 
   const entry = $derived(
@@ -38,9 +38,11 @@
       {ratio}
       {wide}
       graphicKey={entry.key}
-      empty={!children}
+      empty={!content}
     >
-      {@render children?.(entry.city)}
+      {#snippet children(graphicConfig)}
+        {@render content?.(entry.city!, graphicConfig)}
+      {/snippet}
     </ElectionGraphic>
   {:else}
     <Shell

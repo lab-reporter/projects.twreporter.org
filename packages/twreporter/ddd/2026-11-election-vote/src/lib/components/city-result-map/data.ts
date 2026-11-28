@@ -23,6 +23,7 @@ type VoteRow = Pick<
 >
 export type AreaResult = {
   leader: VoteRow | undefined
+  intensity: number
   tied: boolean
   majorPartyCandidates: VoteRow[]
 }
@@ -57,6 +58,37 @@ export function areaColor(result?: AreaResult) {
   return result?.leader && !result.tied
     ? resolvePartyColor(result.leader.政黨.trim()).colorVar
     : noLeader
+}
+
+export function areaFill(
+  result?: AreaResult,
+  comparison = false,
+  comparisonMax = 20,
+) {
+  if (comparison) {
+    const kmt = result?.majorPartyCandidates.find(
+      ({ 政黨 }) => 政黨.trim() === '中國國民黨',
+    )
+    const dpp = result?.majorPartyCandidates.find(
+      ({ 政黨 }) => 政黨.trim() === '民主進步黨',
+    )
+    if (!kmt || !dpp) return `var(${noLeader})`
+    const difference = kmt['得票率(%)'].value - dpp['得票率(%)'].value
+    if (difference === 0) return `var(${noLeader})`
+    return areaFill({
+      leader: difference > 0 ? kmt : dpp,
+      tied: false,
+      intensity: Math.abs(difference) / comparisonMax,
+      majorPartyCandidates: result!.majorPartyCandidates,
+    })
+  }
+  if (!result?.leader || result.tied) return `var(${noLeader})`
+  const position = Math.max(0, Math.min(1, result.intensity)) * 3
+  const lower = Math.floor(position) + 1
+  const upper = Math.min(4, lower + 1)
+  const blend = (position % 1) * 100
+  const color = areaColor(result).replace(/-\d$/, '')
+  return `color-mix(in srgb, var(${color}-${lower}) ${100 - blend}%, var(${color}-${upper}) ${blend}%)`
 }
 
 export function indexAreaResults<Row extends VoteRow>({
@@ -100,6 +132,7 @@ export function indexAreaResults<Row extends VoteRow>({
 
     results.set(code, {
       leader,
+      intensity: leader ? leader['得票率(%)'].value / 100 : 0,
       tied: leader !== undefined && runnerUp?.得票數 === leader.得票數,
       majorPartyCandidates: ranked.filter(({ 政黨 }) => {
         const party = 政黨.trim()

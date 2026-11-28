@@ -26,12 +26,17 @@
 </script>
 
 <ElectionCityGraphic {batch} {name} {config} {ratio} {city} {wide} fitViewport>
-  {#snippet children(cityCode)}
+  {#snippet children(cityCode, graphicConfig)}
     {@const current = geometries.get(cityCode)}
     {@const previous = historicalGeometries?.get(cityCode)}
     {#if current && (!historicalGeometries || previous)}
       {#key cityCode}
-        <CityDistrictMaps {current} {previous} />
+        <CityDistrictMaps
+          {current}
+          {previous}
+          comparisonMax={graphicConfig.comparisonMax}
+          comparisonGradient={graphicConfig.comparisonGradient}
+        />
       {/key}
     {:else}
       <p role="status">尚無此縣市的地圖資料。</p>

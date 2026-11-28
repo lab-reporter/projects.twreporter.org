@@ -6,7 +6,7 @@
   import type { MapDrilldown } from '@lab-reporter/ddd-shared/utils/map-drilldown.svelte.ts'
   import type { CreateQueryResult } from '@tanstack/svelte-query'
   import { resolvePartyColor } from '../../party-colors.ts'
-  import { areaColor, type AreaResult } from './data.ts'
+  import { areaColor, areaFill, type AreaResult } from './data.ts'
   import { assignedVillagesInDistrict, type CityGeometry } from './geometry.ts'
 
   const {
@@ -15,10 +15,14 @@
     frame,
     drilldown,
     results,
+    comparisonMax = 20,
+    comparisonGradient = true,
     showTooltip = true,
     showBackButton = false,
   }: {
     geometry: CityGeometry
+    comparisonMax?: number
+    comparisonGradient?: boolean
     showTooltip?: boolean
     counterpart?: CityGeometry
     frame: TaiwanDistrictCollection
@@ -99,7 +103,14 @@
         key: districtCode,
         geometry,
         label: `查看${name}村里`,
-        fill: `var(${areaColor(results.data?.get(districtCode))})`,
+        fill:
+          counterpart && !comparisonGradient
+            ? `var(${areaColor(results.data?.get(districtCode))})`
+            : areaFill(
+                results.data?.get(districtCode),
+                Boolean(counterpart),
+                comparisonMax,
+              ),
       }),
     )}
     details={districtVillages.map(
@@ -107,7 +118,14 @@
         key: villageCode,
         geometry,
         label: `查看${name ?? villageCode}得票`,
-        fill: `var(${areaColor(results.data?.get(villageCode))})`,
+        fill:
+          counterpart && !comparisonGradient
+            ? `var(${areaColor(results.data?.get(villageCode))})`
+            : areaFill(
+                results.data?.get(villageCode),
+                Boolean(counterpart),
+                comparisonMax,
+              ),
       }),
     )}
     containTooltip={counterpart !== undefined}

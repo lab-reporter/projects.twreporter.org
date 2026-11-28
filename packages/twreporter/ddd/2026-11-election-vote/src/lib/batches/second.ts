@@ -123,11 +123,13 @@ export const secondBatch = defineElectionBatch({
       title: '2026新北市長選舉結果地圖',
     },
     '11-taipei-comparison-map': {
+      comparisonMax: 20,
       name: 'city-comparison-map',
       city: taipei,
       title: '2026台北市長選舉結果與2022比較地圖',
     },
     '12-ntp-comparison-map': {
+      comparisonMax: 20,
       name: 'city-comparison-map',
       city: newTaipei,
       title: '2026新北市長選舉結果與2022比較地圖',
