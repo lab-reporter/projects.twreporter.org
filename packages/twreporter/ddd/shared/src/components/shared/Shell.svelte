@@ -9,6 +9,7 @@
   } from '../../utils/graphic-download.ts'
   import Logo from './Logo.svelte'
   import EditableText from './EditableText.svelte'
+  import TitleParts from './TitleParts.svelte'
 
   const ratioWidth = 700
   const bulkCanvasLimit = 2048
@@ -65,12 +66,6 @@
   } = $props()
 
   const fixedRatio = $derived(ratio !== undefined)
-  const titleParts = $derived(
-    title
-      .split(/\r?\n/)
-      .map((part) => part.trim())
-      .filter(Boolean),
-  )
 
   function observeWidth(element: HTMLDivElement) {
     availableWidth = element.clientWidth
@@ -168,15 +163,7 @@
             <h1 class="visually-hidden">{title}</h1>
             {@render heading()}
           {:else}
-            <h1>
-              {#if editable}
-                <EditableText bind:value={title} {editable} />
-              {:else}
-                {#each titleParts as part}
-                  <span>{part}</span>
-                {/each}
-              {/if}
-            </h1>
+            <h1><TitleParts bind:title {editable} /></h1>
           {/if}
           {#if subtitle !== undefined && (editable || subtitle)}
             <p class="subtitle">
@@ -324,12 +311,6 @@
     line-height: 1.5;
     letter-spacing: 0.01em;
     overflow-wrap: anywhere;
-  }
-
-  .header h1 > span {
-    display: inline-block;
-    max-width: 100%;
-    white-space: normal;
   }
 
   .subtitle {

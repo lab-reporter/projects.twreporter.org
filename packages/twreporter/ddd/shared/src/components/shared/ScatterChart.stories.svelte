@@ -9,6 +9,7 @@
     render: template,
     args: {
       label: '村里得票率比較',
+      title: '村里得票率比較\n（按候選人分組）',
       xLabel: '上次得票率（%）',
       yLabel: '本次得票率（%）',
       formatX: (v: number) => `${v}%`,

@@ -4,12 +4,15 @@
   import { verticalLabelParts } from '../../utils/vertical-label.ts'
   import { scaleLinear } from 'd3-scale'
   import Legend from './Legend.svelte'
+  import TitleParts from './TitleParts.svelte'
   import TooltipOverlay, { type TooltipPosition } from './TooltipOverlay.svelte'
   import TooltipRows from './TooltipRows.svelte'
 
   type Point = { series: string; x: number; y: number; label?: string }
-  const {
+  let {
     label,
+    title = $bindable(''),
+    editable = false,
     data,
     colors = {},
     chartBackdrop = true,
@@ -38,6 +41,8 @@
     formatY = String,
   }: {
     label: string
+    title?: string
+    editable?: boolean
     data: readonly Point[]
     colors?: Record<string, string>
     chartBackdrop?: boolean
@@ -137,6 +142,11 @@
 </script>
 
 <div class="chart" class:plain={!chartBackdrop} bind:this={chart}>
+  {#if editable || title.trim()}
+    <h2 class="title">
+      <TitleParts bind:title {editable} placeholder={label} />
+    </h2>
+  {/if}
   {#if showLegend && items.length > 1}<Legend
       {items}
       active={active ?? hovered?.series}
@@ -368,6 +378,14 @@
   .plain {
     padding: 0;
     background: transparent;
+  }
+  .title {
+    flex-shrink: 0;
+    margin: 0;
+    font-size: var(--text-m);
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
   }
   .chart-body {
     display: flex;
