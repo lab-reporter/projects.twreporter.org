@@ -115,4 +115,20 @@
     flex-direction: column;
     min-height: 0;
   }
+  section :global(h2.title) {
+    padding: 10px 12px;
+    background: var(--neutral-gray-200);
+    text-align: center;
+    font-size: var(--text-s);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  section :global(h2.title > span) {
+    display: block;
+  }
+  section :global(h2.title > span:not(:first-child)) {
+    color: var(--neutral-gray-600);
+    font-size: var(--text-xs);
+    font-weight: 400;
+  }
 </style>
