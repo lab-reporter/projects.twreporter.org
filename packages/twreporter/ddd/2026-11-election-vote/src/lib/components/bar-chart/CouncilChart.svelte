@@ -151,9 +151,7 @@
         {groups}
         {colors}
         orientation="horizontal"
-        annotations={kind === 'party' || kind === 'sex'
-          ? [{ value: 50, label: '' }]
-          : []}
+        annotations={kind === 'party' ? [{ value: 50, label: '' }] : []}
         mode={entry.mode ?? 'stacked'}
         valueSuffix={kind === 'party' ? ' 席' : ' 人'}
       />
