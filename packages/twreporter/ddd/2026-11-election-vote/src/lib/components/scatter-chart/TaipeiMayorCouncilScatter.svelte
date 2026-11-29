@@ -18,7 +18,7 @@
       xColumn: '蔣萬安催票率差異',
       yColumn: '國民黨議員催票率差異',
       xLabel: '蔣萬安2022與2026各里催票率差異（百分點）',
-      yLabel: '國民黨市議員催票率差異（百分點）',
+      yLabel: '國民黨市議員催票率差異',
     },
     {
       id: 'dpp',
@@ -27,7 +27,7 @@
       xColumn: '沈伯洋2026與陳時中2022催票率差異',
       yColumn: '民進黨議員催票率差異',
       xLabel: '陳時中2022與沈伯洋2026各里催票率差異（百分點）',
-      yLabel: '民進黨市議員催票率差異（百分點）',
+      yLabel: '民進黨市議員催票率差異',
     },
   ] as const
 
@@ -110,6 +110,7 @@
   }
 
   section {
+    padding: 6px;
     display: flex;
     flex: 1;
     flex-direction: column;
