@@ -26,6 +26,9 @@
     showTrendLine = false,
     xLabel,
     yLabel,
+    tooltipXLabel,
+    tooltipYLabel,
+    tooltipSwatch = true,
     yLabelHorizontalTexts = [],
     xDomain,
     yDomain,
@@ -51,6 +54,9 @@
     pointOpacity?: number
     xLabel?: string
     yLabel?: string
+    tooltipXLabel?: string
+    tooltipYLabel?: string
+    tooltipSwatch?: boolean
     yLabelHorizontalTexts?: readonly string[]
     xDomain?: [number, number]
     yDomain?: [number, number]
@@ -317,11 +323,11 @@
   >
     <TooltipRows
       rows={[
-        { label: xLabel ?? 'X', value: formatX(hovered.x) },
+        { label: tooltipXLabel ?? xLabel ?? 'X', value: formatX(hovered.x) },
         {
-          label: yLabel ?? hovered.series,
+          label: tooltipYLabel ?? yLabel ?? hovered.series,
           value: formatY(hovered.y),
-          color: color(hovered.series),
+          color: tooltipSwatch ? color(hovered.series) : undefined,
         },
       ]}
     />

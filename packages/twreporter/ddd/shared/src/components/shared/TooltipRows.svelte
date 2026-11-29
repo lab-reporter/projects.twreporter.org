@@ -9,8 +9,13 @@
 <div class="tooltip-rows" class:with-values={hasValues}>
   {#each rows as row}
     <div class="legend">
-      <span class="swatch" style:background-color={row.color} aria-hidden="true"
-      ></span>
+      {#if row.color}
+        <span
+          class="swatch"
+          style:background-color={row.color}
+          aria-hidden="true"
+        ></span>
+      {/if}
       <span>{row.label}</span>
     </div>
     {#if row.value !== undefined}

@@ -91,6 +91,7 @@
             showLegend={false}
             chartBackdrop={entry.chartBackdrop}
             showTooltip={entry.showTooltip}
+            tooltipSwatch={false}
             showXAxis={entry.showXAxis}
             showYAxis={entry.showYAxis}
             showXGrid={entry.showXGrid}
@@ -107,6 +108,8 @@
             showTrendLine={entry.showTrendLine}
             xLabel={`2022與2026${chart.camp}各地催票率差異（百分點）`}
             yLabel="2022黃珊珊各地催票率（%）"
+            tooltipXLabel={`${chart.camp}催票率差（百分點）`}
+            tooltipYLabel="2022黃珊珊催票率"
             formatX={(value) => String(Number(value.toFixed(2)))}
             formatY={(value) => `${Number(value.toFixed(2))}%`}
           />
