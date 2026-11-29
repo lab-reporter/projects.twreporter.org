@@ -30,7 +30,12 @@
   }: Pick<ComponentProps, 'config' | 'ratio'> & {
     batch: ElectionBatch
     graphicKey: ElectionGraphicKey
-    children?: Snippet<[NonNullable<ElectionBatchConfig[ElectionGraphicKey]>]>
+    children?: Snippet<
+      [
+        entry: NonNullable<ElectionBatchConfig[ElectionGraphicKey]>,
+        editable: boolean,
+      ]
+    >
     error?: string
     loading?: boolean
     empty?: boolean
@@ -201,7 +206,7 @@
       {loading}
       empty={empty ?? !children}
     >
-      {@render children?.(responsiveEntry)}
+      {@render children?.(responsiveEntry, graphic.editable)}
     </Shell>
   {:else}
     <Shell

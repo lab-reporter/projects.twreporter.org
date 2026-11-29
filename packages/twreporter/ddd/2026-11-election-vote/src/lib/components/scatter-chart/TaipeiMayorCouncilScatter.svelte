@@ -7,37 +7,47 @@
   import ElectionGraphic from '../../ElectionGraphic.svelte'
 
   const { config, ratio }: Pick<ComponentProps, 'config' | 'ratio'> = $props()
-  const query = createQuery(
+  const history = createQuery(
     () => historicalElectionTabs.taipeiMayorCouncilScatter.options,
   )
   const panels = [
     {
+      id: 'kmt',
       party: '國民黨',
-      candidate: '蔣萬安',
-      x: '蔣萬安催票率差異',
-      y: '國民黨議員催票率差異',
       color: 'var(--elec-kmt)',
-      xLabel: '2026蔣萬安與2022蔣萬安各地催票率差異（百分點）',
+      xColumn: '蔣萬安催票率差異',
+      yColumn: '國民黨議員催票率差異',
+      xLabel: '蔣萬安2022與2026各里催票率差異（百分點）',
+      yLabel: '國民黨市議員催票率差異（百分點）',
     },
     {
+      id: 'dpp',
       party: '民進黨',
-      candidate: '沈伯洋',
-      x: '沈伯洋2026與陳時中2022催票率差異',
-      y: '民進黨議員催票率差異',
       color: 'var(--elec-dpp)',
-      xLabel: '2026沈伯洋與2022陳時中各地催票率差異（百分點）',
+      xColumn: '沈伯洋2026與陳時中2022催票率差異',
+      yColumn: '民進黨議員催票率差異',
+      xLabel: '陳時中2022與沈伯洋2026各里催票率差異（百分點）',
+      yLabel: '民進黨市議員催票率差異（百分點）',
     },
   ] as const
+
   const charts = $derived(
     panels.map((panel) => ({
       ...panel,
-      data: (query.data ?? []).map((row) => ({
+      data: (history.data ?? []).map((row) => ({
         series: panel.party,
-        label: `${row.鄉鎮市區} ${row.村里} · ${panel.candidate}`,
-        x: row[panel.x],
-        y: row[panel.y],
+        label: `${row.鄉鎮市區}${row.村里}`,
+        x: row[panel.xColumn],
+        y: row[panel.yColumn],
       })),
     })),
+  )
+  const points = $derived(charts.flatMap((chart) => chart.data))
+  const xMinimum = $derived(
+    Math.floor(Math.min(0, ...points.map((point) => point.x)) / 5) * 5,
+  )
+  const yMinimum = $derived(
+    Math.floor(Math.min(0, ...points.map((point) => point.y)) / 5) * 5,
   )
 </script>
 
@@ -46,58 +56,63 @@
   {config}
   {ratio}
   graphicKey="14-taipei-mayor-council-scatter"
-  error={query.error?.message}
-  loading={query.isPending}
-  empty={!query.data?.length}
+  error={history.error?.message}
+  loading={history.isPending}
+  empty={!points.length}
 >
-  {#snippet children(entry)}
-    <div class="panels">
-      {#each charts as chart}
-        <section aria-label={chart.party}>
-          <ScatterChart
-            label={`${entry.title}：${chart.party}`}
-            data={chart.data}
-            colors={{ [chart.party]: chart.color }}
-            showLegend={false}
-            chartBackdrop={entry.chartBackdrop}
-            showTooltip={entry.showTooltip}
-            tooltipSwatch={false}
-            pointRadius={entry.pointRadius}
-            pointOpacity={entry.pointOpacity}
-            showTrendLine={entry.showTrendLine}
-            showXAxis={entry.showXAxis}
-            showYAxis={entry.showYAxis}
-            showXGrid={entry.showXGrid}
-            showYGrid={entry.showYGrid}
-            xTickCount={entry.xTickCount}
-            yTickCount={entry.yTickCount}
-            xDomain={[entry.xMin ?? -12, entry.xMax ?? 22]}
-            yDomain={[-15, entry.yMax ?? 25]}
-            xLabel={chart.xLabel}
-            yLabel={`${chart.party}議員催票率差異（百分點）`}
-            tooltipXLabel={`${chart.candidate}催票率差（百分點）`}
-            tooltipYLabel={`${chart.party}議員催票率差（百分點）`}
-            formatX={(value) => String(Number(value.toFixed(2)))}
-            formatY={(value) => String(Number(value.toFixed(2)))}
-          />
-        </section>
-      {/each}
-    </div>
+  {#snippet children(entry, editable)}
+    {@const titles = entry.scatterTitles}
+    {#if titles}<div class="panels">
+        {#each charts as chart (chart.id)}
+          <section>
+            <ScatterChart
+              label={titles[chart.id].trim() || chart.party}
+              bind:title={titles[chart.id]}
+              {editable}
+              data={chart.data}
+              colors={{ [chart.party]: chart.color }}
+              showLegend={false}
+              chartBackdrop={entry.chartBackdrop}
+              showTooltip={entry.showTooltip}
+              tooltipSwatch={false}
+              showXAxis={entry.showXAxis}
+              showYAxis={entry.showYAxis}
+              showXGrid={entry.showXGrid}
+              showYGrid={entry.showYGrid}
+              hoverFocusXAxis={entry.hoverFocusXAxis}
+              hoverFocusYAxis={entry.hoverFocusYAxis}
+              pointRadius={entry.pointRadius}
+              pointOpacity={entry.pointOpacity}
+              xTickCount={entry.xTickCount}
+              yTickCount={entry.yTickCount}
+              yLabelHorizontalTexts={entry.yLabelHorizontalTexts}
+              xDomain={[entry.xMin ?? xMinimum, entry.xMax ?? 22]}
+              yDomain={[yMinimum, entry.yMax ?? 25]}
+              showTrendLine={entry.showTrendLine}
+              xLabel={chart.xLabel}
+              yLabel={chart.yLabel}
+              tooltipXLabel="市長催票率差異（百分點）"
+            />
+          </section>
+        {/each}
+      </div>{/if}
   {/snippet}
 </ElectionGraphic>
 
 <style>
   .panels {
+    --scatter-chart-aspect-ratio: 2 / 1;
+
     display: flex;
     flex-direction: column;
     gap: 24px;
     min-height: 0;
-    flex: 1;
   }
+
   section {
     display: flex;
+    flex: 1;
     flex-direction: column;
     min-height: 0;
-    flex: 1;
   }
 </style>

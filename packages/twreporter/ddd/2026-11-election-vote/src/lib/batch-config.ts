@@ -27,6 +27,11 @@ const graphicKeySchema = z.templateLiteral([
 ])
 export type ElectionGraphicKey = z.infer<typeof graphicKeySchema>
 
+const scatterTitlesSchema = z.object({
+  kmt: z.string().meta({ title: '國民黨散佈圖標題', 'ui:widget': 'textarea' }),
+  dpp: z.string().meta({ title: '民進黨散佈圖標題', 'ui:widget': 'textarea' }),
+})
+
 export type GraphicDefaults = Pick<
   Parameters<typeof createShellConfigSchema>[0],
   'title' | 'subtitle' | 'footnotes' | 'ratio'
@@ -57,6 +62,7 @@ export type GraphicDefaults = Pick<
   yAxisFontSize?: number
   pointRadius?: number
   pointOpacity?: number
+  scatterTitles?: z.infer<typeof scatterTitlesSchema>
   xTickCount?: number
   mobileXTickCount?: number
   mobileYTickCount?: number
@@ -91,6 +97,7 @@ type GraphicDefinition = Pick<GraphicDefaults, 'title'> &
       | 'containerAspectRatio'
       | 'legendAlign'
       | 'ratio'
+      | 'scatterTitles'
       | 'showTooltipValue'
       | 'tooltipLabelTemplate'
     >
@@ -144,9 +151,19 @@ export type ElectionBatchConfig = {
 } & Partial<Record<ElectionGraphicKey, GraphicDefaults>>
 
 function graphicConfig(defaults: GraphicDefaults) {
+  const { scatterTitles } = defaults
   return createShellConfigSchema({ ...defaults, wide: false, backdrop: true })
     .pick({ title: true, subtitle: true, footnotes: true, ratio: true })
     .extend({
+      ...(scatterTitles && {
+        scatterTitles: scatterTitlesSchema
+          .extend({
+            kmt: scatterTitlesSchema.shape.kmt.default(scatterTitles.kmt),
+            dpp: scatterTitlesSchema.shape.dpp.default(scatterTitles.dpp),
+          })
+          .default(scatterTitles)
+          .meta({ title: '散佈圖標題', 'ui:order': ['kmt', 'dpp'] }),
+      }),
       ...(defaults.comparisonMax !== undefined
         ? {
             comparisonMax: z
@@ -526,6 +543,7 @@ function graphicConfig(defaults: GraphicDefaults) {
       'ui:order': [
         'title',
         'subtitle',
+        ...(scatterTitles ? ['scatterTitles'] : []),
         'containerHeight',
         'mobileContainerHeight',
         'containerAspectRatio',
@@ -676,6 +694,7 @@ export function defineElectionBatch({
         yAxisFontSize,
         pointRadius,
         pointOpacity = 0.8,
+        scatterTitles,
         xTickCount,
         mobileXTickCount,
         mobileYTickCount,
@@ -704,6 +723,7 @@ export function defineElectionBatch({
       const fields = {
         title,
         subtitle,
+        scatterTitles,
         footnotes,
         legendAlign,
         ...(comparisonMax !== undefined
