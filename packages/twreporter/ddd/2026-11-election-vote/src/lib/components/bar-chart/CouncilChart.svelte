@@ -38,7 +38,7 @@
       color: 'var(--elec-red-4)',
     },
     {
-      series: '60歲以上',
+      series: '60歲及以上',
       column: '60歲以上（人）',
       color: 'var(--elec-red-5)',
     },
