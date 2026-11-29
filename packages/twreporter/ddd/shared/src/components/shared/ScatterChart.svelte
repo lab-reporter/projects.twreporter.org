@@ -445,7 +445,7 @@
     pointer-events: none;
   }
   .trend-line {
-    stroke-width: 1.5;
+    stroke-width: 2.5;
     stroke: var(--neutral-gray-700);
   }
   text {
