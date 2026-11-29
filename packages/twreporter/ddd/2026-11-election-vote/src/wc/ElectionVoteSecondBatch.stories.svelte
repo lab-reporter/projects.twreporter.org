@@ -10,6 +10,7 @@
   import CouncilChart from '../lib/components/bar-chart/CouncilChart.svelte'
   import Hualien from '../lib/components/line-chart/Hualien.svelte'
   import TaipeiPartyScatter from '../lib/components/scatter-chart/TaipeiPartyScatter.svelte'
+  import TaipeiMayorCouncilScatter from '../lib/components/scatter-chart/TaipeiMayorCouncilScatter.svelte'
   import TppGogo from '../lib/components/nomination-units/TppGogo.svelte'
   import TaipeiMobilization from '../lib/components/line-chart/TaipeiMobilization.svelte'
 
@@ -40,6 +41,8 @@
           <Hualien {config} {ratio} />
         {:else if name === 'taipei-party-scatter'}
           <TaipeiPartyScatter {config} {ratio} />
+        {:else if name === 'taipei-mayor-council-scatter'}
+          <TaipeiMayorCouncilScatter {config} {ratio} />
         {:else if name === 'tpp-gogo'}
           <TppGogo {config} {ratio} />
         {:else if name === 'city-result-map'}

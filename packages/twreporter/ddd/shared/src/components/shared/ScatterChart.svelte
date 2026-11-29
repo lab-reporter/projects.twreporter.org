@@ -216,6 +216,24 @@
             y2={yScale.range()[0]}
           />{/if}
         {#if showTrendLine && trend}
+          {#if showXAxis && yScale.domain()[0] < 0 && yScale.domain()[1] > 0}
+            <line
+              class="baseline"
+              x1={left}
+              x2={xScale.range()[1]}
+              y1={yScale(0)}
+              y2={yScale(0)}
+            />
+          {/if}
+          {#if showYAxis && xScale.domain()[0] < 0 && xScale.domain()[1] > 0}
+            <line
+              class="baseline"
+              x1={xScale(0)}
+              x2={xScale(0)}
+              y1={10}
+              y2={yScale.range()[0]}
+            />
+          {/if}
           <defs
             ><clipPath id={clipId}
               ><rect
