@@ -247,7 +247,8 @@ function graphicConfig(defaults: GraphicDefaults) {
               .default(defaults.valueSeries ?? [])
               .meta({
                 title: '顯示數值的系列',
-                description: '輸入系列名稱，例如國民黨、民進黨；留空代表全部。',
+                description:
+                  '輸入系列名稱，例如國民黨、民進黨。有排名設定時，選取的系列會與前幾名一併顯示。兩項皆未設定時，顯示全部。',
               }),
             showValues: barChartShowValuesSchema.default(
               defaults.showValues ?? true,

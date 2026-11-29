@@ -764,7 +764,21 @@
             {/each}
             <g class="value-layer" pointer-events="none">
               {#each plottedGroups as group}
+                {@const topBars =
+                  valueTopN === undefined
+                    ? undefined
+                    : [...group.bars]
+                        .sort((a, b) => b.value - a.value)
+                        .slice(0, valueTopN)}
                 {#each group.bars as bar, barIndex}
+                  {@const showValue =
+                    showValues &&
+                    bar.value !== 0 &&
+                    ((topBars === undefined && !valueSeries.length) ||
+                      valueSeries.includes(bar.series) ||
+                      topBars?.includes(bar) ||
+                      hovered?.bar === bar ||
+                      hoveredSeries === bar.series)}
                   {@const start = Math.min(bar.start, bar.end)}
                   {@const length = Math.abs(bar.end - bar.start)}
                   {@const before =
@@ -799,10 +813,12 @@
                               ? 'right'
                               : 'center'
                         : valueLabel.position}
-                    {#if showValues && ((valueTopN !== undefined ? [...group.bars]
-                            .sort((a, b) => b.value - a.value)
-                            .slice(0, valueTopN)
-                            .includes(bar) : !valueSeries.length || valueSeries.includes(bar.series)) || hovered?.bar === bar || hoveredSeries === bar.series) && bar.value !== 0 && valueLabel.text && (position === 'outside' || ((horizontal ? visibleLength : band) > estimatedLabelWidth( [valueLabel.text], ) + 8 && (horizontal ? band : visibleLength) > 16))}
+                    {@const fits =
+                      position === 'outside' ||
+                      ((horizontal ? visibleLength : band) >
+                        estimatedLabelWidth([valueLabel.text]) + 8 &&
+                        (horizontal ? band : visibleLength) > 16)}
+                    {#if showValue && valueLabel.text && fits}
                       <text
                         class="value"
                         style:stroke-opacity={isDimmed(bar) ? 0 : 0.8}
