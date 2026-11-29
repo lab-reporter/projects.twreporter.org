@@ -36,21 +36,25 @@ export const thirdBatch = defineElectionBatch({
       name: thirdComparisonMap,
       city: taoyuan,
       title: '2026桃園市長選舉結果與2022比較地圖',
+      subtitle: '',
     },
     '6-tc-comparison-map': {
       name: thirdComparisonMap,
       city: taichung,
       title: '2026台中市長選舉結果與2022比較地圖',
+      subtitle: '',
     },
     '7-tn-comparison-map': {
       name: thirdComparisonMap,
       city: tainan,
       title: '2026台南市長選舉結果與2022比較地圖',
+      subtitle: '',
     },
     '8-kh-comparison-map': {
       name: thirdComparisonMap,
       city: kaohsiung,
       title: '2026高雄市長選舉結果與2022比較地圖',
+      subtitle: '',
     },
   },
 })
