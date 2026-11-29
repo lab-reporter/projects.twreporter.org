@@ -117,7 +117,7 @@
     min-height: 0;
   }
   section :global(h2.title) {
-    padding: 10px 12px;
+    padding: 6px;
     background: var(--neutral-gray-200);
     text-align: center;
     font-size: var(--text-s);
