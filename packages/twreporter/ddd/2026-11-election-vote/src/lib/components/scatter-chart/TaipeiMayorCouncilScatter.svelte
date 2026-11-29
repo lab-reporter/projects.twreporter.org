@@ -105,7 +105,7 @@
 
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 15px;
     min-height: 0;
   }
 
