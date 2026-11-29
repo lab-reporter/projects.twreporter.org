@@ -100,7 +100,7 @@
               valuePosition:
                 age.series === '未滿40歲'
                   ? ('left' as const)
-                  : age.series === '60歲以上'
+                  : age.series === '60歲及以上'
                     ? ('right' as const)
                     : ('center' as const),
             })),
