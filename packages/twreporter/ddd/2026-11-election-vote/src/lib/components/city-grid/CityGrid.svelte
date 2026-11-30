@@ -293,7 +293,8 @@
   }
   .grid {
     display: grid;
-    gap: var(--cell-gap);
+    row-gap: var(--cell-gap);
+    column-gap: 1px;
     flex: 1 1 auto;
     min-height: 0;
     aspect-ratio: var(--city-grid-aspect-ratio, 3 / 4);
@@ -433,7 +434,8 @@
       text-align: right;
     }
     .grid {
-      gap: min(var(--cell-gap), 2px);
+      row-gap: min(var(--cell-gap), 2px);
+      column-gap: 1px;
       aspect-ratio: auto;
     }
     .chart:not(.sized) .city {
