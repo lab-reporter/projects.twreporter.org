@@ -5,3 +5,4 @@ storybook-static
 *.local
 *.log
 .DS_Store
+/playcanvas/pcconfig.json
