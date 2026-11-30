@@ -9,6 +9,7 @@
     areaColor,
     indexAreaResults,
     indexHistoricalAreaResults,
+    noLeader,
     type HistoricalCityGeometry,
   } from './data.ts'
   import DistrictVillageMap from './DistrictVillageMap.svelte'
@@ -156,14 +157,12 @@
         label: candidate.姓名.trim(),
         mobilizationRate: candidate.催票率.text,
         count: districtResults ? count : null,
-        color: `var(${resolvePartyColor(candidate.政黨).colorVar})`,
       }))
   })
   function shortPartyName(name: string) {
     return name.replace('中國國民黨', '國民黨').replace('民主進步黨', '民進黨')
   }
   const legend = $derived.by(() => {
-    if (!previous) return rankedCandidates
     const candidates = new Map<string, { label: string; color: string }>()
     for (const data of [results.data, historicalQuery.data]) {
       for (const result of data?.values() ?? []) {
@@ -183,32 +182,46 @@
   })
   const comparisonRows = $derived.by(() => {
     if (!previous || focus) return []
-    const oldColors = previous.districts.features.map(({ properties }) =>
-      areaColor(historicalTownships.data?.get(properties.districtCode)),
+    const oldColors = new Map(
+      previous.districts.features.map(({ properties: { districtCode } }) => [
+        districtCode,
+        areaColor(historicalTownships.data?.get(districtCode)),
+      ]),
     )
-    const newColors = current.districts.features.map(({ properties }) =>
-      areaColor(townshipQuery.data?.get(properties.districtCode)),
+    const districts = current.districts.features.map(
+      ({ properties: { districtCode } }) => ({
+        previous: oldColors.get(districtCode),
+        current: areaColor(townshipQuery.data?.get(districtCode)),
+      }),
     )
     return majorParties.map((party) => {
       const token = partyColorVars[party]
+      const currentLeads = districts.filter(({ current }) => current === token)
       return {
         party,
         previous: historicalTownships.data
-          ? oldColors.filter((color) => color === token).length
+          ? [...oldColors.values()].filter((color) => color === token).length
           : null,
-        current: townshipQuery.data
-          ? newColors.filter((color) => color === token).length
-          : null,
+        current: townshipQuery.data ? currentLeads.length : null,
+        flipped:
+          historicalTownships.data && townshipQuery.data
+            ? currentLeads.filter(
+                ({ previous }) =>
+                  previous !== undefined &&
+                  previous !== noLeader &&
+                  previous !== token,
+              ).length
+            : null,
       }
     })
   })
 </script>
 
-{#snippet status(query: typeof results)}
-  {#if query.isPending}
-    <p class="status" role="status">開票資料載入中……</p>
-  {:else if query.isError}
+{#snippet status(query: Pick<typeof results, 'isPending' | 'isError'>)}
+  {#if query.isError}
     <p class="status" role="status">無法載入開票資料。</p>
+  {:else if query.isPending}
+    <p class="status" role="status">開票資料載入中……</p>
   {/if}
 {/snippet}
 
@@ -296,15 +309,11 @@
         {:else}
           {#each comparisonRows as row (row.party)}
             {@const count = year === 2022 ? row.previous : row.current}
-            {@const change =
-              row.current !== null && row.previous !== null
-                ? Math.max(row.current - row.previous, 0)
-                : null}
             <tr>
               <th scope="row">{shortPartyName(row.party)}</th>
               <td>{count === null ? '—' : `${count} 區`}</td>
               {#if year === 2026}<td
-                  >{change === null ? '—' : `${change} 區`}</td
+                  >{row.flipped === null ? '—' : `${row.flipped} 區`}</td
                 >{/if}
             </tr>
           {/each}
@@ -374,42 +383,16 @@
         </div>
       {/each}
     </div>
-  {/if}
-  {#if previous && (results.data || historicalQuery.data)}
-    <div class="legend-container" class:ranked={!previous}>
-      {#if !previous && focus}
-        <p class="district-name">{focus.properties.name}</p>
-      {/if}
-      {#if previous && comparisonGradient}
+    {@render status({
+      isPending: results.isPending || cityCandidates.isPending,
+      isError: results.isError || cityCandidates.isError,
+    })}
+  {:else if results.data || historicalQuery.data}
+    <div class="legend-container">
+      {#if comparisonGradient}
         {@render gradientLegend()}
       {:else}
-        <Legend align="center" items={legend}>
-          {#snippet children(label)}
-            {@const candidate = !previous
-              ? rankedCandidates.find((item) => item.label === label)
-              : undefined}
-            {#if candidate}
-              <div class="candidate-legend-row">
-                <span class="candidate-name">{label}</span>
-                <span class="candidate-share"
-                  >{candidate.mobilizationRate}%</span
-                >
-                <span class="candidate-count"
-                  >{candidate.count === null
-                    ? '—'
-                    : focus
-                      ? `${formatNumber(candidate.count)}票`
-                      : `${candidate.count}區`}</span
-                >
-              </div>
-            {:else}
-              {label}
-            {/if}
-          {/snippet}
-        </Legend>
-      {/if}
-      {#if !previous}
-        {@render status(results)}
+        <Legend align="center" items={legend} />
       {/if}
     </div>
   {/if}
@@ -567,36 +550,6 @@
   .legend-container :global(.legend > li > span) {
     outline: 1px solid var(--neutral-gray-100);
   }
-  .ranked :global(.legend) {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    width: fit-content;
-    margin: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .legend-container.ranked {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 1;
-    width: max-content;
-    max-width: calc(100% - 16px);
-  }
-  .candidate-legend-row {
-    display: grid;
-    grid-template-columns: 3em 6ch max-content;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-  }
-  .candidate-share {
-    text-align: right;
-  }
-  .candidate-count {
-    padding-left: 6px;
-    border-left: 1px solid var(--neutral-gray-300);
-  }
   .district-name {
     margin: 0 0 4px;
     text-align: right;
@@ -630,7 +583,6 @@
     color: var(--neutral-gray-700);
     font-size: var(--text-xs);
   }
-  .ranked .status,
   .comparison-summary .status {
     text-align: right;
     -webkit-text-stroke: 3px var(--neutral-gray-100);

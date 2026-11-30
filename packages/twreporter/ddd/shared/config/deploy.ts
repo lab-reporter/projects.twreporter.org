@@ -92,6 +92,10 @@ export async function deployProject(
       ),
     )
   }
+
+  if (stylesDirectory) await uploadDirectory(stylesDirectory, 'styles')
+  await uploadDirectory('storybook-static', 'storybook')
+
   for (const { destination, schemaFile, versioned } of releases) {
     if (versioned) {
       await bucket.upload(schemaFile, {
@@ -112,7 +116,5 @@ export async function deployProject(
     }
   }
 
-  if (stylesDirectory) await uploadDirectory(stylesDirectory, 'styles')
-  await uploadDirectory('storybook-static', 'storybook')
   console.log(`Storybook: ${publicRoot}/storybook/index.html`)
 }

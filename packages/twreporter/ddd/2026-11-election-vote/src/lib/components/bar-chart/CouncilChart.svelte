@@ -21,6 +21,7 @@
     { series: '其他', column: '其他席次', color: 'var(--elec-gray-3)' },
     { series: '民進黨', column: '民進黨席次', color: 'var(--elec-dpp)' },
   ] as const
+  const oldestAgeSeries = '60歲及以上'
   const ages = [
     {
       series: '未滿40歲',
@@ -38,7 +39,7 @@
       color: 'var(--elec-red-4)',
     },
     {
-      series: '60歲及以上',
+      series: oldestAgeSeries,
       column: '60歲以上（人）',
       color: 'var(--elec-red-5)',
     },
@@ -100,7 +101,7 @@
               valuePosition:
                 age.series === '未滿40歲'
                   ? ('left' as const)
-                  : age.series === '60歲及以上'
+                  : age.series === oldestAgeSeries
                     ? ('right' as const)
                     : ('center' as const),
             })),
@@ -142,6 +143,11 @@
     <div class="chart-container" class:party={kind === 'party'}>
       <BarChart
         {...barChartOptions(entry)}
+        valueSeries={kind === 'age'
+          ? entry.valueSeries?.map((series) =>
+              series === '60歲以上' ? oldestAgeSeries : series,
+            )
+          : entry.valueSeries}
         valuePosition={kind === 'party'
           ? 'left'
           : kind === 'sex'

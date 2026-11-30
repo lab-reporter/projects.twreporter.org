@@ -152,7 +152,11 @@ export type ElectionBatchConfig = {
 
 function graphicConfig(defaults: GraphicDefaults) {
   const { scatterTitles } = defaults
-  return createShellConfigSchema({ ...defaults, wide: false, backdrop: true })
+  const config = createShellConfigSchema({
+    ...defaults,
+    wide: false,
+    backdrop: true,
+  })
     .pick({ title: true, subtitle: true, footnotes: true, ratio: true })
     .extend({
       ...(scatterTitles && {
@@ -328,7 +332,7 @@ function graphicConfig(defaults: GraphicDefaults) {
               .string()
               .trim()
               .regex(/^\d+(?:\.\d+)?(?:[ ,]+\d+(?:\.\d+)?)*$/)
-              .default(defaults.gapDasharray ?? '6 4')
+              .default(defaults.gapDasharray ?? '1 10')
               .meta({
                 title: '缺資料連線虛線樣式',
                 description: '依序輸入線段與間隔長度，例如 6 4，單位 px。',
@@ -539,6 +543,8 @@ function graphicConfig(defaults: GraphicDefaults) {
           }
         : {},
     )
+  return z
+    .preprocess((value) => (value === undefined ? {} : value), config)
     .meta({
       title: defaults.title,
       'ui:order': [

@@ -32,6 +32,6 @@ From the project directory, use `pnpm deploy:dev` for a preview or `pnpm deploy:
 
 Open the Storybook URL printed by the deploy and copy the URLs below the graphic. Each deploy publishes Storybook to `storybook/index.html`. CMS previews use `storybook/iframe.html` with the story ID in the query string. Update existing CMS embeds once to use the stable script, schema, and preview URLs.
 
-If a deploy fails, rerun the same `pnpm deploy:dev` or `pnpm deploy:prod` command to get a new build ID. For a versioned rollback, copy the previous `embed-<build-id>.js` over that version's `embed.js` with `gcloud storage cp --cache-control=no-cache`.
+If a deploy fails, rerun the same `pnpm deploy:dev` or `pnpm deploy:prod` command to get a new build ID. To roll back a versioned release, use `gcloud storage cp --cache-control=no-cache` to restore `schema-<build-id>.json` to `schema.json` and `embed-<build-id>.js` to `embed.js` from the same build.
 
 Omit `version` to publish timestamped scripts and schemas.

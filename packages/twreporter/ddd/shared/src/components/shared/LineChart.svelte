@@ -44,7 +44,7 @@
     showAllXTicks = false,
     yTickCount = 5,
     connectGaps = true,
-    gapDasharray = '6 4',
+    gapDasharray = '1 10',
     lineWidth = 4,
     linePointRadius = 4.5,
     formatX = String,
@@ -480,7 +480,7 @@
                   fill="none"
                   stroke={group.color}
                   stroke-width={lineWidth}
-                  stroke-dasharray="1 10"
+                  stroke-dasharray={gapDasharray}
                   stroke-linecap="round"
                 />
               {/each}

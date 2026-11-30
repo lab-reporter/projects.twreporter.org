@@ -83,7 +83,7 @@
 
 <svelte:window
   onpointerdown={(event) => {
-    if (event.target instanceof Node && !legendElement?.contains(event.target))
+    if (legendElement && !event.composedPath().includes(legendElement))
       clearTouch()
   }}
 />

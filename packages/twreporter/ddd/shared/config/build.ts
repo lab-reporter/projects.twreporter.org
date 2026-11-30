@@ -25,6 +25,10 @@ export async function buildProject(
         resolve(directory, `embed-${timestamp}.js`),
         resolve(directory, 'embed.js'),
       )
+      await copyFile(
+        resolve(directory, 'schema.json'),
+        resolve(directory, `schema-${timestamp}.json`),
+      )
     }
   }
 }
