@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { resolveShellRatio } from '@lab-reporter/ddd-shared/utils/shell-ratio.ts'
   import { flip } from 'svelte/animate'
   import { MediaQuery } from 'svelte/reactivity'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import Shell from '@lab-reporter/ddd-shared/components/shared/Shell.svelte'
   import Tooltip from '@lab-reporter/ddd-shared/components/shared/Tooltip.svelte'
+  import { createNumberFormatter } from '@lab-reporter/ddd-shared/utils/format.ts'
   import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic-data.svelte.ts'
   import { buildDonorStackedBar } from '../lib/components/donor-stacked-bar/data.ts'
   import { donorStackedBarConfigSchema } from '../lib/components/donor-stacked-bar/types.ts'
@@ -29,10 +31,10 @@
       }
     }
   })
-  const numberFormat = new Intl.NumberFormat('zh-TW', {
+  const numberFormat = createNumberFormatter({
     maximumFractionDigits: 1,
   })
-  const mobileTickFormat = new Intl.NumberFormat('zh-TW', {
+  const mobileTickFormat = createNumberFormatter({
     maximumFractionDigits: 1,
     useGrouping: false,
   })
@@ -121,6 +123,7 @@
     bind:footnotes={config.footnotes}
     wide={config.wide}
     backdrop={config.backdrop}
+    ratio={resolveShellRatio(props.ratio, config.ratio)}
     editable={graphic.editable}
     empty={!chart.data.rows.length}
     emptyMessage="資料中沒有政治獻金。"

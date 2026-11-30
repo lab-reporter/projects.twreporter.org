@@ -1,21 +1,57 @@
 <script lang="ts">
   import { generateAssetUrls } from '../../utils/asset-urls.ts'
-  import type { ComponentProps } from '../types.ts'
+  import type {
+    ComponentAttributes,
+    ComponentExtraProps,
+    ComponentProps,
+  } from '../types.ts'
   import TextAreaCopy from './TextAreaCopy.svelte'
 
   const {
     componentName,
+    version,
     tagName,
+    previewStoryId,
     src,
     config,
-  }: ComponentProps & {
-    componentName: string
-    tagName?: string
-  } = $props()
+    ratio,
+    sources,
+    extraProps = {},
+  }: Pick<ComponentProps, 'config' | 'ratio'> &
+    Partial<Pick<ComponentProps, 'src'>> & {
+      componentName: string
+      version?: number
+      tagName?: string
+      previewStoryId?: string
+      sources?: Record<string, string>
+      extraProps?: ComponentExtraProps
+    } = $props()
+  const attributes = $derived.by(() => {
+    const props: ComponentAttributes = { ...extraProps, config }
+    if (ratio !== undefined) props.ratio = ratio
+    if (sources) {
+      props.sources = JSON.stringify(
+        Object.fromEntries(
+          Object.entries(sources).map(([id, url]) => [
+            id,
+            new URL(url, document.baseURI).href,
+          ]),
+        ),
+      )
+    } else if (src !== undefined) {
+      props.src = src
+    }
+    return props
+  })
   const { embedCode, schemaUrl, storybookIFrameUrl } = $derived(
-    generateAssetUrls(componentName, { src, config }, tagName),
+    generateAssetUrls(
+      componentName,
+      attributes,
+      tagName,
+      previewStoryId,
+      version,
+    ),
   )
-  let status = $state('')
 </script>
 
 <div class="embed-code-container">
@@ -33,7 +69,7 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    gap: 10px;
+    gap: 5px;
     flex-wrap: wrap;
   }
 </style>

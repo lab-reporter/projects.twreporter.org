@@ -1,9 +1,24 @@
+<script module lang="ts">
+  import { QueryCache, QueryClient } from '@tanstack/svelte-query'
+
+  export function createLayoutQueryClient() {
+    const refresh =
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).has('refresh')
+
+    return new QueryClient({
+      defaultOptions: {
+        queries: { refetchInterval: refresh ? 10_000 : false },
+      },
+      queryCache: new QueryCache({
+        onError: (error) => console.error(error),
+      }),
+    })
+  }
+</script>
+
 <script lang="ts">
-  import {
-    QueryCache,
-    QueryClient,
-    QueryClientProvider,
-  } from '@tanstack/svelte-query'
+  import { QueryClientProvider } from '@tanstack/svelte-query'
   import type { Snippet } from 'svelte'
   import { fontStylesheetUrl } from '../../utils/fonts'
   import { keystoneEditorDomains } from '../../utils/domains'
@@ -11,23 +26,30 @@
   const {
     children,
     hideInEditor = false,
-  }: { children: Snippet; hideInEditor?: boolean } = $props()
-  const queryClient = new QueryClient({
-    queryCache: new QueryCache({
-      onError: (error) => console.error(error),
-    }),
-  })
-</script>
+    queryClient = createLayoutQueryClient(),
+  }: {
+    children: Snippet
+    hideInEditor?: boolean
+    queryClient?: QueryClient
+  } = $props()
 
-<svelte:head>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin="anonymous"
-  />
-  <link rel="stylesheet" href={fontStylesheetUrl} />
-</svelte:head>
+  // Share the font links across bundles before child charts measure text.
+  if (typeof document !== 'undefined') {
+    for (const [rel, href, crossOrigin] of [
+      ['preconnect', 'https://fonts.googleapis.com', ''],
+      ['preconnect', 'https://fonts.gstatic.com', 'anonymous'],
+      ['stylesheet', fontStylesheetUrl, 'anonymous'],
+    ]) {
+      if (document.head.querySelector(`link[rel="${rel}"][href="${href}"]`))
+        continue
+      const link = document.createElement('link')
+      link.rel = rel
+      link.href = href
+      if (crossOrigin) link.crossOrigin = crossOrigin
+      document.head.append(link)
+    }
+  }
+</script>
 
 <link
   rel="stylesheet"
@@ -135,17 +157,20 @@
     --text-m: 18px;
     --text-l: 24px;
     --text-xl: 28px;
+    --compact-text-s: 14px;
+    --compact-text-m: 16px;
+    --compact-text-l: 18px;
+    --compact-text-xl: 24px;
     --text-xl-leading: 1.3;
     --text-color: var(--neutral-gray-800);
   }
 
   @media (max-width: 767px) {
     .theme {
-      --text-xs: 12px;
-      --text-s: 14px;
-      --text-m: 16px;
-      --text-l: 18px;
-      --text-xl: 22px;
+      --text-s: var(--compact-text-s);
+      --text-m: var(--compact-text-m);
+      --text-l: var(--compact-text-l);
+      --text-xl: var(--compact-text-xl);
     }
   }
 

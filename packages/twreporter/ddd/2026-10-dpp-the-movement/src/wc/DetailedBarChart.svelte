@@ -1,8 +1,10 @@
 <script lang="ts">
+  import { resolveShellRatio } from '@lab-reporter/ddd-shared/utils/shell-ratio.ts'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import Shell from '@lab-reporter/ddd-shared/components/shared/Shell.svelte'
   import Tooltip from '@lab-reporter/ddd-shared/components/shared/Tooltip.svelte'
   import ChipSelector from '@lab-reporter/ddd-shared/components/shared/ChipSelector.svelte'
+  import { createNumberFormatter } from '@lab-reporter/ddd-shared/utils/format.ts'
   import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic-data.svelte.ts'
   import { detailedBarChartConfigSchema } from '../lib/components/detailed-bar-chart/types.ts'
   import { buildDetailedBarChart } from '../lib/components/detailed-bar-chart/data.ts'
@@ -79,7 +81,7 @@
       }))
       .sort((a, b) => b.amount - a.amount),
   )
-  const numberFormat = new Intl.NumberFormat('zh-TW', {
+  const numberFormat = createNumberFormatter({
     maximumFractionDigits: 1,
   })
 </script>
@@ -112,6 +114,7 @@
     bind:footnotes={config.footnotes}
     wide={config.wide}
     backdrop={config.backdrop}
+    ratio={resolveShellRatio(props.ratio, config.ratio)}
     editable={graphic.editable}
     empty={!filter.groups.length}
     emptyMessage="此範圍沒有捐款資料。"

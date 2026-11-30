@@ -10,7 +10,12 @@ export function createStorybookConfig(
   configDirectory: string,
 ): StorybookConfig {
   const root = resolve(configDirectory, '..')
-  const staticDirs = []
+  const staticDirs = [
+    {
+      from: resolve(import.meta.dirname, 'storybook-assets'),
+      to: '/storybook-assets',
+    },
+  ]
   for (const directory of ['public', 'local']) {
     const from = resolve(root, directory)
     if (existsSync(from)) {
@@ -23,19 +28,28 @@ export function createStorybookConfig(
     addons: [
       dirname(require.resolve('@storybook/addon-docs/package.json')),
       dirname(require.resolve('@storybook/addon-svelte-csf/package.json')),
+      resolve(import.meta.dirname, 'storybook-branding/preset.ts'),
     ],
     framework: dirname(require.resolve('@storybook/svelte-vite/package.json')),
+    features: {
+      menuOnboardingChecklist: false,
+      sidebarOnboardingChecklist: false,
+    },
+    previewAnnotations: [
+      resolve(import.meta.dirname, 'storybook-backgrounds.ts'),
+    ],
     previewHead: (head) => `${head}
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-      <link rel="stylesheet" href="${fontStylesheetUrl}">
+      <link rel="stylesheet" href="${fontStylesheetUrl}" crossorigin="anonymous">
       <style>body { font-family: 'Roboto Slab', 'Noto Sans TC', sans-serif; }</style>`,
     viteFinal(config) {
       config.publicDir = false
-      const componentScript = globSync('components/**/*.js', {
+      const timestamp = globSync('components/**/*.js', {
         cwd: resolve(root, 'dist'),
-      })[0]
-      const timestamp = componentScript?.match(/-(\d+)\.js$/)?.[1]
+      })
+        .map((file) => file.match(/-(\d+)\.js$/)?.[1])
+        .find((value) => value !== undefined)
 
       config.define = {
         ...config.define,

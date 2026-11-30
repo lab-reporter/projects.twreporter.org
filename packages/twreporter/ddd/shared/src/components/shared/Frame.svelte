@@ -3,6 +3,7 @@
   import type { HTMLAttributes } from 'svelte/elements'
 
   type Props = HTMLAttributes<HTMLDivElement> & {
+    beforeHeader?: Snippet
     topLeft?: Snippet
     topRight?: Snippet
     bottomLeft?: Snippet
@@ -11,6 +12,7 @@
   }
 
   let {
+    beforeHeader,
     topLeft,
     topRight,
     bottomLeft,
@@ -23,10 +25,11 @@
 
 <div class="container">
   <div class={['frame', className]} {...rest}>
+    {@render beforeHeader?.()}
     {#if topLeft || topRight}
       <div class="top">
         {#if topLeft}
-          <div class="corner">{@render topLeft()}</div>
+          <div class="corner left">{@render topLeft()}</div>
         {/if}
         {#if topRight}
           <div class="corner right">{@render topRight()}</div>
@@ -67,7 +70,7 @@
     height: 100%;
     padding: var(--top) var(--right) var(--bottom) var(--left);
     flex-direction: column;
-    gap: 20px;
+    gap: 15px;
   }
 
   .top,
@@ -80,7 +83,7 @@
   }
 
   .bottom {
-    margin-top: auto;
+    margin-top: 10px;
     align-items: flex-end;
   }
 

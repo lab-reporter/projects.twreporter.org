@@ -1,0 +1,19 @@
+{
+  "title": "",
+  "footnotes": [],
+  "wide": false,
+  "backdrop": true,
+  "seriesColumn": "series",
+  "valueColumn": "value",
+  "orientation": "vertical",
+  "mode": "grouped",
+  "chartBackdrop": true,
+  "barGap": 4,
+  "groupGap": 10,
+  "showXAxis": true,
+  "showValues": true,
+  "showTotals": true,
+  "showLegend": true,
+  "seriesColors": [],
+  "annotations": []
+}

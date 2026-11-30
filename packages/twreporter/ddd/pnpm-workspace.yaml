@@ -1,14 +1,20 @@
 packages:
+  - '2026-11-election-vote'
+  - '2026-11-election-promises'
   - '2026-09-school-traffic'
   - '2026-10-dpp-the-movement'
   - '2026-05-lawmaker'
   - '2026-07-kodokushi'
+  - 'atlas'
   - 'node-graph'
   - 'shared'
 
 allowBuilds:
   '@clerk/shared': true
+  # Optional native subdependencies pulled in by mapshaper.
+  better-sqlite3: false
   esbuild: true
+  msgpackr-extract: false
 
 patchedDependencies:
   '@reuters-graphics/graphics-components@3.2.0': patches/@reuters-graphics__graphics-components@3.2.0.patch
