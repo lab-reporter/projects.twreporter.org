@@ -1,25 +1,16 @@
-﻿<script>
+﻿<script lang="ts">
+    import type { ComponentProps } from "svelte";
     import { membersIdentityByName } from "../assets/data-store.js";
-    import Tooltip from "./Tooltip.svelte";
+    import Tooltip, { partyColor } from "./Tooltip.svelte";
 
-    export let tableData = [
-        {
-            vitae: "dolorem",
-            lectus: "ipsum",
-            quisquam: "quia",
-        },
-        {
-            vitae: "amet",
-            lectus: "consectetur",
-            quisquam: "adipisci",
-        },
-    ];
-    export let style;
+    type Row = Record<string, string | undefined>;
+    export let tableData: Row[];
+    export let style: string;
     const columns = tableData.length ? Object.keys(tableData[0]) : [];
 
     // table column width
-    export let firstColumnWidth = "var(--firstColumnWidth)"; // 可為數字(px)或字串(%, px, rem, ch等)
-    function normalizeWidth(v) {
+    export let firstColumnWidth: string | number = "var(--firstColumnWidth)";
+    function normalizeWidth(v: string | number) {
         if (v == null) return null;
         if (typeof v === "number" && isFinite(v)) return `${v}px`;
         const s = String(v).trim();
@@ -33,7 +24,7 @@
             : null;
 
     // Tooltip
-    function identityInfoFor(cellText) {
+    function identityInfoFor(cellText: string | undefined) {
         if (!cellText) return null;
         const parts = String(cellText)
             .split("\n")
@@ -42,10 +33,7 @@
 
         const identities = [];
         for (const part of parts) {
-            const match =
-                $membersIdentityByName && $membersIdentityByName.get
-                    ? $membersIdentityByName.get(part)
-                    : null;
+            const match = $membersIdentityByName.get(part);
             if (match) {
                 const committee = match.時任委員會 || "";
                 const whip = match.時任黨團幹部 || "";
@@ -61,50 +49,32 @@
         return { identities };
     }
 
-    // Map of party to text color for cells
-    const PARTY_COLOR_MAP = {
-        國民黨: "var(--party-kmt-hl)",
-        民進黨: "var(--party-dpp-hl)",
-        民眾黨: "var(--party-tpp-hl)",
-        時代力量: "var(--party-npp-hl)",
-    };
-
     // Split a cell text into lines and attach color per name based on party
-    function getCellParts(cellText) {
-        const raw = cellText == null ? "" : String(cellText);
+    function getCellParts(raw = "") {
         const lines = raw
             .split("\n")
             .map((s) => s.trim())
             .filter(Boolean);
         const parts = lines.map((name, idx) => {
-            const match =
-                $membersIdentityByName && $membersIdentityByName.get
-                    ? $membersIdentityByName.get(name)
-                    : null;
-            const party = match && match.時任黨籍 ? match.時任黨籍 : "";
-            const color =
-                party && PARTY_COLOR_MAP[party] ? PARTY_COLOR_MAP[party] : "";
+            const match = $membersIdentityByName.get(name);
+            const color = match ? partyColor(match.時任黨籍) : "";
             return { text: name, color, br: idx < lines.length - 1 };
         });
         // If nothing matched or empty, fallback to raw text as a single part (no color)
-        return parts.length ? parts : [{ text: raw, color: "" }];
+        return parts.length ? parts : [{ text: raw, color: "", br: false }];
     }
 
-    let tooltip = null; // { x, y, identities } or null
-    function onEnter(e, info) {
+    let tooltip: ComponentProps<typeof Tooltip> | null = null;
+    function onEnter(e: MouseEvent, info: ReturnType<typeof identityInfoFor>) {
         tooltip = info;
         updatePos(e);
-    }
-
-    function onMove(e) {
-        if (tooltip) updatePos(e);
     }
 
     function onLeave() {
         tooltip = null;
     }
 
-    function updatePos(e) {
+    function updatePos(e: MouseEvent) {
         const offset = 12;
         const { clientX, clientY } = e;
         tooltip = tooltip && {
@@ -115,11 +85,11 @@
     }
 
     // Merging cell based on empty cell
-    function isEmptyValue(val) {
-        return val == null || String(val).trim() === "";
+    function isEmptyValue(val: string | undefined) {
+        return !val?.trim();
     }
 
-    function getColspan(row, i) {
+    function getColspan(row: Row, i: number) {
         const cur = row[columns[i]];
         if (isEmptyValue(cur)) return 1;
         const isLast = i === columns.length - 1;
@@ -130,7 +100,7 @@
         return 1;
     }
 
-    function isSpannedByPrev(row, i) {
+    function isSpannedByPrev(row: Row, i: number) {
         if (i === 0) return false;
         return getColspan(row, i - 1) > 1;
     }
@@ -158,7 +128,7 @@
                             colspan={getColspan(row, i)}
                             on:mouseenter={(e) =>
                                 onEnter(e, identityInfoFor(row[col]))}
-                            on:mousemove={onMove}
+                            on:mousemove={updatePos}
                             on:mouseleave={onLeave}
                         >
                             {#each getCellParts(row[col]) as part, idx}

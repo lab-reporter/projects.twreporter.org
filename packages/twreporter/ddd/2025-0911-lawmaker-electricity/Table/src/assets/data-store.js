@@ -8,32 +8,13 @@ import membersIdentityData_11 from './4.2_立委身分.json';
 export let membersIdentity = writable(membersIdentityData_11);
 
 // 由身分名單建立姓名索引的派生 store
-export const membersIdentityByName = derived(membersIdentity, ($list) => {
-    const map = new Map();
-    if (Array.isArray($list)) {
-        for (const m of $list) {
-            if (m && m.姓名) map.set(m.姓名, m);
-        }
-    }
-    return map;
-});
-
-// 各屆資料映射
-const speechByTerm = {
-    10: membersSpeechData_10,
-    11: membersSpeechData_11
-};
-
-const identityByTerm = {
-    10: membersIdentityData_10,
-    11: membersIdentityData_11
-};
+export const membersIdentityByName = derived(membersIdentity, ($list) =>
+    new Map($list.map(member => [member.姓名, member]))
+);
 
 export function membersSpeech(term = 11) {
-    const t = Number(term);
-    const speech = speechByTerm[t] ?? membersSpeechData_11;
-    const identity = identityByTerm[t] ?? membersIdentityData_11;
-    membersIdentity.set(identity);
-    return readable(speech);
+    const tenth = term === 10;
+    membersIdentity.set(tenth ? membersIdentityData_10 : membersIdentityData_11);
+    return readable(tenth ? membersSpeechData_10 : membersSpeechData_11);
 }
 

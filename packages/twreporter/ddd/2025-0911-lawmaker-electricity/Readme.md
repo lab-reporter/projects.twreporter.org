@@ -8,6 +8,4 @@ Custom Table and Wordcloud with D3 cloud library in Svelte and Vite
 
 ## Usage
 
-locate to the different component first then install/dev/build
-`cd table`
-`cd wordcloud`
+Run `pnpm install` in the parent `ddd` workspace. Then run `pnpm dev`, `pnpm check-types`, or `pnpm build` in `Table` or `WordCloud`.

@@ -117,6 +117,9 @@ importers:
       '@tsconfig/svelte':
         specifier: ^5.0.4
         version: 5.0.8
+      '@types/d3-cloud':
+        specifier: ^1.2.9
+        version: 1.2.9
       svelte:
         specifier: ^5.38.1
         version: 5.56.10

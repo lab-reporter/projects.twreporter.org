@@ -1,9 +1,12 @@
-<script>
+<script lang="ts">
 	import cloud from 'd3-cloud';
 	import { onMount, onDestroy } from 'svelte';
 
+	type Word = { text: string; value: number };
+	type LayoutWord = cloud.Word & Word & { size: number };
+
 	// Props
-	export let words = [];
+	export let words: Word[] = [];
 	export let width = 320;
 	export let height = 320;
 	export let padding = 2;
@@ -13,12 +16,12 @@
 	export let colH = 35;
 	export let colS = 70;
 
-	let layoutResult = [];
-	let rerunTimeout;
+	let layoutResult: LayoutWord[] = [];
+	let rerunTimeout: ReturnType<typeof setTimeout>;
 
 	let minValue = 0;
 	let maxValue = 1;
-	function colorFor(v) {
+	function colorFor(v: number) {
 		if (!Number.isFinite(minValue) || !Number.isFinite(maxValue)) return '#ccc';
 		if (!Number.isFinite(v)) return '#ccc';
 		if (minValue === maxValue) return `hsl(${colH}, ${colS}%, 45%)`;
@@ -28,8 +31,8 @@
 		return `hsl(${colH}, ${saturation}%, ${lightness}%)`;
 	}
 
-	function computeScale(minVal, maxVal) {
-		return function (v) {
+	function computeScale(minVal: number, maxVal: number) {
+		return function (v: number) {
 			if (!Number.isFinite(minVal) || !Number.isFinite(maxVal)) return minFont;
 			if (minVal === maxVal) return (minFont + maxFont) / 2;
 			const t = (v - minVal) / (maxVal - minVal);
@@ -44,12 +47,7 @@
 			maxValue = 1;
 			return;
 		}
-		const prepared = words
-			.map((w) => ({
-				text: w.text ?? String(w.word ?? w.label ?? ''),
-				value: Number(w.value ?? w.size ?? 1)
-			}))
-			.filter((w) => w.text);
+		const prepared = words.filter((w) => w.text);
 
 		const values = prepared.map((d) => d.value);
 		minValue = Math.min(...values);
@@ -58,7 +56,7 @@
 
 		const rotFn = randomRotate ? () => (Math.random() > 0.5 ? 90 : 0) : () => 0;
 
-		const layout = cloud()
+		const layout = cloud<LayoutWord>()
 			.size([width, height])
 			.words(
 				prepared.map((d) => ({

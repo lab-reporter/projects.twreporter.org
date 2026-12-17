@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import Header from './lib/Header.svelte';
 	import Footer from './lib/Footer.svelte';
 	import WordCloud from './lib/WordCloud.svelte';
@@ -34,7 +34,7 @@
 					'資料整理：簡毅慧  ｜  設計：江世民'
 				]
 	);
-	const formatWords = (data) =>
+	const formatWords = (data: Pick<(typeof rawData1A)[number], 'token' | 'count'>[]) =>
 		data.map((d) => ({
 			text: d.token,
 			value: Number(d.count)

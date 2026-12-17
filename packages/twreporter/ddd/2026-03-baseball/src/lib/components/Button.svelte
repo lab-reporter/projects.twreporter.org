@@ -3,8 +3,7 @@
     import { onDestroy } from "svelte";
     import type { HTMLButtonAttributes } from "svelte/elements";
 
-    // @ts-expect-error: Currently, web-haptics/svelte doesn't have type declaration files.
-    import { createWebHaptics } from "web-haptics/svelte";
+    import { WebHaptics } from "web-haptics";
 
     const {
         children,
@@ -13,14 +12,14 @@
         ...buttonProps
     }: { children: Snippet; raw?: boolean } & HTMLButtonAttributes = $props();
 
-    const { trigger, destroy } = createWebHaptics();
-    onDestroy(destroy);
+    const haptics = new WebHaptics();
+    onDestroy(() => haptics.destroy());
 </script>
 
 <button
     {...buttonProps}
     onclick={(e) => {
-        trigger();
+        haptics.trigger();
         onclick?.(e);
     }}
     class:default-style={!raw}

@@ -10,7 +10,7 @@
     "generate": "tsx scripts/generate.ts",
     "build": "vite build",
     "start": "vite preview",
-    "lint": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
+    "check-types": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^5.0.3",
