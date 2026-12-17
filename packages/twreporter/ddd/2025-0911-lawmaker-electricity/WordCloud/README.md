@@ -1,13 +1,13 @@
 # D3 Cloud in Svelte and Vite
 
 install
-```npm install```
+`pnpm install`
 
 dev environment
-```npm run dev```
+`pnpm run dev`
 
 build and deploy to GCP
-```npm run deploy```
+`pnpm run deploy`
 
 embed code
 ```
