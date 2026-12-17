@@ -1,23 +1,29 @@
-<script>
+<script module lang="ts">
+    const partyColors = new Map([
+        ["國民黨", "var(--party-kmt-hl)"],
+        ["民進黨", "var(--party-dpp-hl)"],
+        ["民眾黨", "var(--party-tpp-hl)"],
+        ["時代力量", "var(--party-npp-hl)"],
+    ]);
+
+    export function partyColor(party: string) {
+        return partyColors.get(party) ?? "";
+    }
+</script>
+
+<script lang="ts">
     import { onMount, onDestroy } from "svelte";
     export let x = 0;
     export let y = 0;
-    // identities: Array<{ name: string, party: string, committee?: string, whip?: string }>
-    export let identities = [];
-
-    // 依黨籍回傳對應的 root CSS 變數顏色
-    const PARTY_VAR_MAP = {
-        國民黨: "var(--party-kmt-hl)",
-        民進黨: "var(--party-dpp-hl)",
-        民眾黨: "var(--party-tpp-hl)",
-        時代力量: "var(--party-npp-hl)",
-    };
-    function partyColor(party) {
-        return PARTY_VAR_MAP[party] || "";
-    }
+    export let identities: {
+        name: string;
+        party: string;
+        committee: string;
+        whip: string;
+    }[] = [];
 
     let containerWidth = 0;
-    let resizeObserver;
+    let resizeObserver: ResizeObserver | undefined;
 
     function updateContainerWidth() {
         const el = document.querySelector(".container");

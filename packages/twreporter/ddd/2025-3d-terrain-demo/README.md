@@ -40,7 +40,7 @@ When `doc-id` is omitted, the component falls back to the existing URL search-pa
 ### Local preview
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Open `/` for preview mode and `/?edit` for edit mode.

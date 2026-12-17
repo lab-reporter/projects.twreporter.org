@@ -3,13 +3,13 @@
 Add `?term=` to the slug to choose different term's database
 
 install
-`npm install`
+`pnpm install`
 
 dev environment
-`npm run dev`
+`pnpm run dev`
 
 build and deploy to GCP
-`npm run deploy`
+`pnpm run deploy`
 
 embed code
 

@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "deploy": "npm run build && gcloud storage cp ./dist/assets/index.js gs://projects.twreporter.org/twreporter/ddd/2025-0823-vote/index.js --cache-control='no-cache' --content-type='text/javascript; charset=utf-8'",
-    "deploy:iframe": "npm run generate && cd iframe && gcloud storage cp * gs://projects.twreporter.org/twreporter/ddd/2025-0823-vote/iframe/ --content-type='text/html; charset=utf-8' --cache-control='public, max-age=300'",
+    "deploy": "pnpm run build && gcloud storage cp ./dist/assets/index.js gs://projects.twreporter.org/twreporter/ddd/2025-0823-vote/index.js --cache-control='no-cache' --content-type='text/javascript; charset=utf-8'",
+    "deploy:iframe": "pnpm run generate && cd iframe && gcloud storage cp * gs://projects.twreporter.org/twreporter/ddd/2025-0823-vote/iframe/ --content-type='text/html; charset=utf-8' --cache-control='public, max-age=300'",
     "generate": "tsx scripts/generate.ts",
     "build": "vite build",
     "start": "vite preview",
-    "lint": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
+    "check-types": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^5.0.3",

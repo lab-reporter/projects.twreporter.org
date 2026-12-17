@@ -31,14 +31,14 @@ Svelte 的 CSS 寫在每個元件的 `<style>` tag 裡面，除非加上 `:globa
 使用 [`output.yml`](output.yml) 檔案設定，可以自動生成所需的 iframe 元件，上傳至 GCP 後，在 `https://.../iframe/wc.html?download` 可以開啟下載頁
 
 ```
-npm run generate
+pnpm run generate
 ```
 
 ## 本機開發
 
 ```
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 ## 部署到 GCP
@@ -53,11 +53,11 @@ gcloud auth login
 ### 程式更新
 
 ```
-npm run deploy
+pnpm run deploy
 ```
 
 ### iframe 更新
 
 ```
-npm run deploy:iframe
+pnpm run deploy:iframe
 ```

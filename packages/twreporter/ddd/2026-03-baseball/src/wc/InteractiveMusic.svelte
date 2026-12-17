@@ -9,12 +9,11 @@
     } from "../lib/constants/interactive-music";
     import { getAudioElementContext } from "../lib/contexts/audio-element";
     import { useAnimationFrameTime } from "../lib/utils/animation-frame-time.svelte";
-    // @ts-expect-error: Currently, web-haptics/svelte doesn't have type declaration files.
     import { onDestroy } from "svelte";
-    import { createWebHaptics } from "web-haptics/svelte";
+    import { WebHaptics } from "web-haptics";
 
-    const { trigger, destroy } = createWebHaptics();
-    onDestroy(destroy);
+    const haptics = new WebHaptics();
+    onDestroy(() => haptics.destroy());
 
     let {
         songTitle,
@@ -121,7 +120,7 @@
     <div class="state-control">
         <button
             onclick={() => {
-                trigger();
+                haptics.trigger();
                 active = states.default;
             }}
             class:active={active.name == states.default.name}
@@ -129,7 +128,7 @@
         >
         <button
             onclick={() => {
-                trigger();
+                haptics.trigger();
                 active = states.alternative;
             }}
             class:active={active.name == states.alternative.name}

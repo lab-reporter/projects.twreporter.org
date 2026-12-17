@@ -6,11 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build --mode ${RELEASE:-dev}",
-    "deploy": "npm run build && gcloud storage cp ./dist/assets/*.js $BUCKET/js/assets/ --cache-control='no-cache' --content-type='text/javascript; charset=utf-8' && gcloud storage cp ./dist/assets/*.css $BUCKET/js/assets/ --cache-control='no-cache' --content-type='text/css; charset=utf-8' && gcloud storage cp ./dist/index.html $BUCKET/index.$RELEASE.html --cache-control='no-cache' --content-type='text/html; charset=utf-8' && gcloud storage cp -r ./dist/static/* $BUCKET/static/",
-    "deploy:dev": "BUCKET=gs://data-reporter-infographics/dev/2025-3d-terrain-demo RELEASE=dev npm run deploy",
-    "deploy:prod": "BUCKET=gs://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo RELEASE=prod npm run deploy",
+    "deploy": "pnpm run build && gcloud storage cp ./dist/assets/*.js $BUCKET/js/assets/ --cache-control='no-cache' --content-type='text/javascript; charset=utf-8' && gcloud storage cp ./dist/assets/*.css $BUCKET/js/assets/ --cache-control='no-cache' --content-type='text/css; charset=utf-8' && gcloud storage cp ./dist/index.html $BUCKET/index.$RELEASE.html --cache-control='no-cache' --content-type='text/html; charset=utf-8' && gcloud storage cp -r ./dist/static/* $BUCKET/static/",
+    "deploy:dev": "BUCKET=gs://data-reporter-infographics/dev/2025-3d-terrain-demo RELEASE=dev pnpm run deploy",
+    "deploy:prod": "BUCKET=gs://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo RELEASE=prod pnpm run deploy",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
+    "check-types": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^6.2.1",

@@ -34,6 +34,7 @@
 
   const cand = $derived($chartQuery.data)
 
+  $effect(() => {
     if (!cand || !chartCanvas) return
 
     // 設定圖表資料
@@ -49,7 +50,7 @@
         ((Math.max(...data.map((row) => row.value)) ?? 0) * 1.35) / 20000
       ) * 20000 // 設定 X 軸最大值為資料最大值的 1.3 倍，並四捨五入到最接近的萬位數
 
-    new Chart(chartCanvas, {
+    const chart = new Chart(chartCanvas, {
       type: 'bar',
       data: {
         labels: data.map((row) => row.label),
@@ -145,6 +146,8 @@
         },
       },
     })
+
+    return () => chart.destroy()
   })
 </script>
 
