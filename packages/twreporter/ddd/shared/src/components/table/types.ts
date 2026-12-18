@@ -55,7 +55,7 @@ const config = z.object({
 export const tableConfigSchema = defineEditor(config, {
   fields: { columns: { titleKey: 'label' } },
   groups: [
-    { title: '標題與註解', rows: ['title', 'label', 'footnotes'] },
+    { title: '標題與註解', story: true, rows: ['title', 'label', 'footnotes'] },
     { title: '表格欄位', rows: ['columns'] },
     {
       title: '版面與配色',
