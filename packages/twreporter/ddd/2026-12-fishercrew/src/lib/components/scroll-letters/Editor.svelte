@@ -2,7 +2,10 @@
   import Stage from './Stage.svelte'
   import { ARTBOARD, type ScrollLettersConfig } from './types.ts'
 
-  const { config }: { config: ScrollLettersConfig } = $props()
+  const {
+    config,
+    editable,
+  }: { config: ScrollLettersConfig; editable: boolean } = $props()
 
   let index = $state(0)
 </script>
@@ -19,15 +22,21 @@
       </button>
     {/each}
   </div>
-  <p>拖曳移動；Shift + 拖曳調整寬度；Option/Alt + 拖曳旋轉</p>
-  <div class="canvas" style:aspect-ratio="{ARTBOARD.width} / {ARTBOARD.height}">
+  {#if editable}
+    <p>拖曳移動；Shift + 拖曳調整寬度；Option/Alt + 拖曳旋轉</p>
+  {/if}
+  <div
+    class="canvas"
+    inert={!editable}
+    style:aspect-ratio="{ARTBOARD.width} / {ARTBOARD.height}"
+  >
     {#if config.steps[index]}
       <Stage
         letters={config.letters}
         steps={config.steps}
         {index}
         background
-        editable
+        {editable}
       />
     {/if}
   </div>

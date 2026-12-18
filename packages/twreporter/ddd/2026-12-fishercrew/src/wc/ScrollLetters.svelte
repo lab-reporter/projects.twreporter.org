@@ -22,8 +22,8 @@
 </script>
 
 {#if graphic.config}
-  {#if graphic.editable}
-    <Editor config={graphic.config} />
+  {#if graphic.preview}
+    <Editor config={graphic.config} editable={graphic.editable} />
   {:else}
     <Article config={graphic.config} {host} />
   {/if}

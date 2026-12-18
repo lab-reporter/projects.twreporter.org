@@ -9,6 +9,13 @@ export const GraphicSyncMessage = {
   Update: 'graphic:update',
 } as const
 
+export function getCmsPreviewMode() {
+  if (window.parent === window) return
+  const query = new URLSearchParams(window.location.search)
+  if (query.has('edit')) return 'edit'
+  if (query.has('cmsPreview')) return 'story'
+}
+
 const sourcesSchema = z.array(z.object({ id: z.string(), data: z.string() }))
 export type GraphicSources = z.infer<typeof sourcesSchema>
 
@@ -57,7 +64,7 @@ export function syncGraphic<Config>(
             lastLocal.config = JSON.stringify(values.config.get())
           }
           editorOrigin = event.origin
-          editable = new URLSearchParams(window.location.search).has('edit')
+          editable = getCmsPreviewMode() === 'edit'
         } catch (error) {
           console.error(error)
         }
