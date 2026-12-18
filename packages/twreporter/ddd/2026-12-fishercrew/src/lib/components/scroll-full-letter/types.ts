@@ -1,4 +1,7 @@
-import { defineEditor } from '@lab-reporter/ddd-shared/utils/graphic/config-schema.ts'
+import {
+  defineEditor,
+  imageUrlSchema,
+} from '@lab-reporter/ddd-shared/utils/graphic/config-schema.ts'
 import { z } from 'zod'
 
 export const DEFAULT_HIGHLIGHT_HEIGHT = 14.25
@@ -28,7 +31,7 @@ const translationSchema = defineEditor(
 
 const pageSchema = defineEditor(
   z.object({
-    src: z.url().meta({ title: '頁面圖片 URL' }),
+    src: imageUrlSchema.meta({ title: '頁面圖片 URL' }),
     translations: z.array(translationSchema).meta({
       title: '翻譯',
       description: '每段譯文對應一次捲動，標記位置從頁首算起',
@@ -54,7 +57,7 @@ const letterSchema = defineEditor(
 export const scrollFullLetterConfigSchema = defineEditor(
   z
     .object({
-      background: z.url().meta({ title: '桌機背景紋理 URL' }),
+      background: imageUrlSchema.meta({ title: '桌機背景紋理 URL' }),
       letters: z.array(letterSchema).min(1).meta({ title: '信件' }),
     })
     .meta({ title: '全版信件' }),

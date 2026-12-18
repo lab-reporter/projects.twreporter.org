@@ -36,7 +36,9 @@ const alignmentSchema = (title: string) =>
 export const karaokeConfig = {
   version: 1,
   configSchema: z.object({
-    audioUrl: z.string().min(1),
+    audioUrl: editorField(z.string().min(1).meta({ title: '音訊 URL' }), {
+      asset: 'audio',
+    }),
     volume: editorField(
       z
         .number()
@@ -54,7 +56,10 @@ export const karaokeConfig = {
     font: fontSchema.optional(),
     /** SVG path `d` strings, one per line in reading order. Each spans the full width, and the captions wrap from one to the next. */
     textPaths: z.array(z.string().min(1)).optional(),
-    backgroundImageUrl: z.string().min(1).optional(),
+    backgroundImageUrl: editorField(
+      z.string().min(1).optional().meta({ title: '背景圖片 URL' }),
+      { asset: 'image' },
+    ),
     alternativeCaptions: z
       .array(z.object({ captions: captionsSchema }))
       .optional(),

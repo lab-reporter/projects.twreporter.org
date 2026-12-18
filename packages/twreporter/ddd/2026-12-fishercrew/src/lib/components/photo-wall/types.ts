@@ -1,4 +1,7 @@
-import { defineEditor } from '@lab-reporter/ddd-shared/utils/graphic/config-schema.ts'
+import {
+  defineEditor,
+  imageUrlSchema,
+} from '@lab-reporter/ddd-shared/utils/graphic/config-schema.ts'
 import { z } from 'zod'
 
 const coordinates = {
@@ -44,7 +47,7 @@ function placements<T extends z.ZodObject>(position: T) {
 
 const image = defineEditor(
   z.object({
-    src: z.url().meta({ title: '圖片 URL' }),
+    src: imageUrlSchema.meta({ title: '圖片 URL' }),
     alt: z.string().optional().meta({ title: '替代文字' }),
     ...placements(photoPosition),
   }),
@@ -117,7 +120,7 @@ export const photoWallConfigSchema = defineEditor(
         .positive()
         .optional()
         .meta({ title: '手機高度（px）' }),
-      background: z.url().optional().meta({ title: '背景紋理 URL' }),
+      background: imageUrlSchema.optional().meta({ title: '背景紋理 URL' }),
       images: z.array(image).meta({ title: '圖片' }),
       texts: z.array(text).meta({ title: '文字' }),
     })
