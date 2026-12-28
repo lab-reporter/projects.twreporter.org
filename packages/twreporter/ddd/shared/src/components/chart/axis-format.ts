@@ -2,7 +2,6 @@ import { useMobileTicks } from '../../utils/graphic/scales.ts'
 import { createNumberFormatter } from '../../utils/text/format.ts'
 import type { ChineseNumberMode } from './config.ts'
 
-const chineseNumberThreshold = 10_000
 const formatChineseNumber = createNumberFormatter({
   notation: 'compact',
   useGrouping: false,
@@ -20,8 +19,12 @@ export function axisFormat(
   const enabled =
     useChineseNumber === 'always' ||
     (useChineseNumber === 'mobile' && useMobileTicks(width))
-  return (value: number) =>
-    enabled && Math.abs(value) >= chineseNumberThreshold
-      ? formatChineseNumber(value) + suffix
-      : format(value)
+  return (value: number) => {
+    const size = Math.abs(value)
+    if (!enabled || size < 1_000) return format(value)
+    // Intl has no 千 unit for zh-TW.
+    return size < 10_000
+      ? `${formatChineseNumber(value / 1_000)}千${suffix}`
+      : formatChineseNumber(value) + suffix
+  }
 }

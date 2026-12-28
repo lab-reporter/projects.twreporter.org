@@ -83,7 +83,7 @@ export const valueSuffix = z.string().optional().meta({ title: '數值後綴' })
 export const useChineseNumberSchema = editorField(
   z.enum(['never', 'mobile', 'always']).meta({
     title: '數值軸使用中文單位',
-    description: '1 萬以上的刻度改用萬、億，例如 10萬、1億。',
+    description: '1 千以上的刻度改用千、萬、億，例如 5千、10萬、1億。',
   }),
   {
     widget: 'radio',

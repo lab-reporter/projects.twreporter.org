@@ -129,9 +129,6 @@
   let active = $state<string>()
   let hovered = $state.raw<Point>()
   let tooltipPosition = $state<TooltipPosition>()
-  const formatTickX = $derived(
-    axisFormat(formatX, { useChineseNumber, width, suffix: xSuffix }),
-  )
   const formatTickY = $derived(
     axisFormat(formatY, { useChineseNumber, width, suffix: valueSuffix }),
   )
@@ -216,7 +213,7 @@
               visibility={hovered &&
               Math.abs(xScale(tick) - xScale(hovered.x)) <
                 (estimateLabelWidth(formatX(hovered.x), xAxisFontSize) +
-                  estimateLabelWidth(formatTickX(tick), xAxisFontSize)) /
+                  estimateLabelWidth(formatX(tick), xAxisFontSize)) /
                   2 +
                   layout.hoverLabelGap
                 ? 'hidden'
@@ -227,7 +224,7 @@
               font-size={xAxisFontSize}
               x={xScale(tick)}
               y={height - layout.tickBaselineInset * xFontScale}
-              text-anchor="middle">{formatTickX(tick)}</AxisTick
+              text-anchor="middle">{formatX(tick)}</AxisTick
             >{/if}
         {/each}
         {#each yTicks as tick}
