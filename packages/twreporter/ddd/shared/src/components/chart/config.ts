@@ -80,6 +80,17 @@ export const valueColumn = column
   .default(chartDefaults.valueColumn)
   .meta({ title: '數值' })
 export const valueSuffix = z.string().optional().meta({ title: '數值後綴' })
+export const useChineseNumberSchema = editorField(
+  z.enum(['never', 'mobile', 'always']).meta({
+    title: '數值軸使用中文單位',
+    description: '1 萬以上的刻度改用萬、億，例如 10萬、1億。',
+  }),
+  {
+    widget: 'radio',
+    enumNames: { never: '不使用', mobile: '僅手機版', always: '一律使用' },
+  },
+)
+export type ChineseNumberMode = z.infer<typeof useChineseNumberSchema>
 export const tickCount = z.number().int().min(1).max(20)
 export const xTickCountSchema = tickCount.meta({ title: 'X 軸刻度數量' })
 export const showXGridSchema = z.boolean().meta({ title: '顯示垂直網格線' })
@@ -114,6 +125,11 @@ export const baseChartSchema = createShellConfigSchema(chartDefaults).extend({
     .boolean()
     .default(chartDefaults.hoverFocusYAxis)
     .meta({ title: '滑過時標示 Y 軸' }),
+  valueSuffix,
+  useChineseNumber: useChineseNumberSchema.default(
+    chartDefaults.useChineseNumber,
+  ),
+  annotations,
 })
 
 export const xyFields = {
@@ -121,7 +137,6 @@ export const xyFields = {
   xColumn: column.default(axisDefaults.xColumn).meta({ title: 'X 軸' }),
   xLabel: z.string().optional().meta({ title: 'X 軸標題' }),
   xSuffix: z.string().optional().meta({ title: 'X 軸數值後綴' }),
-  annotations,
 }
 
 export const pointFields = {
@@ -204,6 +219,7 @@ export const tickCountRow = ['xTickCount', 'yTickCount'] as const
 
 export const valueAxisRows = [
   ['yLabel', 'valueSuffix'],
+  'useChineseNumber',
   ['yMin', 'yMax'],
   'yLabelHorizontalTexts',
   'annotations',

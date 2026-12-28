@@ -12,6 +12,7 @@ export const chartDefaults = {
   hoverFocusXAxis: true,
   hoverFocusYAxis: true,
   valueColumn: 'value',
+  useChineseNumber: 'never' as const,
 }
 
 export const barChartDefaults = {
@@ -69,5 +70,6 @@ export const jitterChartDefaults = {
   categoryColumn: 'category',
   stackVertically: false,
   valueScale: 'linear' as const,
+  useChineseNumber: 'mobile' as const,
   seriesStyles: [],
 }

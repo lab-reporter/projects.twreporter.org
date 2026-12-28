@@ -1,11 +1,11 @@
 import { extent, group, max, median } from 'd3-array'
 import { scaleBand, scaleLinear, scaleLog } from 'd3-scale'
 import { jitterChartDefaults as defaults } from '../chart/defaults.ts'
-import { breakpoints } from '../../utils/browser/media-query.ts'
+import { axisFormat } from '../chart/axis-format.ts'
 import { chartLayout } from '../../utils/graphic/chart-layout.ts'
 import { linearDomain, tickLabelWidth } from '../../utils/graphic/scales.ts'
 import { goldenRatio } from '../../utils/math/constants.ts'
-import { createNumberFormatter, formatNumber } from '../../utils/text/format.ts'
+import { formatNumber } from '../../utils/text/format.ts'
 import { textReplace } from '../../utils/text/text-replace.ts'
 import type { JitterLayoutOptions, JitterPoint } from './types.ts'
 
@@ -24,8 +24,6 @@ const layout = {
   },
   ticks: {
     minLabelWidth: 4,
-    compactThreshold: 10_000,
-    compactUnitWidth: 12,
     minLogLabels: 2,
     edgePadding: 2,
     horizontalGap: 8,
@@ -42,12 +40,6 @@ const layout = {
   },
   annotations: { lineOverhang: 8, medianBandFraction: 0.72 },
 } as const
-
-const compact = createNumberFormatter({
-  notation: 'compact',
-  useGrouping: false,
-  maximumSignificantDigits: 4,
-}).format
 
 function groupPoints(data: readonly JitterPoint[]) {
   const categories = [...new Set(data.map((point) => point.category))]
@@ -148,17 +140,18 @@ export class JitterLayout {
 
   private bounds = $derived(this.axis.scale.domain())
   private format = $derived(
-    this.chartWidth < breakpoints.largeMobile &&
-      this.bounds.some((n) => Math.abs(n) >= layout.ticks.compactThreshold)
-      ? compact
-      : formatNumber,
+    axisFormat(formatNumber, {
+      useChineseNumber:
+        this.options.useChineseNumber ?? defaults.useChineseNumber,
+      width: this.chartWidth,
+    }),
   )
   readonly tickHoverDistance = layout.ticks.hoverDistance
   tickWidth = $derived(
     Math.max(
       layout.ticks.minLabelWidth,
       tickLabelWidth(this.axis.ticks, this.format),
-    ) + (this.format === compact ? layout.ticks.compactUnitWidth : 0),
+    ),
   )
   inset = $derived(
     this.vertical

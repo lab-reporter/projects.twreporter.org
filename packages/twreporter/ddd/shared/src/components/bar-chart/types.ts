@@ -2,7 +2,6 @@ import { z } from 'zod'
 import { defineEditor, editorField } from '../../utils/graphic/config-schema.ts'
 import { barChartDefaults as defaults } from '../chart/defaults.ts'
 import {
-  annotations,
   type AnnotationLineConfig,
   type TooltipRow,
   baseChartSchema,
@@ -11,7 +10,6 @@ import {
   groupColumn,
   optionalColumn,
   valueColumn,
-  valueSuffix,
 } from '../chart/config.ts'
 
 export const barChartModeSchema = z.enum([
@@ -119,6 +117,7 @@ export type BarChartProps = {
   colors?: Readonly<Record<string, string>>
   annotations?: readonly BarChartAnnotation[]
   valueSuffix?: string
+  useChineseNumber?: BarChartConfig['useChineseNumber']
   formatValue?: (value: number) => string
 }
 
@@ -195,8 +194,6 @@ const config = baseChartSchema
     xAxisFontSize: barChartAxisFontSizeSchema.meta({ title: 'X 軸字級（px）' }),
     yAxisFontSize: barChartAxisFontSizeSchema.meta({ title: 'Y 軸字級（px）' }),
     axisLabel: z.string().optional().meta({ title: '數值軸標籤' }),
-    valueSuffix,
-    annotations,
   })
   .meta({ title: '長條圖設定' })
 
@@ -258,6 +255,7 @@ export const barChartConfigSchema = defineEditor(config, {
     axes: [
       'showXAxis',
       ['axisLabel', 'valueSuffix'],
+      'useChineseNumber',
       ['xAxisFontSize', 'yAxisFontSize'],
       'annotations',
     ],

@@ -4,11 +4,16 @@ export const chartLayout = {
   xAxisHeight: 26,
   tickLabelGap: 8,
   estimatedCharWidth: 8,
+  estimatedWideCharWidth: 14,
   baseFontSize: 14,
   labelLineHeightEm: 1.2,
   mobileTicksMaxWidth: 580,
 } as const
 
 export function estimateLabelWidth(label: string) {
-  return label.length * chartLayout.estimatedCharWidth
+  const wide = label.match(/[^\x00-\x7f]/g)?.length ?? 0
+  return (
+    (label.length - wide) * chartLayout.estimatedCharWidth +
+    wide * chartLayout.estimatedWideCharWidth
+  )
 }

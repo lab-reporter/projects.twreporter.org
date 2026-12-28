@@ -15,7 +15,11 @@
   import { verticalLabelParts } from '../../utils/text/vertical-label.ts'
   import { scaleLinear } from 'd3-scale'
   import AnnotationLine from '../chart/AnnotationLine.svelte'
-  import type { AnnotationLineConfig } from '../chart/config.ts'
+  import { axisFormat } from '../chart/axis-format.ts'
+  import type {
+    AnnotationLineConfig,
+    ChineseNumberMode,
+  } from '../chart/config.ts'
   import PlotGrid from '../chart/PlotGrid.svelte'
   import ChartPoint from '../chart/ChartPoint.svelte'
   import Legend from '../chart/Legend.svelte'
@@ -72,8 +76,11 @@
     yDomain,
     xTickCount = defaults.xTickCount,
     yTickCount = defaults.yTickCount,
-    formatX = String,
-    formatY = String,
+    xSuffix = '',
+    valueSuffix = '',
+    useChineseNumber = defaults.useChineseNumber,
+    formatX = (value) => `${value}${xSuffix}`,
+    formatY = (value) => `${value}${valueSuffix}`,
   }: {
     label: string
     title?: string
@@ -103,6 +110,9 @@
     yDomain?: AxisDomain
     xTickCount?: number
     yTickCount?: number
+    xSuffix?: string
+    valueSuffix?: string
+    useChineseNumber?: ChineseNumberMode
     formatX?: (value: number) => string
     formatY?: (value: number) => string
   } = $props()
@@ -112,6 +122,12 @@
   let active = $state<string>()
   let hovered = $state.raw<Point>()
   let tooltipPosition = $state<TooltipPosition>()
+  const formatTickX = $derived(
+    axisFormat(formatX, { useChineseNumber, width, suffix: xSuffix }),
+  )
+  const formatTickY = $derived(
+    axisFormat(formatY, { useChineseNumber, width, suffix: valueSuffix }),
+  )
   const points = $derived(
     data.filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y)),
   )
@@ -144,7 +160,7 @@
     showYAxis
       ? Math.max(
           layout.minYAxisWidth,
-          tickLabelWidth(yTicks, formatY) + chartLayout.tickLabelGap,
+          tickLabelWidth(yTicks, formatTickY) + chartLayout.tickLabelGap,
         )
       : layout.outerPadding,
   )
@@ -191,7 +207,7 @@
               visibility={hovered &&
               Math.abs(xScale(tick) - xScale(hovered.x)) <
                 (estimateLabelWidth(formatX(hovered.x)) +
-                  estimateLabelWidth(formatX(tick))) /
+                  estimateLabelWidth(formatTickX(tick))) /
                   2 +
                   layout.hoverLabelGap
                 ? 'hidden'
@@ -200,7 +216,7 @@
               class:focused={hoverFocusXAxis && !!hovered && tick === focusedX}
               x={xScale(tick)}
               y={height - layout.tickBaselineInset}
-              text-anchor="middle">{formatX(tick)}</text
+              text-anchor="middle">{formatTickX(tick)}</text
             >{/if}
         {/each}
         {#each yTicks as tick}
@@ -215,7 +231,7 @@
               x={left - chartLayout.tickLabelGap}
               y={yScale(tick)}
               text-anchor="end"
-              dominant-baseline="middle">{formatY(tick)}</text
+              dominant-baseline="middle">{formatTickY(tick)}</text
             >{/if}
         {/each}
         {#if showTrendLine && trend}

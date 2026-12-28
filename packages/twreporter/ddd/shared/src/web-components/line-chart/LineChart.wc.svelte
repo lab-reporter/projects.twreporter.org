@@ -66,7 +66,6 @@
         {colors}
         yDomain={[entry.yMin, entry.yMax]}
         formatX={(value) => `${value}${entry.xSuffix ?? ''}`}
-        formatValue={(value) => `${value}${entry.valueSuffix ?? ''}`}
       />
     {/snippet}
   </ChartGraphic>

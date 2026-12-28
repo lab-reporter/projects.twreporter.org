@@ -14,6 +14,7 @@ import {
   pointStyleRow,
   seriesStyleSchema,
   tooltipField,
+  useChineseNumberSchema,
   valueAxisRows,
   valueColumn,
 } from '../chart/config.ts'
@@ -70,6 +71,7 @@ const config = createChartConfigSchema(
       .default(defaults.stackVertically)
       .meta({ title: '垂直排列類別與分組' }),
     ...pointFields,
+    useChineseNumber: useChineseNumberSchema.default(defaults.useChineseNumber),
     annotations: z
       .array(jitterAnnotationSchema)
       .default(defaults.annotations)
@@ -140,6 +142,7 @@ export type JitterLayoutOptions = {
     | 'pointRadius'
     | 'showXAxis'
     | 'valueScale'
+    | 'useChineseNumber'
     | 'yLabel'
     | 'yMin'
     | 'yMax'

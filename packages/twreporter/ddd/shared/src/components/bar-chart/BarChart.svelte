@@ -14,6 +14,7 @@
   import TooltipOverlay from '../tooltip/TooltipOverlay.svelte'
   import TooltipRows from '../chart/TooltipRows.svelte'
   import AnnotationLine from '../chart/AnnotationLine.svelte'
+  import { axisFormat } from '../chart/axis-format.ts'
   import Legend from '../chart/Legend.svelte'
   import type { BarChartBar, BarChartProps } from './types.ts'
 
@@ -90,6 +91,7 @@
     annotations = [],
     axisLabel,
     valueSuffix = '',
+    useChineseNumber = defaults.useChineseNumber,
     formatValue = (value) =>
       mode === 'stacked-percent'
         ? `${Number(value.toFixed(1))}%`
@@ -121,6 +123,13 @@
     if (chartElement) observer.observe(chartElement)
     return () => observer.disconnect()
   })
+  const formatTick = $derived(
+    axisFormat(formatValue, {
+      useChineseNumber,
+      width: chartWidth,
+      suffix: valueSuffix,
+    }),
+  )
   let hoveredSeries = $state<string>()
   const inputGroups = $derived.by(() => {
     if (!hiddenValueLabels?.length) return rawGroups
@@ -318,7 +327,7 @@
             valueTicks?.map((tick) => tick.label) ??
               valueDomainScale
                 .ticks(layout.tickCount)
-                .map((tick) => formatValue(tick)),
+                .map((tick) => formatTick(tick)),
             xAxisFontSize,
           ) / 2,
         )
@@ -334,7 +343,7 @@
           valueTicks?.map((tick) => tick.label) ??
             valueDomainScale
               .ticks(layout.tickCount)
-              .map((tick) => formatValue(tick)),
+              .map((tick) => formatTick(tick)),
           yAxisFontSize,
         ) + tickLabelGap,
   )
@@ -690,7 +699,7 @@
                   text-anchor={horizontal ? 'middle' : 'end'}
                   dominant-baseline={horizontal ? undefined : 'middle'}
                   >{valueTicks?.find((item) => item.value === tick)?.label ??
-                    formatValue(tick)}</text
+                    formatTick(tick)}</text
                 >
               {/each}
               {#each plottedGroups as group, groupIndex}

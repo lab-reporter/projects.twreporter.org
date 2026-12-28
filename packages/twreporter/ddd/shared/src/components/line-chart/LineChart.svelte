@@ -17,7 +17,12 @@
   import { max } from 'd3-array'
   import { scaleLinear } from 'd3-scale'
   import AnnotationLine from '../chart/AnnotationLine.svelte'
-  import type { AnnotationLineConfig, TooltipRow } from '../chart/config.ts'
+  import { axisFormat } from '../chart/axis-format.ts'
+  import type {
+    AnnotationLineConfig,
+    ChineseNumberMode,
+    TooltipRow,
+  } from '../chart/config.ts'
   import Legend from '../chart/Legend.svelte'
   import TooltipOverlay, {
     type TooltipPosition,
@@ -86,7 +91,9 @@
     lineWidth = defaults.lineWidth,
     linePointRadius = defaults.linePointRadius,
     formatX = String,
-    formatValue = String,
+    valueSuffix = '',
+    useChineseNumber = defaults.useChineseNumber,
+    formatValue = (value) => `${value}${valueSuffix}`,
     valueTitle,
     valueColor,
     tooltipLabel,
@@ -130,6 +137,8 @@
     linePointRadius?: number
     yTickCount?: number
     formatX?: (value: number) => string
+    valueSuffix?: string
+    useChineseNumber?: ChineseNumberMode
     formatValue?: (value: number) => string
     valueTitle?: (series: string, x: number) => string | undefined
     valueColor?: (series: string, x: number) => string | undefined
@@ -154,6 +163,9 @@
       rows?: readonly PlottedPoint[]
     }
   >()
+  const formatTick = $derived(
+    axisFormat(formatValue, { useChineseNumber, width, suffix: valueSuffix }),
+  )
   const validData = $derived(
     data.filter(
       (point): point is PlottedPoint =>
@@ -267,7 +279,7 @@
       labelPadding,
       showXAxis ? estimateLabelWidth(formatX(xExtent[0])) / 2 : 0,
       showYAxis && yTicks.length
-        ? tickLabelWidth(yTicks, formatValue) + chartLayout.tickLabelGap
+        ? tickLabelWidth(yTicks, formatTick) + chartLayout.tickLabelGap
         : 0,
     ),
   )
@@ -440,7 +452,7 @@
                 x={left - chartLayout.tickLabelGap}
                 y={yScale(tick)}
                 text-anchor="end"
-                dominant-baseline="middle">{formatValue(tick)}</text
+                dominant-baseline="middle">{formatTick(tick)}</text
               >
             {/each}
           {/if}
