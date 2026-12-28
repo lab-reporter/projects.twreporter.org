@@ -4,7 +4,6 @@ import { jitterChartDefaults as defaults } from '../chart/defaults.ts'
 import { axisFormat } from '../chart/axis-format.ts'
 import { chartLayout } from '../../utils/graphic/chart-layout.ts'
 import { linearDomain, tickLabelWidth } from '../../utils/graphic/scales.ts'
-import { goldenRatio } from '../../utils/math/constants.ts'
 import { formatNumber } from '../../utils/text/format.ts'
 import { textReplace } from '../../utils/text/text-replace.ts'
 import type { JitterLayoutOptions, JitterPoint } from './types.ts'
@@ -35,8 +34,6 @@ const layout = {
   points: {
     gap: 2,
     bandFraction: 0.84,
-    // A golden-ratio step keeps neighboring clusters from lining up.
-    goldenRatioStep: 1 / goldenRatio,
   },
   annotations: { lineOverhang: 8, medianBandFraction: 0.72 },
 } as const
@@ -97,6 +94,33 @@ function valueAxis({
     ticks: major.length >= layout.ticks.minLogLabels ? major : ticks,
     lines,
   }
+}
+
+/** Finds the free spot closest to the center line for each sorted position. */
+function swarm(positions: readonly number[], spacing: number) {
+  const offsets: number[] = []
+  let first = 0
+  for (const position of positions) {
+    while (position - positions[first] >= spacing) first++
+    const near = offsets.slice(first).map((offset, index) => ({
+      offset,
+      reach: Math.sqrt(
+        spacing ** 2 - (position - positions[first + index]) ** 2,
+      ),
+    }))
+    const spots = near.flatMap(({ offset, reach }) => [
+      offset - reach,
+      offset + reach,
+    ])
+    const free = [0, ...spots]
+      .sort((a, b) => Math.abs(a) - Math.abs(b))
+      .find((x) =>
+        // Allow for rounding when dots touch.
+        near.every((dot) => Math.abs(x - dot.offset) > dot.reach - 1e-6),
+      )
+    offsets.push(free ?? 0)
+  }
+  return offsets
 }
 
 export class JitterLayout {
@@ -236,31 +260,27 @@ export class JitterLayout {
   }
 
   private placePoints(rows: readonly JitterPoint[], center: number) {
-    const { gap, bandFraction, goldenRatioStep } = layout.points
+    const { gap, bandFraction } = layout.points
     const spacing = this.radius * 2 + gap
-    const spread = Math.max(0, this.band * bandFraction - spacing)
-    // Cluster nearby dots in pixels, keeping their exact value on the numeric axis.
-    const clusters = group(
-      rows.filter((p) => this.inRange(p.value)),
-      (p) => Math.round(this.scale(p.value) / spacing),
+    const limit = Math.max(0, this.band * bandFraction - spacing) / 2
+    const dots = rows
+      .filter((p) => this.inRange(p.value))
+      .map((point) => ({ point, position: this.scale(point.value) }))
+      .sort((a, b) => a.position - b.position)
+    const offsets = swarm(
+      dots.map((dot) => dot.position),
+      spacing,
     )
-    const points = []
-    let i = 0
-    for (const cluster of clusters.values()) {
-      const length = Math.min(spread, (cluster.length - 1) * spacing)
-      const offset = (((++i * goldenRatioStep) % 1) - 0.5) * (spread - length)
-      const step = length / Math.max(1, cluster.length - 1)
-      for (const [index, point] of cluster.entries()) {
-        const jitter = center + offset - length / 2 + index * step
-        const position = this.scale(point.value)
-        points.push({
-          point,
-          x: this.vertical ? position : jitter,
-          y: this.vertical ? jitter : position,
-        })
+    const reach = max(offsets, Math.abs) ?? 0
+    const squeeze = reach > limit ? limit / reach : 1
+    return dots.map(({ point, position }, index) => {
+      const jitter = center + offsets[index] * squeeze
+      return {
+        point,
+        x: this.vertical ? position : jitter,
+        y: this.vertical ? jitter : position,
       }
-    }
-    return points
+    })
   }
 
   private referenceLine(value: number, start: number, end: number) {
