@@ -1,0 +1,33 @@
+{
+  "name": "2025-3d-terrain-demo-design",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode ${RELEASE:-dev}",
+    "deploy": "pnpm run build && gcloud storage cp --gzip-local=js ./dist/assets/*.js $BUCKET/js/assets/ --cache-control='no-cache' --content-type='text/javascript; charset=utf-8' && gcloud storage cp --gzip-local=css ./dist/assets/*.css $BUCKET/js/assets/ --cache-control='no-cache' --content-type='text/css; charset=utf-8' && gcloud storage cp --gzip-local=html ./dist/index.html $BUCKET/index.$RELEASE.html --cache-control='no-cache' --content-type='text/html; charset=utf-8' && gcloud storage cp -r --gzip-local=js,css,json ./dist/static/* $BUCKET/static/",
+    "deploy:dev": "BUCKET=gs://data-reporter-infographics/dev/2025-3d-terrain-demo RELEASE=dev pnpm run deploy",
+    "deploy:prod": "BUCKET=gs://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo RELEASE=prod pnpm run deploy",
+    "preview": "vite preview",
+    "check-types": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6.2.1",
+    "@tsconfig/svelte": "^5.0.5",
+    "@types/dompurify": "^3.0.5",
+    "@types/node": "^24.6.0",
+    "svelte": "^5.39.6",
+    "svelte-check": "^4.3.2",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.7"
+  },
+  "dependencies": {
+    "@reuters-graphics/graphics-components": "^3.6.0",
+    "@tanstack/svelte-query": "^6.0.3",
+    "archieml": "^0.5.0",
+    "cesium": "~1.140.0",
+    "dompurify": "^3.4.11",
+    "vite-plugin-static-copy": "^3.1.4"
+  }
+}

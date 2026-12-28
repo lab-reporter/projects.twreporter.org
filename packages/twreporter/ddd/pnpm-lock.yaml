@@ -207,6 +207,98 @@ importers:
         specifier: ^7.1.7
         version: 7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15)
 
+  2025-3d-terrain-demo-design:
+    dependencies:
+      '@reuters-graphics/graphics-components':
+        specifier: ^3.6.0
+        version: 3.10.1(@sveltejs/vite-plugin-svelte@6.2.4(svelte@5.56.10)(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15)))(@types/node@24.12.2)(lightningcss@1.33.0)(svelte@5.56.10)(tsx@4.23.15)(typescript@5.9.3)(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15))
+      '@tanstack/svelte-query':
+        specifier: ^6.0.3
+        version: 6.4.10(svelte@5.56.10)
+      archieml:
+        specifier: ^0.5.0
+        version: 0.5.0
+      cesium:
+        specifier: ~1.140.0
+        version: 1.140.0
+      dompurify:
+        specifier: ^3.4.11
+        version: 3.5.1
+      vite-plugin-static-copy:
+        specifier: ^3.1.4
+        version: 3.4.0(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15))
+    devDependencies:
+      '@sveltejs/vite-plugin-svelte':
+        specifier: ^6.2.1
+        version: 6.2.4(svelte@5.56.10)(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15))
+      '@tsconfig/svelte':
+        specifier: ^5.0.5
+        version: 5.0.9
+      '@types/dompurify':
+        specifier: ^3.0.5
+        version: 3.2.0
+      '@types/node':
+        specifier: ^24.6.0
+        version: 24.12.2
+      svelte:
+        specifier: ^5.39.6
+        version: 5.56.10
+      svelte-check:
+        specifier: ^4.3.2
+        version: 4.8.0(picomatch@4.0.7)(svelte@5.56.10)(typescript@5.9.3)
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
+      vite:
+        specifier: ^7.1.7
+        version: 7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15)
+
+  2025-3d-terrain-demo-nepal:
+    dependencies:
+      '@reuters-graphics/graphics-components':
+        specifier: ^3.6.0
+        version: 3.10.1(@sveltejs/vite-plugin-svelte@6.2.4(svelte@5.56.10)(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15)))(@types/node@24.12.2)(lightningcss@1.33.0)(svelte@5.56.10)(tsx@4.23.15)(typescript@5.9.3)(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15))
+      '@tanstack/svelte-query':
+        specifier: ^6.0.3
+        version: 6.4.10(svelte@5.56.10)
+      archieml:
+        specifier: ^0.5.0
+        version: 0.5.0
+      cesium:
+        specifier: ~1.140.0
+        version: 1.140.0
+      dompurify:
+        specifier: ^3.4.11
+        version: 3.5.1
+      vite-plugin-static-copy:
+        specifier: ^3.1.4
+        version: 3.4.0(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15))
+    devDependencies:
+      '@sveltejs/vite-plugin-svelte':
+        specifier: ^6.2.1
+        version: 6.2.4(svelte@5.56.10)(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15))
+      '@tsconfig/svelte':
+        specifier: ^5.0.5
+        version: 5.0.9
+      '@types/dompurify':
+        specifier: ^3.0.5
+        version: 3.2.0
+      '@types/node':
+        specifier: ^24.6.0
+        version: 24.12.2
+      svelte:
+        specifier: ^5.39.6
+        version: 5.56.10
+      svelte-check:
+        specifier: ^4.3.2
+        version: 4.8.0(picomatch@4.0.7)(svelte@5.56.10)(typescript@5.9.3)
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
+      vite:
+        specifier: ^7.1.7
+        version: 7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15)
+
   2026-03-baseball:
     dependencies:
       '@reuters-graphics/graphics-components':
@@ -2840,6 +2932,10 @@ packages:
 
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
+
+  '@types/dompurify@3.2.0':
+    resolution: {integrity: sha512-Fgg31wv9QbLDA0SpTOXO3MaxySc4DKGLi8sna4/Utjo4r3ZRPdCt4UQee8BWr+Q5z21yifghREPJGYaEOEIACg==}
+    deprecated: This is a stub types definition. dompurify provides its own type definitions, so you do not need this installed.
 
   '@types/earcut@2.1.4':
     resolution: {integrity: sha512-qp3m9PPz4gULB9MhjGID7wpo3gJ4bTGXm7ltNDsmOvsPduTeHp8wSW9YckBj3mljeOh4F0m2z/0JKAALRKbmLQ==}
@@ -8100,6 +8196,10 @@ snapshots:
       '@types/d3-zoom': 3.0.8
 
   '@types/deep-eql@4.0.2': {}
+
+  '@types/dompurify@3.2.0':
+    dependencies:
+      dompurify: 3.5.1
 
   '@types/earcut@2.1.4': {}
 
