@@ -13,6 +13,7 @@ export const chartDefaults = {
   hoverFocusYAxis: true,
   valueColumn: 'value',
   useChineseNumber: 'never' as const,
+  yLabelHorizontalTexts: [],
 }
 
 export const barChartDefaults = {
@@ -31,7 +32,6 @@ export const axisDefaults = {
   xColumn: 'x',
   showYAxis: true,
   showYGrid: true,
-  yLabelHorizontalTexts: [],
   yTickCount: 5,
 }
 

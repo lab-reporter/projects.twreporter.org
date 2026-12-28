@@ -15,6 +15,9 @@
   import TooltipRows from '../chart/TooltipRows.svelte'
   import AnnotationLine from '../chart/AnnotationLine.svelte'
   import { axisFormat } from '../chart/axis-format.ts'
+  import AxisTick from '../chart/AxisTick.svelte'
+  import AxisTitle from '../chart/AxisTitle.svelte'
+  import PlotGrid from '../chart/PlotGrid.svelte'
   import Legend from '../chart/Legend.svelte'
   import type { BarChartBar, BarChartProps } from './types.ts'
 
@@ -90,6 +93,7 @@
     showLegend = defaults.showLegend,
     annotations = [],
     axisLabel,
+    yLabelHorizontalTexts,
     valueSuffix = '',
     useChineseNumber = defaults.useChineseNumber,
     formatValue = (value) =>
@@ -459,6 +463,7 @@
   const ticks = $derived(
     valueTicks?.map((tick) => tick.value) ?? valueScale.ticks(tickCount),
   )
+  const tickPositions = $derived(ticks.map((tick) => valueScale(tick)))
   const baseline = $derived(valueScale(0))
   const categoryCount = $derived(stacked ? nonemptyGroups.length : bars.length)
   const categoryLength = $derived(
@@ -623,6 +628,13 @@
         : nearestTick(ticks, hovered.bar.value)),
   )
 
+  const valueAxisFocused = $derived(
+    hovered !== undefined && (horizontal ? hoverFocusXAxis : hoverFocusYAxis),
+  )
+  const categoryAxisFocused = $derived(
+    hovered !== undefined && (horizontal ? hoverFocusYAxis : hoverFocusXAxis),
+  )
+
   function isDimmed(bar: BarChartBar) {
     return hoveredSeries !== undefined
       ? bar.series !== hoveredSeries
@@ -640,7 +652,6 @@
   <div
     class="chart"
     class:plain={!chartBackdrop}
-    class:axis-hovered={hovered !== undefined}
     bind:this={chartElement}
     bind:clientWidth={chartWidth}
   >
@@ -655,7 +666,11 @@
     {/if}
     <div class="plot-body">
       {#if axisLabel && !horizontal}
-        <p class="axis-label y-label">{axisLabel}</p>
+        <AxisTitle
+          text={axisLabel}
+          vertical
+          horizontalTexts={yLabelHorizontalTexts}
+        />
       {/if}
       <div class="plot" bind:clientWidth={width} bind:clientHeight={height}>
         {#if width}
@@ -667,25 +682,20 @@
           >
             <desc id={descriptionId}>{description}</desc>
             <g transform="translate({leftGutter}, {topGutter})">
+              <PlotGrid
+                right={plotWidth}
+                top={0}
+                bottom={plotHeight}
+                showXAxis={false}
+                showYAxis={false}
+                x={horizontal && showXAxis && showXGrid ? tickPositions : []}
+                y={horizontal ? [] : tickPositions}
+              />
               {#each horizontal && !showXAxis ? [] : ticks as tick (tick)}
                 {@const position = valueScale(tick)}
-                {#if !horizontal || showXGrid}<line
-                    class="grid"
-                    {...axisLine(position)}
-                  />{/if}
-                <text
-                  class="tick"
-                  class:axis-focus-disabled={!(horizontal
-                    ? hoverFocusXAxis
-                    : hoverFocusYAxis)}
-                  class:axis-focused={tick === focusedTick}
-                  style:font-size={horizontal
-                    ? xAxisFontSize
-                      ? `${xAxisFontSize}px`
-                      : undefined
-                    : yAxisFontSize
-                      ? `${yAxisFontSize}px`
-                      : undefined}
+                <AxisTick
+                  focused={valueAxisFocused ? tick === focusedTick : undefined}
+                  font-size={horizontal ? xAxisFontSize : yAxisFontSize}
                   x={horizontal ? position : -tickLabelGap}
                   y={horizontal
                     ? xAxisPosition === 'top'
@@ -699,7 +709,7 @@
                   text-anchor={horizontal ? 'middle' : 'end'}
                   dominant-baseline={horizontal ? undefined : 'middle'}
                   >{valueTicks?.find((item) => item.value === tick)?.label ??
-                    formatTick(tick)}</text
+                    formatTick(tick)}</AxisTick
                 >
               {/each}
               {#each plottedGroups as group, groupIndex}
@@ -791,15 +801,11 @@
                     {#if !stacked && horizontal}
                       {#if bar.label && categoryTickVisible(groupIndex, plottedGroups.length) && categoryTickVisible(barIndex, group.bars.length)}
                         {@const lines = bar.label.split(/\r\n|\r|\n/)}
-                        <text
-                          class="category"
-                          class:axis-focus-disabled={!(horizontal
-                            ? hoverFocusYAxis
-                            : hoverFocusXAxis)}
-                          class:axis-focused={hovered?.bar === bar}
-                          style:font-size={yAxisFontSize
-                            ? `${yAxisFontSize}px`
+                        <AxisTick
+                          focused={categoryAxisFocused
+                            ? hovered?.bar === bar
                             : undefined}
+                          font-size={yAxisFontSize}
                           x={-tickLabelGap - negativeValueGutter}
                           y={center}
                           text-anchor="end"
@@ -811,21 +817,19 @@
                               >{line}</tspan
                             >
                           {/each}
-                        </text>
+                        </AxisTick>
                       {/if}
                     {:else if !stacked}
                       {#if bar.label && showXAxis && categoryTickVisible(groupIndex, plottedGroups.length) && categoryTickVisible(barIndex, group.bars.length)}
-                        <text
-                          class="category bar-label"
-                          class:axis-focus-disabled={!hoverFocusXAxis}
-                          class:axis-focused={hovered?.bar === bar}
-                          style:font-size={xAxisFontSize
-                            ? `${xAxisFontSize}px`
+                        <AxisTick
+                          focused={categoryAxisFocused
+                            ? hovered?.bar === bar
                             : undefined}
+                          font-size={xAxisFontSize ?? '0.9em'}
                           x={center}
                           y={categoryLabelY}
                           text-anchor="middle"
-                          >{bar.label.replace(/\r\n|\r|\n/g, '')}</text
+                          >{bar.label.replace(/\r\n|\r|\n/g, '')}</AxisTick
                         >
                       {/if}
                     {/if}
@@ -852,13 +856,11 @@
                   {@const lines = horizontal
                     ? group.stackLabel.split(/\r\n|\r|\n/)
                     : [group.stackLabel.replace(/\r\n|\r|\n/g, '')]}
-                  <text
-                    class="category"
-                    style:font-size={(
-                      horizontal ? yAxisFontSize : xAxisFontSize
-                    )
-                      ? `${horizontal ? yAxisFontSize : xAxisFontSize}px`
+                  <AxisTick
+                    focused={categoryAxisFocused
+                      ? group.bars.some((bar) => bar === hovered?.bar)
                       : undefined}
+                    font-size={horizontal ? yAxisFontSize : xAxisFontSize}
                     x={horizontal
                       ? -tickLabelGap - negativeValueGutter
                       : group.center}
@@ -875,7 +877,7 @@
                           : undefined}>{line}</tspan
                       >
                     {/each}
-                  </text>
+                  </AxisTick>
                 {/if}
                 {#if group.label && (horizontal || showXAxis) && (!groupedStacks || groupIndex === 0 || plottedGroups[groupIndex - 1].outerIndex !== group.outerIndex) && categoryTickVisible(groupIndex, plottedGroups.length)}
                   {@const groupCenter = groupedStacks
@@ -891,16 +893,12 @@
                     {@const firstBaseline =
                       layout.categoryBaselineEm -
                       ((lines.length - 1) * chartLayout.labelLineHeightEm) / 2}
-                    <text
-                      class="category"
-                      class:emphasized={group.emphasized}
-                      class:axis-focus-disabled={!(horizontal
-                        ? hoverFocusYAxis
-                        : hoverFocusXAxis)}
-                      class:axis-focused={hovered?.labels === group.label}
-                      style:font-size={yAxisFontSize
-                        ? `${yAxisFontSize}px`
+                    <AxisTick
+                      emphasized={group.emphasized}
+                      focused={categoryAxisFocused
+                        ? hovered?.labels === group.label
                         : undefined}
+                      font-size={yAxisFontSize}
                       x={-tickLabelGap - barLabelGutter - negativeValueGutter}
                       y={groupCenter}
                       text-anchor="end"
@@ -914,24 +912,20 @@
                           >{line}</tspan
                         >
                       {/each}
-                    </text>
+                    </AxisTick>
                   {:else}
-                    <text
-                      class="category"
-                      class:axis-focus-disabled={!(horizontal
-                        ? hoverFocusYAxis
-                        : hoverFocusXAxis)}
-                      class:axis-focused={hovered?.labels === group.label}
-                      style:font-size={xAxisFontSize
-                        ? `${xAxisFontSize}px`
+                    <AxisTick
+                      focused={categoryAxisFocused
+                        ? hovered?.labels === group.label
                         : undefined}
+                      font-size={xAxisFontSize}
                       x={groupCenter}
                       y={categoryLabelY +
                         (hasBarLabels
                           ? categoryFontSize + layout.groupLabelGap
                           : 0)}
                       text-anchor="middle"
-                      >{group.label.replace(/\r\n|\r|\n/g, '')}</text
+                      >{group.label.replace(/\r\n|\r|\n/g, '')}</AxisTick
                     >
                   {/if}
                 {/if}
@@ -1101,7 +1095,7 @@
       </TooltipOverlay>
     {/if}
     {#if axisLabel && horizontal && showXAxis}
-      <p class="axis-label bottom">{axisLabel}</p>
+      <AxisTitle text={axisLabel} />
     {/if}
   </div>
 {/if}
@@ -1130,28 +1124,12 @@
     padding: 0;
     background: transparent;
   }
-  .axis-label {
-    margin: 0 0 0 4px;
-    color: var(--neutral-gray-700);
-    letter-spacing: 0.025em;
-  }
-  .axis-label.bottom {
-    margin: 0;
-    text-align: center;
-  }
   .plot-body {
     display: flex;
     align-items: center;
     flex: 1 1 auto;
     min-height: 0;
     min-width: 0;
-  }
-  .y-label {
-    flex-shrink: 0;
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    white-space: nowrap;
-    letter-spacing: 0.05em;
   }
   .plot {
     position: relative;
@@ -1182,37 +1160,9 @@
       transition: none;
     }
   }
-  .grid {
-    stroke: var(--neutral-gray-300);
-  }
   .baseline {
     stroke: var(--neutral-gray-500);
     pointer-events: none;
-  }
-  .axis-focused:not(.axis-focus-disabled) {
-    font-weight: 700;
-    fill: var(--text-color);
-  }
-  .category {
-    line-height: 100%;
-  }
-  .category.emphasized {
-    font-weight: 700;
-  }
-  .tick,
-  .category {
-    transition: opacity 150ms ease;
-  }
-  .axis-hovered .tick:not(.axis-focused):not(.axis-focus-disabled),
-  .axis-hovered .category:not(.axis-focused):not(.axis-focus-disabled) {
-    opacity: 0.25;
-  }
-  .tick,
-  .category {
-    fill: var(--neutral-gray-700);
-  }
-  .bar-label {
-    font-size: 0.9em;
   }
   .value {
     paint-order: stroke;

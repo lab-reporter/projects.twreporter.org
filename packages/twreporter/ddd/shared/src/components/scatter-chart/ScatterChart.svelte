@@ -3,6 +3,7 @@
   import {
     chartLayout,
     estimateLabelWidth,
+    xAxisHeight,
   } from '../../utils/graphic/chart-layout.ts'
   import { linearRegression } from './linear-regression.ts'
   import {
@@ -12,10 +13,11 @@
     tickLabelWidth,
     type AxisDomain,
   } from '../../utils/graphic/scales.ts'
-  import { verticalLabelParts } from '../../utils/text/vertical-label.ts'
   import { scaleLinear } from 'd3-scale'
   import AnnotationLine from '../chart/AnnotationLine.svelte'
   import { axisFormat } from '../chart/axis-format.ts'
+  import AxisTick from '../chart/AxisTick.svelte'
+  import AxisTitle from '../chart/AxisTitle.svelte'
   import type {
     AnnotationLineConfig,
     ChineseNumberMode,
@@ -36,7 +38,7 @@
     minYAxisWidth: 12,
     tickBaselineInset: 5,
     hoverLabelGap: 6,
-    hoverLabelHeight: 18,
+    hoverLabelGapY: 4,
   } as const
 
   type Point = {
@@ -71,7 +73,9 @@
     tooltipXLabel,
     tooltipYLabel,
     tooltipSwatch = defaults.tooltipSwatch,
-    yLabelHorizontalTexts = [],
+    yLabelHorizontalTexts,
+    xAxisFontSize = chartLayout.baseFontSize,
+    yAxisFontSize = chartLayout.baseFontSize,
     xDomain,
     yDomain,
     xTickCount = defaults.xTickCount,
@@ -106,6 +110,8 @@
     tooltipYLabel?: string
     tooltipSwatch?: boolean
     yLabelHorizontalTexts?: readonly string[]
+    xAxisFontSize?: number
+    yAxisFontSize?: number
     xDomain?: AxisDomain
     yDomain?: AxisDomain
     xTickCount?: number
@@ -116,6 +122,7 @@
     formatX?: (value: number) => string
     formatY?: (value: number) => string
   } = $props()
+  const xFontScale = $derived(xAxisFontSize / chartLayout.baseFontSize)
   let width = $state(0)
   let height = $state(0)
   let chart = $state<HTMLDivElement>()
@@ -149,7 +156,7 @@
   const bottom = $derived(
     Math.max(
       layout.outerPadding,
-      height - (showXAxis ? chartLayout.xAxisHeight : layout.outerPadding),
+      height - (showXAxis ? xAxisHeight(xAxisFontSize) : layout.outerPadding),
     ),
   )
   const yScale = $derived(
@@ -160,11 +167,14 @@
     showYAxis
       ? Math.max(
           layout.minYAxisWidth,
-          tickLabelWidth(yTicks, formatTickY) + chartLayout.tickLabelGap,
+          tickLabelWidth(yTicks, formatTickY, yAxisFontSize) +
+            chartLayout.tickLabelGap,
         )
       : layout.outerPadding,
   )
-  const right = $derived(Math.max(left, width - layout.rightPadding))
+  const right = $derived(
+    Math.max(left, width - layout.rightPadding * xFontScale),
+  )
   const xScale = $derived(scaleLinear(xExtent, [left, right]))
   const xTicks = $derived(xScale.ticks(xTickCount))
   const focusedX = $derived(hovered && nearestTick(xTicks, hovered.x))
@@ -184,12 +194,11 @@
       onhover={(value) => (active = value)}
     />{/if}
   <div class="chart-body">
-    {#if showYAxis && yLabel}<div class="y-label">
-        {#each verticalLabelParts(yLabel, yLabelHorizontalTexts) as part}
-          {#if part.horizontal}<span class="horizontal-text">{part.text}</span
-            >{:else}{part.text}{/if}
-        {/each}
-      </div>{/if}
+    {#if showYAxis && yLabel}<AxisTitle
+        text={yLabel}
+        vertical
+        horizontalTexts={yLabelHorizontalTexts}
+      />{/if}
     <div class="plot" bind:clientWidth={width} bind:clientHeight={height}>
       <svg role="img" aria-label={label}>
         <PlotGrid
@@ -203,35 +212,39 @@
           y={showYGrid ? yTicks.map((tick) => yScale(tick)) : []}
         />
         {#each xTicks as tick}
-          {#if showXAxis}<text
+          {#if showXAxis}<AxisTick
               visibility={hovered &&
               Math.abs(xScale(tick) - xScale(hovered.x)) <
-                (estimateLabelWidth(formatX(hovered.x)) +
-                  estimateLabelWidth(formatTickX(tick))) /
+                (estimateLabelWidth(formatX(hovered.x), xAxisFontSize) +
+                  estimateLabelWidth(formatTickX(tick), xAxisFontSize)) /
                   2 +
                   layout.hoverLabelGap
                 ? 'hidden'
                 : undefined}
-              class:dimmed={hoverFocusXAxis && !!hovered && tick !== focusedX}
-              class:focused={hoverFocusXAxis && !!hovered && tick === focusedX}
+              focused={hovered && hoverFocusXAxis
+                ? tick === focusedX
+                : undefined}
+              font-size={xAxisFontSize}
               x={xScale(tick)}
-              y={height - layout.tickBaselineInset}
-              text-anchor="middle">{formatTickX(tick)}</text
+              y={height - layout.tickBaselineInset * xFontScale}
+              text-anchor="middle">{formatTickX(tick)}</AxisTick
             >{/if}
         {/each}
         {#each yTicks as tick}
-          {#if showYAxis}<text
+          {#if showYAxis}<AxisTick
               visibility={hovered &&
               Math.abs(yScale(tick) - yScale(hovered.y)) <
-                layout.hoverLabelHeight
+                yAxisFontSize + layout.hoverLabelGapY
                 ? 'hidden'
                 : undefined}
-              class:dimmed={hoverFocusYAxis && !!hovered && tick !== focusedY}
-              class:focused={hoverFocusYAxis && !!hovered && tick === focusedY}
+              focused={hovered && hoverFocusYAxis
+                ? tick === focusedY
+                : undefined}
+              font-size={yAxisFontSize}
               x={left - chartLayout.tickLabelGap}
               y={yScale(tick)}
               text-anchor="end"
-              dominant-baseline="middle">{formatTickY(tick)}</text
+              dominant-baseline="middle">{formatTickY(tick)}</AxisTick
             >{/if}
         {/each}
         {#if showTrendLine && trend}
@@ -313,14 +326,16 @@
           {#if showXAxis}
             <text
               class="hover-axis-value"
+              font-size={xAxisFontSize}
               x={xScale(hovered.x)}
-              y={height - layout.tickBaselineInset}
+              y={height - layout.tickBaselineInset * xFontScale}
               text-anchor="middle">{formatX(hovered.x)}</text
             >
           {/if}
           {#if showYAxis}
             <text
               class="hover-axis-value"
+              font-size={yAxisFontSize}
               x={left - chartLayout.tickLabelGap}
               y={yScale(hovered.y)}
               text-anchor="end"
@@ -331,7 +346,7 @@
       </svg>
     </div>
   </div>
-  {#if showXAxis && xLabel}<div class="x-label">{xLabel}</div>{/if}
+  {#if showXAxis && xLabel}<AxisTitle text={xLabel} />{/if}
 </div>
 {#if showTooltip && hovered}<TooltipOverlay
     title={hovered.tooltip ? undefined : (hovered.label ?? hovered.series)}
@@ -390,28 +405,7 @@
     flex: 1 1 auto;
     min-height: 0;
     min-width: 0;
-    gap: 4px;
     align-items: center;
-  }
-  .horizontal-text {
-    transform: translateX(1px);
-    display: inline-block;
-    writing-mode: vertical-rl;
-    text-orientation: sideways;
-  }
-  .y-label {
-    display: flex;
-    align-items: center;
-    gap: 0.075em;
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    white-space: nowrap;
-    flex-shrink: 0;
-    letter-spacing: 0.075em;
-  }
-  .x-label {
-    text-align: center;
-    letter-spacing: 0.025em;
   }
   .plot {
     position: relative;
@@ -438,14 +432,6 @@
     fill: none;
     pointer-events: none;
   }
-  text {
-    fill: var(--neutral-gray-700);
-    transition: opacity 150ms ease;
-  }
-  .focused {
-    font-weight: 700;
-    fill: var(--text-color);
-  }
   .hover-axis-value {
     fill: var(--text-color);
     stroke: var(--neutral-gray-100);
@@ -453,13 +439,5 @@
     stroke-linejoin: round;
     paint-order: stroke fill;
     pointer-events: none;
-  }
-  .dimmed {
-    opacity: 0.25;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    text {
-      transition: none;
-    }
   }
 </style>

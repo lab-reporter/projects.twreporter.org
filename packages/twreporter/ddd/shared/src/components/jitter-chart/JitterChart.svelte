@@ -1,10 +1,12 @@
 <script lang="ts">
   import { jitterChartDefaults as defaults } from '../chart/defaults.ts'
-  import { chartSeries } from '../../utils/graphic/scales.ts'
+  import { chartLayout } from '../../utils/graphic/chart-layout.ts'
+  import { chartSeries, nearestTick } from '../../utils/graphic/scales.ts'
   import { formatNumber } from '../../utils/text/format.ts'
-  import { verticalLabelParts } from '../../utils/text/vertical-label.ts'
   import { JitterLayout } from './layout.svelte.ts'
   import type { JitterChartProps, JitterPoint } from './types.ts'
+  import AxisTick from '../chart/AxisTick.svelte'
+  import AxisTitle from '../chart/AxisTitle.svelte'
   import AnnotationLine from '../chart/AnnotationLine.svelte'
   import ChartPoint from '../chart/ChartPoint.svelte'
   import PlotGrid from '../chart/PlotGrid.svelte'
@@ -60,6 +62,16 @@
       }))
   })
 
+  const focusedTick = $derived(
+    hovered && nearestTick(plot.tickPositions, plot.scale(hovered.value)),
+  )
+  const focusValueAxis = $derived(
+    hovered && (plot.vertical ? hoverFocusXAxis : hoverFocusYAxis),
+  )
+  const focusCategoryAxis = $derived(
+    hovered && (plot.vertical ? hoverFocusYAxis : hoverFocusXAxis),
+  )
+
   function pointLabel(point: JitterPoint) {
     return [...new Set([point.category, point.series, point.styleSeries])]
       .filter(Boolean)
@@ -69,44 +81,39 @@
 
 {#snippet valueLabels()}
   {#each plot.ticks as { position, label }}
-    <text
+    <AxisTick
+      font-size={plot.valueFontSize}
       x={plot.vertical ? position : plot.tickWidth}
       y={plot.vertical ? plot.firstLabelY : position}
       text-anchor={plot.vertical ? 'middle' : 'end'}
       dominant-baseline={plot.vertical ? undefined : 'middle'}
-      class:dimmed={(plot.vertical ? hoverFocusXAxis : hoverFocusYAxis) &&
-        hovered &&
-        Math.abs(plot.scale(hovered.value) - position) > plot.tickHoverDistance}
-      >{label}</text
+      focused={focusValueAxis ? position === focusedTick : undefined}
+      >{label}</AxisTick
     >
   {/each}
-  {#if plot.vertical && options.yLabel}
-    <text x={plot.width / 2} y={plot.secondLabelY} text-anchor="middle"
-      >{options.yLabel}</text
-    >
-  {/if}
 {/snippet}
 
 {#snippet categoryLabels()}
   {#each plot.groups as { name, center }}
-    <text
-      class="group"
-      class:vertical={plot.vertical}
+    <AxisTick
+      emphasized
+      vertical={plot.vertical}
+      font-size={`calc(var(--text-s) * ${plot.categoryFontSize / chartLayout.baseFontSize})`}
       x={plot.vertical ? plot.groupGutter / 2 : center}
       y={plot.vertical ? center : plot.secondLabelY}
-      text-anchor="middle">{name}</text
+      text-anchor="middle">{name}</AxisTick
     >
   {/each}
   {#each plot.bands as { name, category, center }}
-    <text
-      class:vertical={plot.vertical}
+    <AxisTick
+      vertical={plot.vertical}
+      font-size={plot.categoryFontSize}
       text-anchor="middle"
       x={plot.vertical ? plot.groupGutter + plot.categoryGutter / 2 : center}
       y={plot.vertical ? center : plot.firstLabelY}
-      class:dimmed={(plot.vertical ? hoverFocusYAxis : hoverFocusXAxis) &&
-        hovered &&
-        (hovered.category !== category || (hovered.group ?? '') !== name)}
-      >{category}</text
+      focused={focusCategoryAxis
+        ? hovered?.category === category && (hovered.group ?? '') === name
+        : undefined}>{category}</AxisTick
     >
   {/each}
 {/snippet}
@@ -142,11 +149,11 @@
   >
     {#if showYAxis}
       {#if !plot.vertical && options.yLabel}
-        <div class="y-label">
-          {#each verticalLabelParts(options.yLabel, yLabelHorizontalTexts) as part}
-            {#if part.horizontal}<span>{part.text}</span>{:else}{part.text}{/if}
-          {/each}
-        </div>
+        <AxisTitle
+          text={options.yLabel}
+          vertical
+          horizontalTexts={yLabelHorizontalTexts}
+        />
       {/if}
       <svg
         class="axis"
@@ -224,6 +231,9 @@
       </ScrollFade>
     </div>
   </div>
+  {#if plot.vertical && plot.showXAxis && options.yLabel}
+    <AxisTitle text={options.yLabel} />
+  {/if}
 </div>
 {#if showTooltip && hovered}
   <TooltipOverlay
@@ -282,22 +292,6 @@
       var(--rows-height, clamp(375px, 52cqi, 510px))
     );
   }
-  .y-label,
-  .vertical {
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-  }
-  .vertical {
-    dominant-baseline: central;
-  }
-  .y-label {
-    flex-shrink: 0;
-    white-space: nowrap;
-    letter-spacing: 0.05em;
-  }
-  .y-label span {
-    text-orientation: sideways;
-  }
   .viewport {
     flex: 1;
     min-width: 0;
@@ -310,16 +304,5 @@
   }
   .plot {
     width: 100%;
-  }
-  text {
-    fill: var(--neutral-gray-700);
-  }
-  .group {
-    fill: var(--text-color);
-    font-size: var(--text-s);
-    font-weight: 700;
-  }
-  .dimmed {
-    opacity: 0.25;
   }
 </style>

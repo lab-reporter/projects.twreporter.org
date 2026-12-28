@@ -46,7 +46,6 @@ export const barChartShowValuesSchema = z
 export const barChartShowTotalsSchema = z
   .boolean()
   .meta({ title: '顯示堆疊總值' })
-export const barChartAxisFontSizeSchema = z.number().min(8).max(48).optional()
 
 export const barChartGapSchema = z
   .number()
@@ -114,6 +113,7 @@ export type BarChartProps = {
   mobileYTickCount?: number
   showLegend?: boolean
   axisLabel?: string
+  yLabelHorizontalTexts?: readonly string[]
   colors?: Readonly<Record<string, string>>
   annotations?: readonly BarChartAnnotation[]
   valueSuffix?: string
@@ -191,8 +191,6 @@ const config = baseChartSchema
       title: '自訂數值標籤',
       description: '最多兩個，位置請錯開',
     }),
-    xAxisFontSize: barChartAxisFontSizeSchema.meta({ title: 'X 軸字級（px）' }),
-    yAxisFontSize: barChartAxisFontSizeSchema.meta({ title: 'Y 軸字級（px）' }),
     axisLabel: z.string().optional().meta({ title: '數值軸標籤' }),
   })
   .meta({ title: '長條圖設定' })
@@ -228,8 +226,6 @@ export const barChartConfigSchema = defineEditor(config, {
       },
     },
     valueLabels: { showWhen: { showValues: true }, titleKey: 'column' },
-    xAxisFontSize: { placeholder: '自動' },
-    yAxisFontSize: { placeholder: '自動' },
   },
   groups: chartGroups({
     data: [
@@ -257,6 +253,7 @@ export const barChartConfigSchema = defineEditor(config, {
       ['axisLabel', 'valueSuffix'],
       'useChineseNumber',
       ['xAxisFontSize', 'yAxisFontSize'],
+      'yLabelHorizontalTexts',
       'annotations',
     ],
   }),

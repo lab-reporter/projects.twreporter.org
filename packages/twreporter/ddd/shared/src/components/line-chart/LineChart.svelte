@@ -3,6 +3,7 @@
   import {
     chartLayout,
     estimateLabelWidth,
+    xAxisHeight,
   } from '../../utils/graphic/chart-layout.ts'
   import { textReplace } from '../../utils/text/text-replace.ts'
   import {
@@ -13,11 +14,13 @@
     tickLabelWidth,
     type AxisDomain,
   } from '../../utils/graphic/scales.ts'
-  import { verticalLabelParts } from '../../utils/text/vertical-label.ts'
   import { max } from 'd3-array'
   import { scaleLinear } from 'd3-scale'
   import AnnotationLine from '../chart/AnnotationLine.svelte'
   import { axisFormat } from '../chart/axis-format.ts'
+  import AxisTick from '../chart/AxisTick.svelte'
+  import AxisTitle from '../chart/AxisTitle.svelte'
+  import PlotGrid from '../chart/PlotGrid.svelte'
   import type {
     AnnotationLineConfig,
     ChineseNumberMode,
@@ -78,7 +81,9 @@
     chartBackdrop = defaults.chartBackdrop,
     xLabel,
     yLabel,
-    yLabelHorizontalTexts = [],
+    yLabelHorizontalTexts,
+    xAxisFontSize = chartLayout.baseFontSize,
+    yAxisFontSize = chartLayout.baseFontSize,
     xDomain,
     yDomain,
     xTickCount = defaults.xTickCount,
@@ -125,6 +130,8 @@
     xLabel?: string
     yLabel?: string
     yLabelHorizontalTexts?: readonly string[]
+    xAxisFontSize?: number
+    yAxisFontSize?: number
     xDomain?: [number, number]
     yDomain?: AxisDomain
     xTickCount?: number
@@ -146,6 +153,7 @@
     tooltipLabelTemplate?: string
   } = $props()
 
+  const xFontScale = $derived(xAxisFontSize / chartLayout.baseFontSize)
   const hoverRadius = $derived(linePointRadius + layout.hoverGrowth)
   const ringRadius = $derived(hoverRadius + layout.ringGap)
   const hitRadius = $derived(
@@ -229,7 +237,7 @@
   const bottom = $derived(
     Math.max(
       0,
-      height - (showXAxis ? chartLayout.xAxisHeight : layout.edgePadding),
+      height - (showXAxis ? xAxisHeight(xAxisFontSize) : layout.edgePadding),
     ),
   )
   const top = $derived(
@@ -277,9 +285,12 @@
     Math.max(
       layout.edgePadding,
       labelPadding,
-      showXAxis ? estimateLabelWidth(formatX(xExtent[0])) / 2 : 0,
+      showXAxis
+        ? estimateLabelWidth(formatX(xExtent[0]), xAxisFontSize) / 2
+        : 0,
       showYAxis && yTicks.length
-        ? tickLabelWidth(yTicks, formatTick) + chartLayout.tickLabelGap
+        ? tickLabelWidth(yTicks, formatTick, yAxisFontSize) +
+            chartLayout.tickLabelGap
         : 0,
     ),
   )
@@ -297,7 +308,7 @@
     return Math.max(
       layout.minRightPadding,
       labelPadding,
-      estimateLabelWidth(formatX(xExtent[1])) / 2,
+      estimateLabelWidth(formatX(xExtent[1]), xAxisFontSize) / 2,
       sideLabelWidth ?? 0,
     )
   })
@@ -322,7 +333,9 @@
     if (mobileTickIndices)
       return xValues.filter((_, index) => mobileTickIndices.has(index))
     if (showAllXTicks) return xValues
-    const capacity = Math.floor((width - left - right) / layout.minTickSpacing)
+    const capacity = Math.floor(
+      (width - left - right) / (layout.minTickSpacing * xFontScale),
+    )
     const count = Math.max(1, Math.min(xTickCount, capacity))
     const step = Math.max(1, Math.ceil(xValues.length / count))
     return xValues.filter(
@@ -373,12 +386,7 @@
   }
 </script>
 
-<div
-  class="chart"
-  bind:this={chart}
-  class:plain={!chartBackdrop}
-  class:axis-hovered={hovered !== undefined}
->
+<div class="chart" bind:this={chart} class:plain={!chartBackdrop}>
   {#if showLegend && items.length > 1}<Legend
       {items}
       active={focused ?? hovered?.rows?.map((row) => row.series)}
@@ -386,84 +394,56 @@
     />{/if}
   <div class="chart-body">
     {#if showYAxis && yLabel}
-      <div class="axis-label y-label">
-        {#each verticalLabelParts(yLabel, yLabelHorizontalTexts) as part}
-          {#if part.horizontal}
-            <span class="horizontal-text">{part.text}</span>
-          {:else}
-            {part.text}
-          {/if}
-        {/each}
-      </div>
+      <AxisTitle
+        text={yLabel}
+        vertical
+        horizontalTexts={yLabelHorizontalTexts}
+      />
     {/if}
     <div class="plot" bind:clientWidth={width} bind:clientHeight={height}>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
-        {#if validData.length && width > left && height > chartLayout.plotTopPadding + chartLayout.xAxisHeight}
-          {#if showXGrid}
+        {#if validData.length && width > left && height > chartLayout.plotTopPadding + xAxisHeight(xAxisFontSize)}
+          <PlotGrid
+            {left}
+            right={width - right}
+            top={chartLayout.plotTopPadding}
+            {bottom}
+            {showXAxis}
+            {showYAxis}
+            x={showXGrid ? xTicks.map((tick) => xScale(tick)) : []}
+            y={showYGrid ? yTicks.map((tick) => yScale(tick)) : []}
+          />
+          {#if showXGrid && gridHover}
             {#each xTicks as tick}
-              <g
+              <line
+                class="x-grid-hit"
                 role="group"
                 aria-label={formatX(tick)}
+                x1={xScale(tick)}
+                x2={xScale(tick)}
+                y1={chartLayout.plotTopPadding}
+                y2={bottom}
                 onpointerenter={(event) => trackTick(tick, event)}
                 onpointermove={(event) => trackTick(tick, event)}
                 onpointerleave={leavePointer}
-              >
-                <line
-                  class="grid x-grid"
-                  x1={xScale(tick)}
-                  x2={xScale(tick)}
-                  y1={chartLayout.plotTopPadding}
-                  y2={bottom}
-                />
-                {#if gridHover}<line
-                    class="x-grid-hit"
-                    x1={xScale(tick)}
-                    x2={xScale(tick)}
-                    y1={chartLayout.plotTopPadding}
-                    y2={bottom}
-                  />{/if}
-              </g>
-            {/each}
-          {/if}
-          {#if showYGrid}
-            {#each yTicks as tick}
-              <line
-                class="grid y-grid"
-                x1={left}
-                x2={width - right}
-                y1={yScale(tick)}
-                y2={yScale(tick)}
               />
             {/each}
           {/if}
           {#if showYAxis}
-            <line
-              class="baseline y-axis"
-              x1={left}
-              x2={left}
-              y1={chartLayout.plotTopPadding}
-              y2={bottom}
-            />
             {#each yTicks as tick}
-              <text
-                class:axis-focused={focusedYTicks.includes(tick)}
-                class:axis-focus-disabled={!hoverFocusYAxis}
-                class="axis-tick"
+              <AxisTick
+                focused={hovered && hoverFocusYAxis
+                  ? focusedYTicks.includes(tick)
+                  : undefined}
+                font-size={yAxisFontSize}
                 x={left - chartLayout.tickLabelGap}
                 y={yScale(tick)}
                 text-anchor="end"
-                dominant-baseline="middle">{formatTick(tick)}</text
+                dominant-baseline="middle">{formatTick(tick)}</AxisTick
               >
             {/each}
           {/if}
           {#if showXAxis}
-            <line
-              class="baseline x-axis"
-              x1={left}
-              x2={width - right}
-              y1={bottom}
-              y2={bottom}
-            />
             {#each xTicks as tick}
               <g
                 role="button"
@@ -481,13 +461,14 @@
                   if (event.key === 'Escape') hovered = undefined
                 }}
               >
-                <text
-                  class:axis-focused={hovered?.x === tick}
-                  class:axis-focus-disabled={!hoverFocusXAxis}
-                  class="axis-tick"
+                <AxisTick
+                  focused={hovered && hoverFocusXAxis
+                    ? hovered.x === tick
+                    : undefined}
+                  font-size={xAxisFontSize}
                   x={xScale(tick)}
-                  y={height - layout.edgePadding}
-                  text-anchor="middle">{formatX(tick)}</text
+                  y={height - layout.edgePadding * xFontScale}
+                  text-anchor="middle">{formatX(tick)}</AxisTick
                 >
               </g>
             {/each}
@@ -702,7 +683,7 @@
       </svg>
     </div>
   </div>
-  {#if showXAxis && xLabel}<div class="axis-label bottom">{xLabel}</div>{/if}
+  {#if showXAxis && xLabel}<AxisTitle text={xLabel} />{/if}
 </div>
 {#if showTooltip && hovered}
   {@const pointX = hovered.x}
@@ -733,29 +714,10 @@
   >{/if}
 
 <style>
-  .axis-focused:not(.axis-focus-disabled) {
-    font-weight: 700;
-    fill: var(--text-color);
-  }
-  .axis-tick {
-    transition: opacity 150ms ease;
-  }
-  .axis-hovered .axis-tick:not(.axis-focused):not(.axis-focus-disabled) {
-    opacity: 0.25;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .axis-tick {
-      transition: none;
-    }
-  }
   .hover-indicator {
     stroke: var(--neutral-gray-500);
     stroke-width: 1px;
     stroke-dasharray: 2 2;
-    pointer-events: none;
-  }
-  .baseline {
-    stroke: var(--neutral-gray-500);
     pointer-events: none;
   }
   .chart {
@@ -770,7 +732,6 @@
     background: var(--neutral-gray-50);
     color: var(--text-color);
     font-size: var(--text-xs);
-    --y-label-horizontal-offset: 1px;
   }
   .chart.plain {
     padding: 0;
@@ -782,23 +743,6 @@
     flex: 1 1 auto;
     min-height: 0;
     min-width: 0;
-    gap: 4px;
-  }
-  .horizontal-text {
-    transform: translateX(1px);
-    display: inline-block;
-    writing-mode: vertical-rl;
-    text-orientation: sideways;
-    letter-spacing: 0;
-  }
-  .y-label {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    white-space: nowrap;
-    letter-spacing: 0.05em;
   }
   .plot {
     position: relative;
@@ -816,9 +760,6 @@
     height: 100%;
     display: block;
     overflow: visible;
-  }
-  text {
-    fill: var(--neutral-gray-700);
   }
   .value {
     fill: var(--neutral-gray-700);
@@ -838,10 +779,6 @@
   .dimmed {
     opacity: 0.25;
   }
-  .grid {
-    stroke: var(--neutral-gray-300);
-    pointer-events: none;
-  }
   .x-grid-hit {
     stroke: transparent;
     stroke-width: 16px;
@@ -855,16 +792,6 @@
     stroke: transparent;
     stroke-width: 12px;
     pointer-events: stroke;
-  }
-  .x-grid {
-    stroke: var(--neutral-gray-200);
-  }
-  .axis-label {
-    color: var(--neutral-gray-700);
-    letter-spacing: 0.025em;
-  }
-  .bottom {
-    text-align: center;
   }
   g {
     transition: opacity 150ms ease;

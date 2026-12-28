@@ -2,7 +2,7 @@ import { extent, group, max, median } from 'd3-array'
 import { scaleBand, scaleLinear, scaleLog } from 'd3-scale'
 import { jitterChartDefaults as defaults } from '../chart/defaults.ts'
 import { axisFormat } from '../chart/axis-format.ts'
-import { chartLayout } from '../../utils/graphic/chart-layout.ts'
+import { chartLayout, xAxisHeight } from '../../utils/graphic/chart-layout.ts'
 import { linearDomain, tickLabelWidth } from '../../utils/graphic/scales.ts'
 import { formatNumber } from '../../utils/text/format.ts'
 import { textReplace } from '../../utils/text/text-replace.ts'
@@ -11,23 +11,22 @@ import type { JitterLayoutOptions, JitterPoint } from './types.ts'
 // Distances are in pixels. Band fractions apply to both rows and columns.
 const layout = {
   topPadding: 20,
-  footer: { hiddenAxis: 8, extraLine: 24 },
+  hiddenAxisFooter: 8,
   labels: {
-    categoryCharWidth: chartLayout.baseFontSize,
-    groupCharWidth: 16,
+    groupFontRatio: 8 / 7,
     padding: 12,
-    categoryGutter: 28,
-    groupGutter: 32,
-    firstLineOffset: 21,
-    bottomPadding: 6,
+    // Space for vertical text, relative to its font size.
+    gutterEm: 2,
+    firstLineInset: 5,
+    groupLinePadding: 8,
+    groupLineInset: 6,
   },
   ticks: {
     minLabelWidth: 4,
     minLogLabels: 2,
     edgePadding: 2,
     horizontalGap: 8,
-    verticalSpacing: 22,
-    hoverDistance: 14,
+    verticalPadding: 8,
   },
   minCategorySize: 80,
   groupPaddingFraction: 0.08,
@@ -38,7 +37,11 @@ const layout = {
   annotations: { lineOverhang: 8, medianBandFraction: 0.72 },
 } as const
 
-function groupPoints(data: readonly JitterPoint[]) {
+function groupPoints(
+  data: readonly JitterPoint[],
+  categoryCharWidth: number,
+  groupCharWidth: number,
+) {
   const categories = [...new Set(data.map((point) => point.category))]
   const groups = group(
     data,
@@ -52,7 +55,7 @@ function groupPoints(data: readonly JitterPoint[]) {
       return { name, category, rows, median: median(rows, (p) => p.value) }
     }),
   )
-  const { categoryCharWidth, groupCharWidth, padding } = layout.labels
+  const { padding } = layout.labels
   const categorySize = Math.max(
     layout.minCategorySize,
     (max(categories, (c) => c.length) ?? 0) * categoryCharWidth + padding,
@@ -139,22 +142,40 @@ export class JitterLayout {
   showXAxis = $derived(this.options.showXAxis ?? defaults.showXAxis)
   radius = $derived(this.options.pointRadius ?? defaults.pointRadius)
 
-  private grouped = $derived(groupPoints(this.options.data))
+  private xFontSize = $derived(
+    this.options.xAxisFontSize ?? chartLayout.baseFontSize,
+  )
+  private yFontSize = $derived(
+    this.options.yAxisFontSize ?? chartLayout.baseFontSize,
+  )
+  valueFontSize = $derived(this.vertical ? this.xFontSize : this.yFontSize)
+  categoryFontSize = $derived(this.vertical ? this.yFontSize : this.xFontSize)
+  groupFontSize = $derived(this.categoryFontSize * layout.labels.groupFontRatio)
+
+  private grouped = $derived(
+    groupPoints(this.options.data, this.categoryFontSize, this.groupFontSize),
+  )
   private axis = $derived(valueAxis(this.options))
   private hasGroups = $derived(this.grouped.names.some(Boolean))
-  private secondLine = $derived(
-    this.vertical ? !!this.options.yLabel : this.hasGroups,
-  )
   private footer = $derived(
     this.showXAxis
-      ? chartLayout.xAxisHeight +
-          (this.secondLine ? layout.footer.extraLine : 0)
-      : layout.footer.hiddenAxis,
+      ? xAxisHeight(this.xFontSize) +
+          (!this.vertical && this.hasGroups
+            ? this.groupFontSize + layout.labels.groupLinePadding
+            : 0)
+      : layout.hiddenAxisFooter,
   )
   readonly top = layout.topPadding
   bottom = $derived(this.height - this.footer)
-  firstLabelY = $derived(this.bottom + layout.labels.firstLineOffset)
-  secondLabelY = $derived(this.height - layout.labels.bottomPadding)
+  private xFontScale = $derived(this.xFontSize / chartLayout.baseFontSize)
+  firstLabelY = $derived(
+    this.bottom +
+      xAxisHeight(this.xFontSize) -
+      layout.labels.firstLineInset * this.xFontScale,
+  )
+  secondLabelY = $derived(
+    this.height - layout.labels.groupLineInset * this.xFontScale,
+  )
   rowsHeight = $derived(
     this.vertical
       ? `${this.top + this.grouped.size + this.footer}px`
@@ -170,11 +191,10 @@ export class JitterLayout {
       width: this.chartWidth,
     }),
   )
-  readonly tickHoverDistance = layout.ticks.hoverDistance
   tickWidth = $derived(
     Math.max(
       layout.ticks.minLabelWidth,
-      tickLabelWidth(this.axis.ticks, this.format),
+      tickLabelWidth(this.axis.ticks, this.format, this.valueFontSize),
     ),
   )
   inset = $derived(
@@ -194,7 +214,7 @@ export class JitterLayout {
   ticks = $derived.by(() => {
     const spacing = this.vertical
       ? this.tickWidth + layout.ticks.horizontalGap
-      : layout.ticks.verticalSpacing
+      : this.valueFontSize + layout.ticks.verticalPadding
     const ticks = []
     let previous = -Infinity
     for (const value of this.axis.ticks) {
@@ -205,10 +225,12 @@ export class JitterLayout {
     }
     return ticks
   })
-  private tickPositions = $derived(this.ticks.map((t) => t.position))
+  tickPositions = $derived(this.ticks.map((t) => t.position))
 
-  groupGutter = $derived(this.hasGroups ? layout.labels.groupGutter : 0)
-  readonly categoryGutter = layout.labels.categoryGutter
+  groupGutter = $derived(
+    this.hasGroups ? this.groupFontSize * layout.labels.gutterEm : 0,
+  )
+  categoryGutter = $derived(this.categoryFontSize * layout.labels.gutterEm)
   axisWidth = $derived(
     this.vertical
       ? this.groupGutter + this.categoryGutter

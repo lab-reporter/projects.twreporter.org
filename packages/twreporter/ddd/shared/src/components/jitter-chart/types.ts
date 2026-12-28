@@ -143,6 +143,8 @@ export type JitterLayoutOptions = {
     | 'showXAxis'
     | 'valueScale'
     | 'useChineseNumber'
+    | 'xAxisFontSize'
+    | 'yAxisFontSize'
     | 'yLabel'
     | 'yMin'
     | 'yMax'

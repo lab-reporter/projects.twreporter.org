@@ -5,10 +5,10 @@ import {
   barChartShowValuesSchema,
   barChartShowTotalsSchema,
   barChartValuePositionSchema,
-  barChartAxisFontSizeSchema,
   type BarChartMode,
 } from '@lab-reporter/ddd-shared/components/bar-chart/types.ts'
 import {
+  axisFontSizeSchema,
   chartBackdropSchema,
   showXAxisSchema,
 } from '@lab-reporter/ddd-shared/components/chart/config.ts'
@@ -269,12 +269,12 @@ function graphicConfig(defaults: GraphicDefaults) {
                 ? barChartValuePositionSchema
                 : barChartValuePositionSchema.default(defaults.valuePosition),
             xAxisFontSize: (defaults.xAxisFontSize === undefined
-              ? barChartAxisFontSizeSchema
-              : barChartAxisFontSizeSchema.default(defaults.xAxisFontSize)
+              ? axisFontSizeSchema
+              : axisFontSizeSchema.default(defaults.xAxisFontSize)
             ).meta({ title: 'X 軸字級（px）' }),
             yAxisFontSize: (defaults.yAxisFontSize === undefined
-              ? barChartAxisFontSizeSchema
-              : barChartAxisFontSizeSchema.default(defaults.yAxisFontSize)
+              ? axisFontSizeSchema
+              : axisFontSizeSchema.default(defaults.yAxisFontSize)
             ).meta({ title: 'Y 軸字級（px）' }),
           }
         : {},
@@ -427,10 +427,10 @@ function graphicConfig(defaults: GraphicDefaults) {
               .boolean()
               .default(defaults.showValues ?? true)
               .meta({ title: '顯示當選人姓名' }),
-            xAxisFontSize: barChartAxisFontSizeSchema.meta({
+            xAxisFontSize: axisFontSizeSchema.meta({
               title: '年份字級（px）',
             }),
-            yAxisFontSize: barChartAxisFontSizeSchema.meta({
+            yAxisFontSize: axisFontSizeSchema.meta({
               title: '縣市字級（px）',
             }),
           }

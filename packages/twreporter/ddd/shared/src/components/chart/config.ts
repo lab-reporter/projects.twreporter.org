@@ -91,6 +91,7 @@ export const useChineseNumberSchema = editorField(
   },
 )
 export type ChineseNumberMode = z.infer<typeof useChineseNumberSchema>
+export const axisFontSizeSchema = z.number().min(8).max(48).optional()
 export const tickCount = z.number().int().min(1).max(20)
 export const xTickCountSchema = tickCount.meta({ title: 'X 軸刻度數量' })
 export const showXGridSchema = z.boolean().meta({ title: '顯示垂直網格線' })
@@ -129,6 +130,21 @@ export const baseChartSchema = createShellConfigSchema(chartDefaults).extend({
   useChineseNumber: useChineseNumberSchema.default(
     chartDefaults.useChineseNumber,
   ),
+  xAxisFontSize: editorField(
+    axisFontSizeSchema.meta({ title: 'X 軸字級（px）' }),
+    { placeholder: '自動' },
+  ),
+  yAxisFontSize: editorField(
+    axisFontSizeSchema.meta({ title: 'Y 軸字級（px）' }),
+    { placeholder: '自動' },
+  ),
+  yLabelHorizontalTexts: z
+    .array(z.string().trim().min(1))
+    .default(chartDefaults.yLabelHorizontalTexts)
+    .meta({
+      title: 'Y 軸標題橫排文字',
+      description: '輸入標題中要保持橫排的字詞',
+    }),
   annotations,
 })
 
@@ -161,13 +177,6 @@ const axisFields = (valueAxis: string) => ({
     .string()
     .optional()
     .meta({ title: `${valueAxis}標題` }),
-  yLabelHorizontalTexts: z
-    .array(z.string().trim().min(1))
-    .default(axisDefaults.yLabelHorizontalTexts)
-    .meta({
-      title: `${valueAxis}標題橫排文字`,
-      description: '輸入標題中要保持橫排的字詞',
-    }),
   valueSuffix:
     valueAxis === 'Y 軸'
       ? valueSuffix.meta({ title: 'Y 軸數值後綴' })
@@ -221,6 +230,7 @@ export const valueAxisRows = [
   ['yLabel', 'valueSuffix'],
   'useChineseNumber',
   ['yMin', 'yMax'],
+  ['xAxisFontSize', 'yAxisFontSize'],
   'yLabelHorizontalTexts',
   'annotations',
 ] as const

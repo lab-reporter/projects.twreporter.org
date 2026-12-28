@@ -33,8 +33,12 @@ export function chartSeries({
   return { items, color }
 }
 
-export function tickLabelWidth(ticks: number[], format: (n: number) => string) {
-  return max(ticks, (tick) => estimateLabelWidth(format(tick))) ?? 0
+export function tickLabelWidth(
+  ticks: number[],
+  format: (n: number) => string,
+  fontSize?: number,
+) {
+  return max(ticks, (tick) => estimateLabelWidth(format(tick), fontSize)) ?? 0
 }
 
 export function nearestTick(ticks: number[], value: number) {
