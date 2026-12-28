@@ -1,5 +1,5 @@
 import { MediaQuery } from 'svelte/reactivity'
-import { breakpoints } from '@lab-reporter/ddd-shared/utils/media-query.ts'
+import { breakpoints } from '@lab-reporter/ddd-shared/utils/browser/media-query.ts'
 
 export const mobile = new MediaQuery(`(width < ${breakpoints.tablet}px)`)
 export const narrowComparison = new MediaQuery('(width < 1080px)')

@@ -1,4 +1,4 @@
-import type { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic-data.svelte.ts'
+import type { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic/graphic-data.svelte.ts'
 import { cardExplorerConfigSchema, type CardExplorerConfig } from './types.ts'
 
 export const cardExplorerGraphic = {

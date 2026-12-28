@@ -1,10 +1,10 @@
 import { z } from 'zod'
-import type { CSVData } from '@lab-reporter/ddd-shared/utils/fetchers.ts'
+import type { CSVData } from '@lab-reporter/ddd-shared/utils/graphic/fetchers.ts'
 import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
 import {
   colorSchema,
   shellConfigFields,
-} from '@lab-reporter/ddd-shared/components/shared/types.ts'
+} from '@lab-reporter/ddd-shared/components/layout/config.ts'
 
 const topicQuestionSchema = z
   .object({
@@ -171,6 +171,7 @@ export const cardExplorerConfigSchema = z
       'footnotes',
       'wide',
       'backdrop',
+      'border',
       'ratio',
     ],
   })

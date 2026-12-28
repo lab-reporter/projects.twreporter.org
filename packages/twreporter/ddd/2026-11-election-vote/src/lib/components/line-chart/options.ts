@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'svelte'
-import type LineChart from '@lab-reporter/ddd-shared/components/shared/LineChart.svelte'
+import type LineChart from '@lab-reporter/ddd-shared/components/line-chart/LineChart.svelte'
 import type {
   ElectionBatchConfig,
   ElectionGraphicKey,

@@ -1,7 +1,7 @@
 import {
   requireCsvColumns,
   type CSVData,
-} from '@lab-reporter/ddd-shared/utils/fetchers.ts'
+} from '@lab-reporter/ddd-shared/utils/graphic/fetchers.ts'
 import {
   answerCsvRowSchema,
   answerRowSchema,

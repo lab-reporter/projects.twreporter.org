@@ -1,18 +1,22 @@
 import {
   barChartModeSchema,
-  barChartBackdropSchema,
   barChartGapSchema,
   barChartGroupGapSchema,
-  barChartXAxisSchema,
   barChartShowValuesSchema,
   barChartShowTotalsSchema,
   barChartValuePositionSchema,
-  barChartAxisFontSizeSchema,
   type BarChartMode,
-  createShellConfigSchema,
+} from '@lab-reporter/ddd-shared/components/bar-chart/types.ts'
+import {
+  axisFontSizeSchema,
+  chartBackdropSchema,
+  showXAxisSchema,
+} from '@lab-reporter/ddd-shared/components/chart/config.ts'
+import { createShellConfigSchema } from '@lab-reporter/ddd-shared/components/layout/config.ts'
+import {
   lineChartShowTooltipValueSchema,
   lineChartTooltipLabelTemplateSchema,
-} from '@lab-reporter/ddd-shared/components/shared/types.ts'
+} from '@lab-reporter/ddd-shared/components/line-chart/types.ts'
 import { z } from 'zod'
 
 export const electionComponentPrefix = 'twreporter-2026-11-election-vote'
@@ -225,12 +229,12 @@ function graphicConfig(defaults: GraphicDefaults) {
               .boolean()
               .default(defaults.showTooltip ?? true)
               .meta({ title: '顯示 Tooltip' }),
-            chartBackdrop: barChartBackdropSchema.default(
+            chartBackdrop: chartBackdropSchema.default(
               defaults.chartBackdrop ?? true,
             ),
             barGap: barChartGapSchema.default(defaults.barGap ?? 4),
             groupGap: barChartGroupGapSchema.default(defaults.groupGap ?? 10),
-            showXAxis: barChartXAxisSchema.default(defaults.showXAxis ?? true),
+            showXAxis: showXAxisSchema.default(defaults.showXAxis ?? true),
             showXGrid: z
               .boolean()
               .default(defaults.showXGrid ?? true)
@@ -265,12 +269,12 @@ function graphicConfig(defaults: GraphicDefaults) {
                 ? barChartValuePositionSchema
                 : barChartValuePositionSchema.default(defaults.valuePosition),
             xAxisFontSize: (defaults.xAxisFontSize === undefined
-              ? barChartAxisFontSizeSchema
-              : barChartAxisFontSizeSchema.default(defaults.xAxisFontSize)
+              ? axisFontSizeSchema
+              : axisFontSizeSchema.default(defaults.xAxisFontSize)
             ).meta({ title: 'X 軸字級（px）' }),
             yAxisFontSize: (defaults.yAxisFontSize === undefined
-              ? barChartAxisFontSizeSchema
-              : barChartAxisFontSizeSchema.default(defaults.yAxisFontSize)
+              ? axisFontSizeSchema
+              : axisFontSizeSchema.default(defaults.yAxisFontSize)
             ).meta({ title: 'Y 軸字級（px）' }),
           }
         : {},
@@ -278,7 +282,7 @@ function graphicConfig(defaults: GraphicDefaults) {
     .extend(
       defaults.yTickCount !== undefined && defaults.pointRadius === undefined
         ? {
-            showXAxis: barChartXAxisSchema.default(defaults.showXAxis ?? true),
+            showXAxis: showXAxisSchema.default(defaults.showXAxis ?? true),
             showYAxis: z
               .boolean()
               .default(defaults.showYAxis ?? true)
@@ -408,7 +412,7 @@ function graphicConfig(defaults: GraphicDefaults) {
               .max(40)
               .default(defaults.cellGap)
               .meta({ title: '格子間距（px）' }),
-            chartBackdrop: barChartBackdropSchema.default(
+            chartBackdrop: chartBackdropSchema.default(
               defaults.chartBackdrop ?? false,
             ),
             showTooltip: z
@@ -423,10 +427,10 @@ function graphicConfig(defaults: GraphicDefaults) {
               .boolean()
               .default(defaults.showValues ?? true)
               .meta({ title: '顯示當選人姓名' }),
-            xAxisFontSize: barChartAxisFontSizeSchema.meta({
+            xAxisFontSize: axisFontSizeSchema.meta({
               title: '年份字級（px）',
             }),
-            yAxisFontSize: barChartAxisFontSizeSchema.meta({
+            yAxisFontSize: axisFontSizeSchema.meta({
               title: '縣市字級（px）',
             }),
           }
@@ -451,7 +455,7 @@ function graphicConfig(defaults: GraphicDefaults) {
               .max(20)
               .default(defaults.unitGap ?? 4)
               .meta({ title: '格子間距（px）' }),
-            chartBackdrop: barChartBackdropSchema.default(
+            chartBackdrop: chartBackdropSchema.default(
               defaults.chartBackdrop ?? false,
             ),
             showTotals: barChartShowTotalsSchema.default(
@@ -517,7 +521,7 @@ function graphicConfig(defaults: GraphicDefaults) {
               .positive()
               .default(defaults.yMax ?? 100)
               .meta({ title: 'Y 軸最大值' }),
-            chartBackdrop: barChartBackdropSchema.default(
+            chartBackdrop: chartBackdropSchema.default(
               defaults.chartBackdrop ?? false,
             ),
             showXAxis: z

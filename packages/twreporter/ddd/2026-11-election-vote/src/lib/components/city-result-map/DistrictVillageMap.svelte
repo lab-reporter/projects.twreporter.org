@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { TaiwanDistrictCollection } from '@lab-reporter/ddd-atlas/taiwan/map'
-  import D3DrilldownMap from '@lab-reporter/ddd-shared/components/shared/D3DrilldownMap.svelte'
-  import TooltipRows from '@lab-reporter/ddd-shared/components/shared/TooltipRows.svelte'
-  import { formatNumber } from '@lab-reporter/ddd-shared/utils/format.ts'
-  import type { MapDrilldown } from '@lab-reporter/ddd-shared/utils/map-drilldown.svelte.ts'
+  import D3DrilldownMap from '@lab-reporter/ddd-shared/components/map/D3DrilldownMap.svelte'
+  import TooltipRows from '@lab-reporter/ddd-shared/components/chart/TooltipRows.svelte'
+  import { formatNumber } from '@lab-reporter/ddd-shared/utils/text/format.ts'
+  import type { MapDrilldown } from '@lab-reporter/ddd-shared/components/map/map-drilldown.svelte.ts'
   import type { CreateQueryResult } from '@tanstack/svelte-query'
   import { resolvePartyColor } from '../../party-colors.ts'
   import { areaColor, areaFill, type AreaResult } from './data.ts'

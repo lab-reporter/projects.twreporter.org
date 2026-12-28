@@ -13,6 +13,10 @@ Storybook runs on port 5173. Edit `src/wc/{{pascalCase componentName}}.svelte` a
 
 The component supports the graphic editor's data and configuration messages. Add `edit` to the iframe URL to enable editing.
 
+## Configure the CMS sidebar
+
+Edit `src/lib/components/{{componentName}}/types.ts`. Add fields to the Zod schema and arrange them in `defineEditor`. The [shared editor guide](../shared/README.md) covers paired inputs, conditional fields and list headings.
+
 ## Add a component
 
 - Put the Svelte component, its `*.wc.svelte` wrapper, and its `*.stories.svelte` story in `src/wc`. Put its Zod configuration schema in `src/lib/components/<name>/types.ts`.

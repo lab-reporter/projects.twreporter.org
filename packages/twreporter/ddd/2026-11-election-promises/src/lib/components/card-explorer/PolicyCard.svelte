@@ -2,9 +2,9 @@
   import { mobile } from './media-query.ts'
   import type { CardExplorerConfig, Policy } from './types.ts'
   import PolicyReviews from './PolicyReviews.svelte'
-  import EditableText from '@lab-reporter/ddd-shared/components/shared/EditableText.svelte'
-  import TextDiff from '@lab-reporter/ddd-shared/components/shared/TextDiff.svelte'
-  import { textExcerpt } from '@lab-reporter/ddd-shared/utils/text-excerpt.ts'
+  import EditableText from '@lab-reporter/ddd-shared/components/editor/EditableText.svelte'
+  import TextDiff from '@lab-reporter/ddd-shared/components/article/TextDiff.svelte'
+  import { textExcerpt } from '@lab-reporter/ddd-shared/utils/text/text-excerpt.ts'
   const {
     policy,
     config,

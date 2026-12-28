@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Legend from '@lab-reporter/ddd-shared/components/shared/Legend.svelte'
+  import Legend from '@lab-reporter/ddd-shared/components/chart/Legend.svelte'
   import TooltipOverlay, {
     type TooltipPosition,
-  } from '@lab-reporter/ddd-shared/components/shared/TooltipOverlay.svelte'
-  import TooltipRows from '@lab-reporter/ddd-shared/components/shared/TooltipRows.svelte'
+  } from '@lab-reporter/ddd-shared/components/tooltip/TooltipOverlay.svelte'
+  import TooltipRows from '@lab-reporter/ddd-shared/components/chart/TooltipRows.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import { createQuery } from '@tanstack/svelte-query'
   import { firstBatch } from '../../batches/first.ts'

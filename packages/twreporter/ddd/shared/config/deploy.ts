@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { basename, join, posix, relative, sep } from 'node:path'
 import { Storage } from '@google-cloud/storage'
-import { withComponentVersion } from '../src/utils/component-name.ts'
+import { withComponentVersion } from '../src/utils/graphic/component-name.ts'
 import type { ComponentConfig } from './vite.ts'
 
 const immutable = 'public, max-age=31536000, immutable'
@@ -11,7 +11,7 @@ export async function deployProject(
   components: Record<string, ComponentConfig>,
   { stylesDirectory }: { stylesDirectory?: string } = {},
 ) {
-  const { BUCKET, RELEASE } = process.env
+  const { BUCKET, RELEASE, GOOGLE_CLOUD_PROJECT } = process.env
   if (
     !BUCKET?.startsWith('gs://') ||
     (RELEASE !== 'dev' && RELEASE !== 'prod')
@@ -23,7 +23,9 @@ export async function deployProject(
   const [bucketName, ...prefix] = bucketPath.split('/')
   if (!bucketName) throw new Error('BUCKET must include the bucket name.')
 
-  const bucket = new Storage().bucket(bucketName)
+  const bucket = new Storage({
+    projectId: GOOGLE_CLOUD_PROJECT ?? 'news-lab-403404',
+  }).bucket(bucketName)
   const publicRoot = production
     ? `https://${bucketPath}`
     : `https://storage.googleapis.com/${bucketPath}`

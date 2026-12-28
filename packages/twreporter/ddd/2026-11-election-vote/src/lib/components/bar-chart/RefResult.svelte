@@ -1,6 +1,6 @@
 <script lang="ts">
   import { barChartOptions } from './options.ts'
-  import BarChart from '@lab-reporter/ddd-shared/components/shared/BarChart.svelte'
+  import BarChart from '@lab-reporter/ddd-shared/components/bar-chart/BarChart.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import { createQuery } from '@tanstack/svelte-query'
   import { firstBatch } from '../../batches/first.ts'

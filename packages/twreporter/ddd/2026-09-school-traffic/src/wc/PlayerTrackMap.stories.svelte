@@ -1,7 +1,7 @@
 <script module lang="ts">
-  import EmbedCode from '@lab-reporter/ddd-shared/components/shared/EmbedCode.svelte'
-  import Layout from '@lab-reporter/ddd-shared/components/shared/Layout.svelte'
-  import '@lab-reporter/ddd-shared/components/full-screen-wrapper/FullScreenWrapper.wc.svelte'
+  import EmbedCode from '@lab-reporter/ddd-shared/components/editor/EmbedCode.svelte'
+  import Layout from '@lab-reporter/ddd-shared/components/layout/Layout.svelte'
+  import '@lab-reporter/ddd-shared/web-components/full-screen-wrapper/FullScreenWrapper.wc.svelte'
   import './PlayerTrackMap.wc.svelte'
   import type { FullScreenWrapperConfig } from '@lab-reporter/ddd-shared/components/full-screen-wrapper/types.ts'
   import { defineMeta } from '@storybook/addon-svelte-csf'

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { lineChartOptions } from './options.ts'
-  import LineChart from '@lab-reporter/ddd-shared/components/shared/LineChart.svelte'
+  import LineChart from '@lab-reporter/ddd-shared/components/line-chart/LineChart.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import { createQuery } from '@tanstack/svelte-query'
   import { secondBatch } from '../../batches/second.ts'

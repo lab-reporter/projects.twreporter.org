@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Frame from '@lab-reporter/ddd-shared/components/shared/Frame.svelte'
-  import Logo from '@lab-reporter/ddd-shared/components/shared/Logo.svelte'
-  import Shell from '@lab-reporter/ddd-shared/components/shared/Shell.svelte'
-  import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic-data.svelte.ts'
+  import Frame from '@lab-reporter/ddd-shared/components/layout/Frame.svelte'
+  import Logo from '@lab-reporter/ddd-shared/components/layout/Logo.svelte'
+  import Shell from '@lab-reporter/ddd-shared/components/layout/Shell.svelte'
+  import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic/graphic-data.svelte.ts'
   import ScrollerBase from '@reuters-graphics/graphics-components/ScrollerBase'
   import { createQuery } from '@tanstack/svelte-query'
   import mapImage from '../assets/map.jpg?no-inline'

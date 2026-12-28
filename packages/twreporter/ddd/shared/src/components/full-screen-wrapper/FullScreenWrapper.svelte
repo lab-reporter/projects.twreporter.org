@@ -1,19 +1,26 @@
 <script lang="ts">
-  import type { ComponentPropsWithChildren } from '../types'
-  import { fullScreenWrapperConfigSchema } from './types'
+  import type { ComponentPropsWithChildren } from '../types.ts'
+  import {
+    fullScreenWrapperConfigSchema,
+    type FullScreenWrapperConfig,
+  } from './types.ts'
   import {
     createWrapperController,
     type WrapperController,
   } from './controller.svelte.ts'
 
   const {
-    config: configJson,
+    config: input,
     children,
     controller = createWrapperController(),
-  }: ComponentPropsWithChildren & { controller?: WrapperController } = $props()
+  }: ComponentPropsWithChildren<FullScreenWrapperConfig> & {
+    controller?: WrapperController
+  } = $props()
 
   const config = $derived(
-    fullScreenWrapperConfigSchema.parse(JSON.parse(configJson)),
+    fullScreenWrapperConfigSchema.parse(
+      typeof input === 'string' ? JSON.parse(input) : input,
+    ),
   )
 </script>
 

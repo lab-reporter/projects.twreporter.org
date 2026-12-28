@@ -14,7 +14,7 @@
 <script module lang="ts">
   import Layout, {
     createLayoutQueryClient,
-  } from '@lab-reporter/ddd-shared/components/shared/Layout.svelte'
+  } from '@lab-reporter/ddd-shared/components/layout/Layout.svelte'
 
   const queryClient = createLayoutQueryClient()
 </script>

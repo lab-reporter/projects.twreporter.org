@@ -1,0 +1,395 @@
+{
+  "background": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/texture.webp",
+  "letters": [
+    {
+      "id": "l01-envelope",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l01-envelope.webp"
+    },
+    {
+      "id": "l02-letter-p1",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l02-letter-p1.webp"
+    },
+    {
+      "id": "l03-letter-p2-front",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l03-letter-p2-front.webp"
+    },
+    {
+      "id": "l04-letter-p2-back",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l04-letter-p2-back.webp"
+    },
+    {
+      "id": "l05-letter-p3-front",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l05-letter-p3-front.webp"
+    },
+    {
+      "id": "l06-letter-p3-back",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l06-letter-p3-back.webp"
+    },
+    {
+      "id": "l07-letter-sakura",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l07-letter-sakura.webp"
+    },
+    {
+      "id": "l08-envelope-flag",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l08-envelope-flag.webp"
+    },
+    {
+      "id": "l09-letter-kokotu",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l09-letter-kokotu.webp"
+    },
+    {
+      "id": "l10-letter-lawyer",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l10-letter-lawyer.webp"
+    },
+    {
+      "id": "l21-envelope-aung-zaw-myo",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l21-envelope-aung-zaw-myo.webp"
+    },
+    {
+      "id": "l22-envelope-hlaing-oo",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l22-envelope-hlaing-oo.webp"
+    },
+    {
+      "id": "l37-envelope",
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l37-envelope.webp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s0",
+      "mobile": "inline",
+      "letters": [
+        {
+          "letter": "l09-letter-kokotu",
+          "x": 269,
+          "y": 393,
+          "width": 381,
+          "rotate": 4.48
+        },
+        {
+          "letter": "l07-letter-sakura",
+          "x": 211,
+          "y": 603,
+          "width": 343,
+          "rotate": -4.51
+        },
+        {
+          "letter": "l06-letter-p3-back",
+          "x": 293,
+          "y": 736,
+          "width": 408,
+          "rotate": -4.76
+        },
+        {
+          "letter": "l04-letter-p2-back",
+          "x": 681,
+          "y": 726,
+          "width": 412,
+          "rotate": -9.75
+        },
+        {
+          "letter": "l08-envelope-flag",
+          "x": 374,
+          "y": 781,
+          "width": 254,
+          "rotate": -12.07
+        },
+        {
+          "letter": "l05-letter-p3-front",
+          "x": 632,
+          "y": 698,
+          "width": 399,
+          "rotate": -0.62
+        },
+        {
+          "letter": "l03-letter-p2-front",
+          "x": 521,
+          "y": 373,
+          "width": 379,
+          "rotate": 8.55
+        },
+        {
+          "letter": "l37-envelope",
+          "x": 281,
+          "y": 339,
+          "width": 250,
+          "rotate": -145.52
+        },
+        {
+          "letter": "l02-letter-p1",
+          "x": 641,
+          "y": 540,
+          "width": 527,
+          "rotate": -5.09
+        },
+        {
+          "letter": "l01-envelope",
+          "x": 247,
+          "y": 716,
+          "width": 302,
+          "rotate": 5.37
+        }
+      ]
+    },
+    {
+      "id": "s1-1",
+      "mobile": "inline",
+      "letters": [
+        {
+          "letter": "l01-envelope",
+          "x": 190,
+          "y": 771,
+          "width": 254,
+          "rotate": 10.39
+        },
+        {
+          "letter": "l02-letter-p1",
+          "x": 267,
+          "y": 367,
+          "width": 381,
+          "rotate": 4.48
+        },
+        {
+          "letter": "l07-letter-sakura",
+          "x": 211,
+          "y": 593,
+          "width": 343,
+          "rotate": -6.49
+        },
+        {
+          "letter": "l10-letter-lawyer",
+          "x": 346,
+          "y": 661,
+          "width": 366,
+          "rotate": -17.67
+        },
+        {
+          "letter": "l06-letter-p3-back",
+          "x": 412,
+          "y": 447,
+          "width": 408,
+          "rotate": -11.2
+        },
+        {
+          "letter": "l04-letter-p2-back",
+          "x": 681,
+          "y": 743,
+          "width": 412,
+          "rotate": -9.75
+        },
+        {
+          "letter": "l08-envelope-flag",
+          "x": 742,
+          "y": 546,
+          "width": 254,
+          "rotate": -19.28
+        },
+        {
+          "letter": "l05-letter-p3-front",
+          "x": 572,
+          "y": 648,
+          "width": 399,
+          "rotate": -0.62
+        },
+        {
+          "letter": "l03-letter-p2-front",
+          "x": 547,
+          "y": 342,
+          "width": 379,
+          "rotate": 8.55
+        },
+        {
+          "letter": "l09-letter-kokotu",
+          "x": 708,
+          "y": 399,
+          "width": 381,
+          "rotate": -10.23
+        },
+        {
+          "letter": "l37-envelope",
+          "x": 312,
+          "y": 789,
+          "width": 250,
+          "rotate": -49.6
+        }
+      ]
+    },
+    {
+      "id": "s1-2",
+      "wave": true,
+      "hint": "可點擊放大閱讀信件",
+      "expand": "l02-letter-p1",
+      "mobile": "inline",
+      "letters": [
+        {
+          "letter": "l02-letter-p1",
+          "x": 700,
+          "y": 633,
+          "width": 494,
+          "rotate": 0
+        },
+        {
+          "letter": "l07-letter-sakura",
+          "x": 100,
+          "y": 1085,
+          "width": 381,
+          "rotate": 0
+        },
+        {
+          "letter": "l10-letter-lawyer",
+          "x": 400,
+          "y": 985,
+          "width": 365,
+          "rotate": 0
+        },
+        {
+          "letter": "l03-letter-p2-front",
+          "x": 1000,
+          "y": 1045,
+          "width": 380,
+          "rotate": 0
+        },
+        {
+          "letter": "l05-letter-p3-front",
+          "x": 265,
+          "y": 1150,
+          "width": 399,
+          "rotate": 0
+        },
+        {
+          "letter": "l09-letter-kokotu",
+          "x": 640,
+          "y": 1194,
+          "width": 381,
+          "rotate": 0
+        },
+        {
+          "letter": "l06-letter-p3-back",
+          "x": -200,
+          "y": 1075,
+          "width": 408,
+          "rotate": 0
+        },
+        {
+          "letter": "l04-letter-p2-back",
+          "x": 910,
+          "y": 1410,
+          "width": 412,
+          "rotate": 0
+        },
+        {
+          "letter": "l01-envelope",
+          "x": -35,
+          "y": 1320,
+          "width": 291,
+          "rotate": 0
+        },
+        {
+          "letter": "l37-envelope",
+          "x": 470,
+          "y": 1230,
+          "width": 254,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "id": "s1-3",
+      "wave": true,
+      "hint": "可點擊放大閱讀信件",
+      "mobile": "dock",
+      "letters": [
+        {
+          "letter": "l02-letter-p1",
+          "x": 700,
+          "y": 748,
+          "width": 494,
+          "rotate": 0
+        },
+        {
+          "letter": "l07-letter-sakura",
+          "x": 100,
+          "y": 829,
+          "width": 381,
+          "rotate": 0
+        },
+        {
+          "letter": "l10-letter-lawyer",
+          "x": 400,
+          "y": 729,
+          "width": 365,
+          "rotate": 0
+        },
+        {
+          "letter": "l03-letter-p2-front",
+          "x": 1000,
+          "y": 789,
+          "width": 380,
+          "rotate": 0
+        },
+        {
+          "letter": "l05-letter-p3-front",
+          "x": 265,
+          "y": 894,
+          "width": 399,
+          "rotate": 0
+        },
+        {
+          "letter": "l09-letter-kokotu",
+          "x": 640,
+          "y": 938,
+          "width": 381,
+          "rotate": 0
+        },
+        {
+          "letter": "l06-letter-p3-back",
+          "x": -200,
+          "y": 819,
+          "width": 408,
+          "rotate": 0
+        },
+        {
+          "letter": "l04-letter-p2-back",
+          "x": 910,
+          "y": 1154,
+          "width": 412,
+          "rotate": 0
+        },
+        {
+          "letter": "l01-envelope",
+          "x": -35,
+          "y": 1064,
+          "width": 291,
+          "rotate": 0
+        },
+        {
+          "letter": "l37-envelope",
+          "x": 470,
+          "y": 974,
+          "width": 254,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "id": "s1-4",
+      "mobile": "inline",
+      "letters": [
+        {
+          "letter": "l22-envelope-hlaing-oo",
+          "x": 332,
+          "y": 544,
+          "width": 383,
+          "rotate": -10.16
+        },
+        {
+          "letter": "l21-envelope-aung-zaw-myo",
+          "x": 635,
+          "y": 614,
+          "width": 327,
+          "rotate": 8.09
+        }
+      ]
+    }
+  ]
+}

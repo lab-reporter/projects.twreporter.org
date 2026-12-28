@@ -1,9 +1,9 @@
 import {
   requireCsvColumns,
   type CSVData,
-} from '@lab-reporter/ddd-shared/utils/fetchers.ts'
+} from '@lab-reporter/ddd-shared/utils/graphic/fetchers.ts'
 import type { SeatingsConfig } from './types.ts'
-import { isDarkColor } from '@lab-reporter/ddd-shared/utils/colors.ts'
+import { isDarkColor } from '@lab-reporter/ddd-shared/utils/graphic/colors.ts'
 
 export function buildSeatings(csv: CSVData, config: SeatingsConfig) {
   requireCsvColumns(csv, Object.values(config.columns))

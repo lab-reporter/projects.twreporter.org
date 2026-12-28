@@ -1,0 +1,473 @@
+{
+  "desktopWidth": 1920,
+  "desktopHeight": 4637,
+  "mobileWidth": 390,
+  "mobileHeight": 2860,
+  "background": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/texture.webp",
+  "topFade": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/top.webp",
+  "bottomFade": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/bottom.png",
+  "images": [
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc0993-portrait.webp",
+      "desktop": {
+        "x": 52.39583,
+        "y": 131,
+        "height": 546
+      },
+      "mobile": {
+        "x": 46.41026,
+        "y": 88,
+        "height": 200
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc0993-eyes.webp",
+      "desktop": {
+        "x": 28.90625,
+        "y": 273,
+        "height": 98
+      },
+      "mobile": {
+        "x": 9.74359,
+        "y": 126,
+        "height": 44,
+        "amplitude": 4
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc2565-portrait.webp",
+      "desktop": {
+        "x": 20.72917,
+        "y": 571,
+        "height": 546
+      },
+      "mobile": {
+        "x": 5.12821,
+        "y": 278,
+        "height": 190
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc2565-details.webp",
+      "desktop": {
+        "x": 43.69792,
+        "y": 571,
+        "height": 546
+      },
+      "mobile": {
+        "x": 34.61538,
+        "y": 189,
+        "height": 345,
+        "amplitude": 4
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc8357-mouth.webp",
+      "desktop": {
+        "x": 20.72917,
+        "y": 1224,
+        "height": 83
+      },
+      "mobile": {
+        "x": 7.69231,
+        "y": 601,
+        "height": 42,
+        "amplitude": 4
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc8357-portrait.webp",
+      "desktop": {
+        "x": 52.39583,
+        "y": 1088,
+        "height": 803
+      },
+      "mobile": {
+        "x": 39.74359,
+        "y": 652,
+        "height": 318
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc8357-necklace.webp",
+      "desktop": {
+        "x": 41.40625,
+        "y": 1570,
+        "height": 156
+      },
+      "mobile": {
+        "x": 19.48718,
+        "y": 826,
+        "height": 78,
+        "amplitude": 4
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc8973-portrait.webp",
+      "desktop": {
+        "x": 14.89583,
+        "y": 1841,
+        "height": 546
+      },
+      "mobile": {
+        "x": 5.12821,
+        "y": 1082,
+        "height": 224
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc8973-eyes.webp",
+      "desktop": {
+        "x": 47.55208,
+        "y": 1956,
+        "height": 98
+      },
+      "mobile": {
+        "x": 59.74359,
+        "y": 1202,
+        "height": 43,
+        "amplitude": 4
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc8872-portrait.webp",
+      "desktop": {
+        "x": 39.16667,
+        "y": 2114,
+        "height": 546
+      },
+      "mobile": {
+        "x": 51.02564,
+        "y": 1328,
+        "height": 224
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc8872-eyes.webp",
+      "desktop": {
+        "x": 71.82292,
+        "y": 2224,
+        "height": 98
+      },
+      "mobile": {
+        "x": 10.76923,
+        "y": 1450,
+        "height": 43,
+        "amplitude": 4
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc9429-portrait.webp",
+      "desktop": {
+        "x": 63.4375,
+        "y": 2372,
+        "height": 546
+      },
+      "mobile": {
+        "x": 5.12821,
+        "y": 1574,
+        "height": 224
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc9429-eyes.webp",
+      "desktop": {
+        "x": 20.78125,
+        "y": 2725,
+        "height": 98
+      },
+      "mobile": {
+        "x": 60.76923,
+        "y": 1640,
+        "height": 43,
+        "amplitude": 4
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc2512-portrait.webp",
+      "desktop": {
+        "x": 25.67708,
+        "y": 2990,
+        "height": 770
+      },
+      "mobile": {
+        "x": 5.12821,
+        "y": 1952,
+        "height": 318
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc2512-face.webp",
+      "desktop": {
+        "x": 58.64583,
+        "y": 2991,
+        "height": 221
+      },
+      "mobile": {
+        "x": 71.02564,
+        "y": 1974,
+        "height": 96,
+        "amplitude": 4
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc2512-scales.webp",
+      "desktop": {
+        "x": 58.64583,
+        "y": 3252,
+        "height": 216
+      },
+      "mobile": {
+        "x": 71.02564,
+        "y": 2111,
+        "height": 93,
+        "amplitude": 4
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc9429-end.webp",
+      "desktop": {
+        "x": 29.0625,
+        "y": 4010,
+        "height": 98
+      },
+      "mobile": {
+        "x": 6.15385,
+        "y": 2518,
+        "height": 41,
+        "amplitude": 2
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc8973-end.webp",
+      "desktop": {
+        "x": 43.38542,
+        "y": 4010,
+        "height": 98
+      },
+      "mobile": {
+        "x": 36.41026,
+        "y": 2518,
+        "height": 41,
+        "amplitude": 2
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc0993-end.webp",
+      "desktop": {
+        "x": 57.70833,
+        "y": 4010,
+        "height": 98
+      },
+      "mobile": {
+        "x": 66.66667,
+        "y": 2518,
+        "height": 41,
+        "amplitude": 2
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc2565-end.webp",
+      "desktop": {
+        "x": 29.0625,
+        "y": 4289,
+        "height": 98
+      },
+      "mobile": {
+        "x": 6.15385,
+        "y": 2681,
+        "height": 41,
+        "amplitude": 2
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc2512-end.webp",
+      "desktop": {
+        "x": 43.38542,
+        "y": 4288,
+        "height": 99
+      },
+      "mobile": {
+        "x": 36.41026,
+        "y": 2681,
+        "height": 41,
+        "amplitude": 2
+      }
+    },
+    {
+      "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/photo-wall/v2/dsc8872-end.webp",
+      "desktop": {
+        "x": 57.70833,
+        "y": 4289,
+        "height": 98
+      },
+      "mobile": {
+        "x": 66.66667,
+        "y": 2681,
+        "height": 41,
+        "amplitude": 2
+      }
+    }
+  ],
+  "texts": [
+    {
+      "content": "他們說，\n這種案子判10年，",
+      "desktopFontSize": 24,
+      "align": "left",
+      "desktop": {
+        "x": 28.95833,
+        "y": 391,
+        "width": 10.67708
+      },
+      "mobileFontSize": 16,
+      "mobileAlign": "left",
+      "mobile": {
+        "x": 9.74359,
+        "y": 182,
+        "width": 19.48718
+      }
+    },
+    {
+      "content": "圈子裡都知道。",
+      "desktopFontSize": 24,
+      "align": "right",
+      "lineHeight": 1.35,
+      "desktop": {
+        "x": 70.10417,
+        "y": 936,
+        "width": 9.16667
+      },
+      "mobileFontSize": 16,
+      "mobileAlign": "right",
+      "mobile": {
+        "x": 53.58974,
+        "y": 468,
+        "width": 38.46154
+      }
+    },
+    {
+      "content": "為了薪水，\n老闆叫我們做什麼，",
+      "desktopFontSize": 24,
+      "align": "left",
+      "desktop": {
+        "x": 25.41667,
+        "y": 1368,
+        "width": 11.77083
+      },
+      "mobileFontSize": 16,
+      "mobileAlign": "left",
+      "mobile": {
+        "x": 6.15385,
+        "y": 678,
+        "width": 23.07692
+      }
+    },
+    {
+      "content": "就做什麼。",
+      "desktopFontSize": 24,
+      "align": "left",
+      "desktop": {
+        "x": 20.72917,
+        "y": 1726,
+        "width": 6.51042
+      },
+      "mobileFontSize": 16,
+      "mobileAlign": "left",
+      "mobile": {
+        "x": 7.17949,
+        "y": 959,
+        "width": 28.20513
+      }
+    },
+    {
+      "content": "我沒有做也錯，",
+      "desktopFontSize": 24,
+      "align": "left",
+      "desktop": {
+        "x": 39.16667,
+        "y": 1841,
+        "width": 9.16667
+      },
+      "tablet": {
+        "x": 39.16667,
+        "y": 1829,
+        "width": 5.625
+      },
+      "mobileFontSize": 16,
+      "mobileAlign": "left",
+      "mobile": {
+        "x": 54.61538,
+        "y": 1112,
+        "width": 37.94872
+      }
+    },
+    {
+      "content": "我做也錯，",
+      "desktopFontSize": 24,
+      "align": "left",
+      "desktop": {
+        "x": 63.4375,
+        "y": 2114,
+        "width": 6.51042
+      },
+      "mobileFontSize": 16,
+      "mobileAlign": "left",
+      "mobile": {
+        "x": 10.76923,
+        "y": 1360,
+        "width": 31.53846
+      }
+    },
+    {
+      "content": "因為那是我的工作。",
+      "desktopFontSize": 24,
+      "align": "left",
+      "desktop": {
+        "x": 14.89583,
+        "y": 2883,
+        "width": 11.77083
+      },
+      "mobileFontSize": 16,
+      "mobileAlign": "right",
+      "mobile": {
+        "x": 38.97436,
+        "y": 1828,
+        "width": 53.07692
+      }
+    },
+    {
+      "content": "如果知道是禁止的東西，\n我會拒絕，但我只是害怕。",
+      "desktopFontSize": 24,
+      "align": "left",
+      "desktop": {
+        "x": 58.64583,
+        "y": 3660,
+        "width": 15.72917
+      },
+      "mobileFontSize": 16,
+      "mobileAlign": "left",
+      "mobile": {
+        "x": 6.15385,
+        "y": 2298,
+        "width": 87.69231
+      }
+    },
+    {
+      "content": "我們怕船長沒有給我薪水，\n也怕我被丟到海裡去。",
+      "desktopFontSize": 24,
+      "align": "center",
+      "desktop": {
+        "x": 42.13542,
+        "y": 4148,
+        "width": 15.72917
+      },
+      "mobileFontSize": 16,
+      "mobileAlign": "center",
+      "mobile": {
+        "x": 6.66667,
+        "y": 2591,
+        "width": 86.66667
+      }
+    }
+  ]
+}

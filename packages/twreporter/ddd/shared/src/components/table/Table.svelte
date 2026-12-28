@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { resolveShellRatio } from '../../utils/shell-ratio.ts'
-  import { createGraphic } from '../../utils/graphic-data.svelte.ts'
+  import { resolveShellRatio } from '../../utils/graphic/shell-ratio.ts'
+  import { createGraphic } from '../../utils/graphic/graphic-data.svelte.ts'
   import type { ComponentProps } from '../types.ts'
-  import Shell from '../shared/Shell.svelte'
-  import ScrollFade from '../shared/ScrollFade.svelte'
-  import EditableText from '../shared/EditableText.svelte'
-  import { tableConfigSchema } from './types.ts'
-  import { requireCsvColumns } from '../../utils/fetchers.ts'
+  import Shell from '../layout/Shell.svelte'
+  import ScrollFade from '../controls/ScrollFade.svelte'
+  import EditableText from '../editor/EditableText.svelte'
+  import { tableConfigSchema, type TableConfig } from './types.ts'
+  import { requireCsvColumns } from '../../utils/graphic/fetchers.ts'
 
-  const props: ComponentProps = $props()
+  const props: ComponentProps<TableConfig> = $props()
   const graphic = createGraphic(
     'twreporter-table',
     tableConfigSchema,
@@ -39,7 +39,9 @@
     bind:footnotes={config.footnotes}
     wide={config.wide}
     backdrop={config.backdrop}
+    border={config.border}
     ratio={resolveShellRatio(props.ratio, config.ratio)}
+    theme={config.theme}
     editable={graphic.editable}
     empty={!table.rows.length}
   >

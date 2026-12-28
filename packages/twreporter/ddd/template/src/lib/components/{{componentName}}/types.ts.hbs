@@ -1,7 +1,15 @@
 import { z } from 'zod'
-import { createShellConfigSchema } from '@lab-reporter/ddd-shared/components/shared/types.ts'
+import { contentGroup, createShellConfigSchema } from '@lab-reporter/ddd-shared/components/layout/config.ts'
+import { defineEditor } from '@lab-reporter/ddd-shared/utils/graphic/config-schema.ts'
 import defaultConfig from '../../../../public/{{componentName}}.json' with { type: 'json' }
 
-export const {{camelCase componentName}}ConfigSchema = createShellConfigSchema(defaultConfig)
+const config = createShellConfigSchema(defaultConfig)
+
+export const {{camelCase componentName}}ConfigSchema = defineEditor(config, {
+  groups: [
+    contentGroup,
+    { title: '版面與配色', rows: [['wide', 'ratio'], 'backdrop', 'theme'] },
+  ],
+})
 
 export type {{pascalCase componentName}}Config = z.infer<typeof {{camelCase componentName}}ConfigSchema>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Review, Verdict } from './types.ts'
-  import EditableText from '@lab-reporter/ddd-shared/components/shared/EditableText.svelte'
+  import EditableText from '@lab-reporter/ddd-shared/components/editor/EditableText.svelte'
   const {
     review,
     verdict,

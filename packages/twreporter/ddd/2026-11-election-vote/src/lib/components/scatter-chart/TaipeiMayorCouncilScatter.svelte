@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ScatterChart from '@lab-reporter/ddd-shared/components/shared/ScatterChart.svelte'
+  import ScatterChart from '@lab-reporter/ddd-shared/components/scatter-chart/ScatterChart.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import { createQuery } from '@tanstack/svelte-query'
   import { secondBatch } from '../../batches/second.ts'

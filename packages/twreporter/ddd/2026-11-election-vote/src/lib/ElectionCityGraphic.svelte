@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Shell from '@lab-reporter/ddd-shared/components/shared/Shell.svelte'
+  import Shell from '@lab-reporter/ddd-shared/components/layout/Shell.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import type { Snippet } from 'svelte'
   import type { ElectionBatch, GraphicDefaults } from './batch-config.ts'

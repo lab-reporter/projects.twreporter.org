@@ -2,7 +2,7 @@ import {
   fetchText,
   parseCsv,
   requireCsvColumns,
-} from '@lab-reporter/ddd-shared/utils/fetchers.ts'
+} from '@lab-reporter/ddd-shared/utils/graphic/fetchers.ts'
 import { queryOptions } from '@tanstack/svelte-query'
 import { z } from 'zod'
 

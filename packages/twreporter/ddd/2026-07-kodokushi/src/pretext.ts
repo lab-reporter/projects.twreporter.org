@@ -13,7 +13,7 @@ import {
   type IndexedSpec,
 } from './illustrations'
 import { createElement } from './lib/dom'
-import { subtractIntervals } from './lib/layout'
+import { subtractIntervals } from '@lab-reporter/ddd-shared/utils/text/image-wrap.ts'
 
 const BASE_WIDTH = 580
 

@@ -8,8 +8,12 @@
     "svelte.config.ts",
     "config/**/*.ts",
     "src/components/**/types.ts",
-    "src/utils/component-name.ts",
-    "src/utils/fonts.ts",
+    "src/components/**/config.ts",
+    "src/components/**/defaults.ts",
+    "src/web-components/**/types.ts",
+    "src/utils/graphic/config-schema.ts",
+    "src/utils/graphic/component-name.ts",
+    "src/utils/text/fonts.ts",
     "components.config.ts",
     "scripts/**/*.ts"
   ]

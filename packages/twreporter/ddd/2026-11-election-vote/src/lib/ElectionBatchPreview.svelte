@@ -1,6 +1,6 @@
 <script lang="ts">
-  import EmbedCode from '@lab-reporter/ddd-shared/components/shared/EmbedCode.svelte'
-  import GraphicData from '@lab-reporter/ddd-shared/components/shared/GraphicData.svelte'
+  import EmbedCode from '@lab-reporter/ddd-shared/components/editor/EmbedCode.svelte'
+  import GraphicData from '@lab-reporter/ddd-shared/components/editor/GraphicData.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import type { Snippet } from 'svelte'
   import { components } from '../../components.config.ts'

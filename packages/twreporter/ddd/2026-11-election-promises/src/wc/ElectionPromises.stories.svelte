@@ -1,9 +1,9 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import Layout from '@lab-reporter/ddd-shared/components/shared/Layout.svelte'
-  import GraphicData from '@lab-reporter/ddd-shared/components/shared/GraphicData.svelte'
-  import EmbedCode from '@lab-reporter/ddd-shared/components/shared/EmbedCode.svelte'
-  import Shell from '@lab-reporter/ddd-shared/components/shared/Shell.svelte'
+  import Layout from '@lab-reporter/ddd-shared/components/layout/Layout.svelte'
+  import GraphicData from '@lab-reporter/ddd-shared/components/editor/GraphicData.svelte'
+  import EmbedCode from '@lab-reporter/ddd-shared/components/editor/EmbedCode.svelte'
+  import Shell from '@lab-reporter/ddd-shared/components/layout/Shell.svelte'
   import CardComparison from './CardComparison.wc.svelte'
   import CardExplorer from './CardExplorer.wc.svelte'
   import CitySelector from './CitySelector.wc.svelte'

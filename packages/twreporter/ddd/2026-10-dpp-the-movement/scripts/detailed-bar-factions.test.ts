@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { parseCsv } from '@lab-reporter/ddd-shared/utils/fetchers.ts'
+import { parseCsv } from '@lab-reporter/ddd-shared/utils/graphic/fetchers.ts'
 import { buildDetailedBarChart } from '../src/lib/components/detailed-bar-chart/data.ts'
 import { detailedBarChartConfigSchema } from '../src/lib/components/detailed-bar-chart/types.ts'
 

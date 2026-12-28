@@ -2,7 +2,7 @@ import { on } from 'svelte/events'
 import {
   wrapperConnectEvent,
   wrapperReadyEvent,
-} from '@lab-reporter/ddd-shared/components/full-screen-wrapper/connection.ts'
+} from '@lab-reporter/ddd-shared/web-components/full-screen-wrapper/connection.ts'
 import { connectPlayer } from '../../rpc.ts'
 
 export class PlayerConnection {

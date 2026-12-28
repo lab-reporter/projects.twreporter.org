@@ -1,55 +1,55 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import type { ComponentProps } from 'svelte'
-  import EmbedCode from '../shared/EmbedCode.svelte'
-  import BarChartElement from './BarChart.wc.svelte'
+  import BarChart from './BarChart.svelte'
+  import Layout from '../layout/Layout.svelte'
 
   const { Story } = defineMeta({
-    title: 'Components/BarChart',
-    component: BarChartElement,
+    title: 'Core/BarChart',
+    component: BarChart,
+    parameters: { layout: 'padded' },
     render: template,
     args: {
-      src: './bar-chart/vertical.csv',
-      config: './bar-chart/vertical.json',
-    },
-    argTypes: {
-      src: { control: 'text' },
-      config: { control: 'text' },
-      ratio: { control: 'number' },
+      label: 'Library visits by branch',
+      groups: [
+        {
+          label: 'July',
+          bars: [
+            { series: 'Central', value: 420 },
+            { series: 'East', value: 260 },
+          ],
+        },
+        {
+          label: 'August',
+          bars: [
+            { series: 'Central', value: 480 },
+            { series: 'East', value: 310 },
+          ],
+        },
+      ],
+      colors: { Central: '#517399', East: '#8ea197' },
+      orientation: 'vertical',
+      mode: 'grouped',
     },
   })
 </script>
 
-{#snippet template(args: ComponentProps<typeof BarChartElement>)}
-  <BarChartElement {...args} />
-  <EmbedCode
-    componentName="bar-chart"
-    tagName="twreporter-bar-chart"
-    src={args.src && new URL(args.src, document.baseURI).href}
-    config={args.config && new URL(args.config, document.baseURI).href}
-    ratio={args.ratio}
-  />
+{#snippet template(args: ComponentProps<typeof BarChart>)}
+  <Layout>
+    <div style="max-width: 730px">
+      <BarChart {...args} />
+    </div>
+  </Layout>
 {/snippet}
 
-<Story exportName="Default" name="Vertical" />
+<Story name="Grouped" />
 <Story
-  name="Stacked Horizontal"
-  args={{
-    src: './bar-chart/stacked.csv',
-    config: './bar-chart/stacked-horizontal.json',
-  }}
+  name="Percentage stacked"
+  args={{ mode: 'stacked-percent', orientation: 'horizontal' }}
 />
 <Story
-  name="Stacked Vertical"
-  args={{
-    src: './bar-chart/stacked.csv',
-    config: './bar-chart/stacked-vertical.json',
-  }}
+  name="Stacked horizontal"
+  args={{ mode: 'stacked', orientation: 'horizontal' }}
 />
-<Story
-  name="Horizontal"
-  args={{
-    src: './bar-chart/horizontal.csv',
-    config: './bar-chart/horizontal.json',
-  }}
-/>
+<Story name="Vertical value top" args={{ valuePosition: 'right' }} />
+<Story name="Vertical value bottom" args={{ valuePosition: 'left' }} />

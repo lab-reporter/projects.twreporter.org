@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Layout from '@lab-reporter/ddd-shared/components/shared/Layout.svelte'
+  import Layout from '@lab-reporter/ddd-shared/components/layout/Layout.svelte'
   import type { Snippet } from 'svelte'
 
   const { children }: { children: Snippet } = $props()

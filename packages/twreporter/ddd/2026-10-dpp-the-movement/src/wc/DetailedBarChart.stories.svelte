@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import EmbedCode from '@lab-reporter/ddd-shared/components/shared/EmbedCode.svelte'
+  import EmbedCode from '@lab-reporter/ddd-shared/components/editor/EmbedCode.svelte'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import DetailedBarChart from './DetailedBarChart.wc.svelte'
   const { Story } = defineMeta({

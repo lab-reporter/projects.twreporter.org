@@ -1,0 +1,128 @@
+{
+  "background": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/texture.webp",
+  "letters": [
+    {
+      "title": "昂佐苗・35歲・金星號副輪機長",
+      "description": "判處12年有期徒刑",
+      "pages": [
+        {
+          "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l12-aung-zaw-myo-p1.webp",
+          "translations": [
+            {
+              "y": 18.5,
+              "height": 7,
+              "content": "我的戶籍是實皆省民目市萬別村。"
+            },
+            {
+              "y": 25.5,
+              "height": 19,
+              "content": "我有四個兄弟，大哥和二哥在 2021 年新冠肺炎時去世了。我是最小的兒子。家裡的爸爸、媽媽和三哥都從事農業工作。"
+            }
+          ]
+        },
+        {
+          "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l14-aung-zaw-myo-p3.webp",
+          "translations": [
+            {
+              "y": 26,
+              "height": 19,
+              "content": "2021 年緬甸政變，我船員跟護照的換證申請都被延誤，2024 年公布新的兵役制時，我決定上金星號工作。"
+            }
+          ]
+        },
+        {
+          "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l15-aung-zaw-myo-p4.webp",
+          "translations": [
+            {
+              "y": 59,
+              "height": 18.5,
+              "content": "月薪 2,000（美金），但要先預付 500 當押金，後來包含機票、文書費，上飛機前，總共繳了 2,200 元，領到第一份薪水後，又繳了 300 元，總共 2,500 美金。"
+            }
+          ]
+        },
+        {
+          "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l17-aung-zaw-myo-p6.webp",
+          "translations": [
+            {
+              "y": 71,
+              "height": 17.5,
+              "content": "在遇到 Bo Bo Latt 之前，我曾經在準備上船時預繳了 2,000 美金，那位仲介後來跑了，所以我的債務越累積越多，大概緬幣 3,000 萬（約台幣 45 萬）。"
+            }
+          ]
+        },
+        {
+          "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l19-aung-zaw-myo-p8.webp",
+          "translations": [
+            {
+              "y": 13.5,
+              "height": 19,
+              "content": "我的妻子脖子上有腫瘤，也有風濕病，每個月要看醫生吃藥，她沒有工作、也無法工作。\n兒子 9 歲、女兒 5 歲，是我的妻子在照顧他們。"
+            },
+            {
+              "y": 58.5,
+              "height": 19,
+              "content": "我害怕被關，也曾經問過是不是去中國的走私船，我不去中國。"
+            },
+            {
+              "y": 58.5,
+              "height": 19,
+              "content": "如果知道是運毒，我會在靠港時馬上返回，但現在已經無能為力了。"
+            }
+          ]
+        },
+        {
+          "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l20-aung-zaw-myo-p9.webp",
+          "translations": [
+            {
+              "y": 19,
+              "height": 18.5,
+              "content": "請不要告知我的家人，我被判了12年。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "萊吳・61歲・金星號輪機長",
+      "description": "判處13年有期徒刑",
+      "pages": [
+        {
+          "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l23-hlaing-oo-p1.webp",
+          "translations": [
+            {
+              "y": 27,
+              "height": 8.25,
+              "content": "8 月 13 日那天，就是我在高雄監獄服刑滿兩年了。"
+            },
+            {
+              "y": 71.5,
+              "height": 17,
+              "content": "在緬甸，有非常多的人渴望能找到船員工作。由於緬甸國內政治局勢動盪，導致就業機會少之又少。"
+            }
+          ]
+        },
+        {
+          "src": "https://projects.twreporter.org/twreporter/ddd/2026-12-fishercrew/assets/l24-hlaing-oo-p2.webp",
+          "translations": [
+            {
+              "y": 33.5,
+              "height": 18.5,
+              "content": "當我在2023年9月登上金星號時，我已經 59 歲了。以我這個年紀，想要再找到船員工作非常困難，我根本沒有別的選擇。"
+            },
+            {
+              "y": 65.5,
+              "height": 23,
+              "content": "登船前我問過仲介運的是什麼貨，仲介說，都只是一般的普通貨物，頂多有些未申報的香菸。"
+            },
+            {
+              "y": 13.5,
+              "height": 19,
+              "content": "年輕人因為強制徵兵制，迫於生計、在別無選擇的情況下，許多仲介便趁虛而入，利用欺騙手段將他們騙上了載有毒品的非法船隻。"
+            },
+            { "y": 13.5, "height": 19, "content": "我也正是其中一名受害者。" }
+          ]
+        }
+      ]
+    }
+  ]
+}

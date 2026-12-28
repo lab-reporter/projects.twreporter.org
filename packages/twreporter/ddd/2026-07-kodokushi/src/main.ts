@@ -2,7 +2,7 @@ import { sectionBlocks } from './content'
 import { rewrapSection } from './pretext'
 import { configSchema } from './config'
 import { syncGraphic } from './graphic-sync'
-import { getBreakpoint } from '@lab-reporter/ddd-shared/utils/media-query.ts'
+import { getBreakpoint } from '@lab-reporter/ddd-shared/utils/browser/media-query.ts'
 import {
   config,
   configChanges,

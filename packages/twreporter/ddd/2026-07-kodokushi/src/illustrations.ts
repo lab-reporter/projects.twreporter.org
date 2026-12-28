@@ -1,11 +1,15 @@
 import { configSchema, type GraphicConfig, type IllustrationSpec } from './config'
 import { createElement } from './lib/dom'
 import {
+  imageIntervals,
+  sampleImage,
+  type ImageMask,
+} from '@lab-reporter/ddd-shared/utils/text/image-wrap.ts'
+import {
   getBreakpoint,
   resolveResponsiveValue,
-} from '@lab-reporter/ddd-shared/utils/media-query.ts'
+} from '@lab-reporter/ddd-shared/utils/browser/media-query.ts'
 
-const ALPHA_THRESHOLD = 32
 const IMAGE_PADDING = 20
 const EDITOR_Z_INDEX = '2147483647'
 const WEBM_TYPE = 'video/webm; codecs="vp9"'
@@ -24,12 +28,10 @@ export type IndexedSpec = Pick<IllustrationSpec, 'src' | 'anchor'> &
     index: number
   }
 
-export type IllustrationMask = IndexedSpec & {
-  pixels: Uint8ClampedArray
-  sampleWidth: number
-  sampleHeight: number
-  video: boolean
-}
+export type IllustrationMask = IndexedSpec &
+  ImageMask & {
+    video: boolean
+  }
 
 export let config = configSchema.parse({})
 export const configChanges = new EventTarget()
@@ -64,62 +66,14 @@ function staticImageSrc(src: string): string {
   return src.replace('/vid/', '/img/').replace(/\.webm$/, '.png')
 }
 
-function readFrame(
-  context: CanvasRenderingContext2D,
-  source: CanvasImageSource,
-  width: number,
-  height: number,
-): Uint8ClampedArray | null {
-  try {
-    context.drawImage(source, 0, 0, width, height)
-    return context.getImageData(0, 0, width, height).data
-  } catch {
-    // Safari may load cross-origin media successfully but still taint the canvas.
-    return null
-  }
-}
-
-export async function createMask(
-  spec: IndexedSpec,
-): Promise<IllustrationMask> {
+export async function createMask(spec: IndexedSpec): Promise<IllustrationMask> {
   const animated = spec.src.endsWith('.webm')
   const maskSrc = animated ? staticImageSrc(spec.src) : spec.src
-  let source: HTMLImageElement
-  let readable = true
-  try {
-    source = await loadImage(maskSrc)
-  } catch (error) {
-    readable = false
-    try {
-      source = await loadImage(maskSrc, false)
-    } catch {
-      throw error
-    }
-  }
-
-  const sampleWidth = 480
-  const sampleHeight = Math.round((source.height / source.width) * sampleWidth)
-  const canvas = createElement('canvas', {
-    width: sampleWidth,
-    height: sampleHeight,
-  })
-  const context = canvas.getContext('2d', { willReadFrequently: true })
-  if (!context) throw new Error('Canvas is unavailable')
-
-  const pixels = new Uint8ClampedArray(sampleWidth * sampleHeight * 4)
-  if (!readable) {
-    pixels.fill(255)
-  } else {
-    const frame = readFrame(context, source, sampleWidth, sampleHeight)
-    if (frame) pixels.set(frame)
-    else pixels.fill(255)
-  }
+  const source = await loadImage(maskSrc).catch(() => loadImage(maskSrc, false))
   return {
     ...spec,
+    ...sampleImage(source),
     src: animated && !USE_WEBM ? maskSrc : spec.src,
-    pixels,
-    sampleWidth,
-    sampleHeight,
     video: animated && USE_WEBM,
   }
 }
@@ -135,28 +89,7 @@ export function blockedIntervals(
     { mobile: IMAGE_PADDING, desktop: IMAGE_PADDING * scale },
     INITIAL_BREAKPOINT,
   )
-  const pixelScale = width / mask.sampleWidth
-  const row = Math.floor((y - top) / pixelScale)
-  if (row < 0 || row >= mask.sampleHeight) return []
-
-  const intervals: [number, number][] = []
-  let start: number | null = null
-  for (let column = 0; column < mask.sampleWidth; column += 1) {
-    const alpha = mask.pixels[(row * mask.sampleWidth + column) * 4 + 3]
-    if (alpha > ALPHA_THRESHOLD && start === null) start = column
-    if (
-      (alpha <= ALPHA_THRESHOLD || column === mask.sampleWidth - 1) &&
-      start !== null
-    ) {
-      const end = alpha > ALPHA_THRESHOLD ? column + 1 : column
-      intervals.push([
-        mask.x * scale + start * pixelScale - padding,
-        mask.x * scale + end * pixelScale + padding,
-      ])
-      start = null
-    }
-  }
-  return intervals
+  return imageIntervals(mask, { x: mask.x * scale, top, width }, y, padding)
 }
 
 async function copyConfigToClipboard(): Promise<void> {

@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { resolveShellRatio } from '@lab-reporter/ddd-shared/utils/shell-ratio.ts'
+  import { resolveShellRatio } from '@lab-reporter/ddd-shared/utils/graphic/shell-ratio.ts'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
-  import Shell from '@lab-reporter/ddd-shared/components/shared/Shell.svelte'
-  import Tooltip from '@lab-reporter/ddd-shared/components/shared/Tooltip.svelte'
-  import ChipSelector from '@lab-reporter/ddd-shared/components/shared/ChipSelector.svelte'
-  import { createNumberFormatter } from '@lab-reporter/ddd-shared/utils/format.ts'
-  import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic-data.svelte.ts'
+  import Shell from '@lab-reporter/ddd-shared/components/layout/Shell.svelte'
+  import Tooltip from '@lab-reporter/ddd-shared/components/tooltip/Tooltip.svelte'
+  import ChipSelector from '@lab-reporter/ddd-shared/components/controls/ChipSelector.svelte'
+  import { createNumberFormatter } from '@lab-reporter/ddd-shared/utils/text/format.ts'
+  import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic/graphic-data.svelte.ts'
   import { detailedBarChartConfigSchema } from '../lib/components/detailed-bar-chart/types.ts'
   import { buildDetailedBarChart } from '../lib/components/detailed-bar-chart/data.ts'
 
@@ -114,6 +114,7 @@
     bind:footnotes={config.footnotes}
     wide={config.wide}
     backdrop={config.backdrop}
+    border={config.border}
     ratio={resolveShellRatio(props.ratio, config.ratio)}
     editable={graphic.editable}
     empty={!filter.groups.length}

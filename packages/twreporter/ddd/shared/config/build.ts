@@ -1,7 +1,7 @@
 import { copyFile, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { build } from 'vite'
-import { withComponentVersion } from '../src/utils/component-name.ts'
+import { withComponentVersion } from '../src/utils/graphic/component-name.ts'
 import { createComponentConfig, type ComponentConfig } from './vite.ts'
 
 export async function buildProject(

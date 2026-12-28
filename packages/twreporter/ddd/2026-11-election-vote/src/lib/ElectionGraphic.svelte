@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { resolveShellRatio } from '@lab-reporter/ddd-shared/utils/shell-ratio.ts'
-  import Shell from '@lab-reporter/ddd-shared/components/shared/Shell.svelte'
+  import { resolveShellRatio } from '@lab-reporter/ddd-shared/utils/graphic/shell-ratio.ts'
+  import Shell from '@lab-reporter/ddd-shared/components/layout/Shell.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
-  import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic-data.svelte.ts'
-  import { textReplace } from '@lab-reporter/ddd-shared/utils/text-replace.ts'
+  import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic/graphic-data.svelte.ts'
+  import { textReplace } from '@lab-reporter/ddd-shared/utils/text/text-replace.ts'
   import { createQuery } from '@tanstack/svelte-query'
   import { getContext, untrack, type Snippet } from 'svelte'
   import type {

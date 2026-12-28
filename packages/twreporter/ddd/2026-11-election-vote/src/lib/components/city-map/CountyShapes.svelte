@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { TaiwanCountySplit } from '@lab-reporter/ddd-atlas/taiwan/map'
-  import D3Map from '@lab-reporter/ddd-shared/components/shared/D3Map.svelte'
+  import D3Map from '@lab-reporter/ddd-shared/components/map/D3Map.svelte'
 
   const {
     geometry,

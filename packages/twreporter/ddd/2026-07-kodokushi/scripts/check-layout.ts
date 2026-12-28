@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { subtractIntervals } from '../src/lib/layout.ts'
+import { subtractIntervals } from '@lab-reporter/ddd-shared/utils/text/image-wrap.ts'
 
 assert.deepEqual(subtractIntervals(580, [[120, 240], [220, 320], [460, 700]]), [
   [0, 120],

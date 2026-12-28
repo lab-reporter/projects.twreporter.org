@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Tooltip from '@lab-reporter/ddd-shared/components/shared/Tooltip.svelte'
-  import TooltipRows from '@lab-reporter/ddd-shared/components/shared/TooltipRows.svelte'
+  import Tooltip from '@lab-reporter/ddd-shared/components/tooltip/Tooltip.svelte'
+  import TooltipRows from '@lab-reporter/ddd-shared/components/chart/TooltipRows.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import { createQuery } from '@tanstack/svelte-query'
   import { secondBatch } from '../../batches/second.ts'

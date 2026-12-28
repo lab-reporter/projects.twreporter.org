@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Legend from '@lab-reporter/ddd-shared/components/shared/Legend.svelte'
+  import Legend from '@lab-reporter/ddd-shared/components/chart/Legend.svelte'
   import counties from '@lab-reporter/ddd-atlas/taiwan/counties' with { type: 'json' }
   import { splitTaiwanCounties } from '@lab-reporter/ddd-atlas/taiwan/map'
-  import MapCanvas from '@lab-reporter/ddd-shared/components/shared/MapCanvas.svelte'
+  import MapCanvas from '@lab-reporter/ddd-shared/components/map/MapCanvas.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import { createQuery } from '@tanstack/svelte-query'
   import { geoPath } from 'd3-geo'

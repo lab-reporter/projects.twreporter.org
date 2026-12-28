@@ -1,5 +1,5 @@
 <script lang="ts">
-  import LineChart from '@lab-reporter/ddd-shared/components/shared/LineChart.svelte'
+  import LineChart from '@lab-reporter/ddd-shared/components/line-chart/LineChart.svelte'
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
   import { createQuery } from '@tanstack/svelte-query'
   import { firstBatch } from '../../batches/first.ts'

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Legend from '@lab-reporter/ddd-shared/components/shared/Legend.svelte'
-  import { formatNumber } from '@lab-reporter/ddd-shared/utils/format.ts'
-  import { MapDrilldown } from '@lab-reporter/ddd-shared/utils/map-drilldown.svelte.ts'
+  import Legend from '@lab-reporter/ddd-shared/components/chart/Legend.svelte'
+  import { formatNumber } from '@lab-reporter/ddd-shared/utils/text/format.ts'
+  import { MapDrilldown } from '@lab-reporter/ddd-shared/components/map/map-drilldown.svelte.ts'
   import { createQuery, skipToken } from '@tanstack/svelte-query'
   import { electionTabs } from '../../election-data.ts'
   import { partyColorVars, resolvePartyColor } from '../../party-colors.ts'

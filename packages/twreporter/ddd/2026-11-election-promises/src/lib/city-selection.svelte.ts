@@ -1,4 +1,4 @@
-import { SearchParam } from '@lab-reporter/ddd-shared/utils/search-param.svelte.ts'
+import { SearchParam } from '@lab-reporter/ddd-shared/utils/browser/search-param.svelte.ts'
 import { citySchema } from './components/city-selector/types.ts'
 
 class CitySelection {

@@ -1,8 +1,8 @@
 <svelte:options customElement="twreporter-city-selector" />
 
 <script lang="ts">
-  import Layout from '@lab-reporter/ddd-shared/components/shared/Layout.svelte'
-  import ChipSelector from '@lab-reporter/ddd-shared/components/shared/ChipSelector.svelte'
+  import Layout from '@lab-reporter/ddd-shared/components/layout/Layout.svelte'
+  import ChipSelector from '@lab-reporter/ddd-shared/components/controls/ChipSelector.svelte'
   import { citySchema } from '../lib/components/city-selector/types.ts'
   import { citySelection } from '../lib/city-selection.svelte.ts'
 

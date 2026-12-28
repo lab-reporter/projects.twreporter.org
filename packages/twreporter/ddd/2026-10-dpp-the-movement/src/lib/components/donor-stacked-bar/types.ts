@@ -2,7 +2,7 @@ import { z } from 'zod'
 import {
   colorSchema,
   createShellConfigSchema,
-} from '@lab-reporter/ddd-shared/components/shared/types.ts'
+} from '@lab-reporter/ddd-shared/components/layout/config.ts'
 import defaultConfig from '../../../../public/donor-stacked-bar.json' with { type: 'json' }
 
 export const donorStackedBarConfigSchema = createShellConfigSchema(
@@ -91,6 +91,7 @@ export const donorStackedBarConfigSchema = createShellConfigSchema(
       'footnotes',
       'wide',
       'backdrop',
+      'border',
       'ratio',
     ],
   })

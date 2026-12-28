@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { ComponentProps } from '@lab-reporter/ddd-shared/components/types.ts'
-  import Shell from '@lab-reporter/ddd-shared/components/shared/Shell.svelte'
-  import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic-data.svelte.ts'
+  import Shell from '@lab-reporter/ddd-shared/components/layout/Shell.svelte'
+  import { createGraphic } from '@lab-reporter/ddd-shared/utils/graphic/graphic-data.svelte.ts'
   import { {{camelCase componentName}}ConfigSchema } from '../lib/components/{{componentName}}/types.ts'
 
   const props: ComponentProps = $props()

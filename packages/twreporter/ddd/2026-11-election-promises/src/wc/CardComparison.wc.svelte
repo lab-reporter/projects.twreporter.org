@@ -10,7 +10,7 @@
 />
 
 <script lang="ts">
-  import Layout from '@lab-reporter/ddd-shared/components/shared/Layout.svelte'
+  import Layout from '@lab-reporter/ddd-shared/components/layout/Layout.svelte'
   import PromiseCards from '../lib/components/card-explorer/PromiseCards.svelte'
   import type { ExplorerProps } from '../lib/components/card-explorer/types.ts'
 
