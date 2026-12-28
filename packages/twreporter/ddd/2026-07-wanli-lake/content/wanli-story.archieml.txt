@@ -1,0 +1,1185 @@
+:skip
+萬里溪堰塞湖-3D 地形敘事
+使用 ArchieML 格式設定文字內容與鏡頭角度，並串接到網頁前端
+:endskip
+
+
+:skip
+「 start: 」一開始的地圖位置，使用視角編輯頁設定數值。
+:endskip
+start: (-3313003.1600311445, 5530942.737153713, 2806043.21864655)|3.552713678800501e-15;-1.570782124948519;0
+
+
+:skip
+底圖地圖的亮度與對比
+:endskip
+brightness: 1.3
+contrast: 1.0
+
+
+:skip
+底圖地圖的地形光照調整
+:endskip
+lighting: yes
+lightAzimuth: 315
+lightElevation: 28
+lightStrength: 1.0
+lightColor: #FFFFFF
+
+
+
+
+=======================================================
+[cards]
+
+
+name: 分鏡-開頭-全台灣空景1/2
+
+
+camera:  (-3328143.129128997, 5598840.214162929, 2823889.4281800967)|7.993605777301127e-15;-1.5707799129240292;0
+
+
+cameraMobile: (-3246963.405781815, 5315287.898920172, 2723124.0675044744)|6.217248937900877e-15;-1.5707738436732188;0
+
+
+[.markers]
+
+
+x: 121.438055
+y: 23.699930
+label: 花蓮
+
+
+[]
+
+
+=======================================================
+name: 分鏡-開頭-全台灣空景2/2
+
+
+camera: (-3210407.93068414, 5346439.225350723, 2705426.033390475)|7.993605777301127e-15;-1.5707868307442125;0
+
+
+cameraMobile: (-3246963.405781815, 5315287.898920172, 2723124.0675044744)|6.217248937900877e-15;-1.5707738436732188;0
+
+
+[.markers]
+
+
+x: 121.438055
+y: 23.699930
+label: 花蓮
+
+
+[]
+
+
+=======================================================
+name: 分鏡-持續監控馬太鞍堰塞湖
+
+
+title: 持續監控馬太鞍堰塞湖
+
+
+contents: 2025年9月23日花蓮發生馬太鞍溪上游的堰塞湖溢流潰壩事件後，林保署至今持續監控馬太鞍堰塞湖。
+
+
+:end
+
+
+camera:  (-3056357.8232752164, 5023975.918089373, 2563136.9333687313)|3.552713678800501e-15;-1.5705660478164827;0
+
+
+cameraMobile: (-3058488.3114281306, 5027447.6233378155, 2553771.280300733)|5.329070518200751e-15;-1.5705733369912296;0
+
+
+[.markers]
+
+
+x: 121.2897426
+y: 23.6962669
+label: 馬太鞍溪堰塞湖
+
+
+x: 121.4329457
+y: 23.6703104
+label: 光復
+
+
+x: 121.4582092
+y: 23.7453525
+label: 鳳林
+
+
+[]
+
+
+=======================================================
+name: 分鏡-發現萬里溪堰塞湖
+
+
+title: 發現萬里溪堰塞湖
+
+
+contents: 今年（2026）6月21日執行監控時，發現馬太鞍堰塞湖北方的萬里溪上游疑似形成新的堰塞湖。後續經過遙測確認堰塞湖位於萬里溪橋上游30公里處。
+
+
+:end
+
+
+camera: (-3035851.845075845, 4999461.769371894, 2561846.944282378)|8.881784197001252e-15;-1.5705574870668682;0
+
+
+cameraMobile: (-3036685.541086445, 5000079.797375947, 2559651.7573724412)|9.769962616701378e-15;-1.5705591962860677;0
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.markers]
+
+
+x: 121.265180
+y: 23.793936
+label: 萬里溪堰塞湖
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+markerStyle: pin
+
+
+[]
+
+
+
+
+=======================================================
+name: 分鏡-6月23日遙測影像
+
+
+title: 6月23日福衛八號影像
+
+
+contents: 國家太空中心（TASA）福衛八號6月23日拍攝的影像顯示，大面積崩塌堵塞萬里溪河道，導致堰塞湖產生。林保署初估崩塌地面積約45公頃，產生的壩體面積21公頃、壩高108公尺，堰塞湖最大蓄水量預估為420萬立方公尺。（影像來源／TASA）
+
+
+:end
+
+
+camera: (-3034314.700440872, 4992660.401855239, 2558147.265694058)|4.714151813778177;-0.8564043179156404;0.0000712657113481896
+
+
+cameraMobile: (-3034110.9559099916, 4992770.981347316, 2558393.9147803755)|4.718491729964568;-0.9362200882573082;6.2831839171630488
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.markers]
+
+
+x: 121.271820
+y: 23.786702
+label: 大面積崩塌
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.265180
+y: 23.793936
+label: 萬里溪堰塞湖
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-6月23日遙測影像-停留一格
+
+
+camera: (-3034314.700440872, 4992660.401855239, 2558147.265694058)|4.714151813778177;-0.8564043179156404;0.0000712657113481896
+
+
+cameraMobile: (-3034922.262211797, 4993388.152056699, 2558788.1559080193)|4.7141518863320275;-0.8564043178047331;0.00007116967607867508
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.markers]
+
+
+x: 121.265180
+y: 23.793936
+label: 萬里溪堰塞湖
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+markerStyle: pin
+
+
+x: 121.271820
+y: 23.786702
+label: 大面積崩塌
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+[]
+
+
+
+
+=======================================================
+name: 分鏡-6月24日初估-1049公尺
+
+
+title: 初估19天後溢流
+
+
+contents: 林保署在6月23日時初估，當時堰塞湖的水位高度為1,049公尺、蓄水量約為78萬立方公尺，滿水位為420萬立方公尺，依照每日增加約20萬公噸的入流量估算，預估19天後會蓄滿溢流。
+
+
+:end
+
+
+video: https://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo/assets/Wanli_2026/Wanli_2026_video.mp4
+caption: 堰塞湖空拍影像｜林保署花蓮分署提供
+
+
+
+
+camera: (-3033055.375922804, 4992689.585311003, 2558728.9073713482)|4.49567692772635;-0.9091976454793946;6.283150280464236
+
+
+cameraMobile: (-3033250.5079079783, 4992211.416716363, 2558445.9249006873)|4.630452132176984;-0.8457192444823178;6.283151360511742
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.markers]
+
+
+x: 121.265180
+y: 23.793936
+label: 萬里溪堰塞湖
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+markerStyle: pin
+
+
+[]
+
+
+
+
+=======================================================
+name: 分鏡-鏡頭順暢
+
+
+camera: (-3034314.700440872, 4992660.401855239, 2558147.265694058)|4.714151813778177;-0.8564043179156404;0.0000712657113481896
+
+
+cameraMobile: (-3034314.700440872, 4992660.401855239, 2558147.265694058)|4.714151813778177;-0.8564043179156404;0.0000712657113481896
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.markers]
+
+
+x: 121.265180
+y: 23.793936
+label: 萬里溪堰塞湖
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-第一次黃色警戒
+
+
+title: 6月25日第一次黃色警戒
+
+
+contents: 米克拉颱風外圍環流使得降雨量增加，林保署在6月25日發布第一次黃色警戒──代表堰塞湖可能會在48小時內溢流。林保署以保守方式估算警戒範圍為萬里溪下游河道兩側50到300公尺的距離。但因實際降雨量低於預測，6月26日下午4點解除黃色警戒。
+
+
+:end
+
+
+photo: https://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo/assets/Wanli_2026/first_yellow_alert.jpg
+caption: 圖片來源／花蓮縣政府
+
+
+camera: (-3064633.4646484903, 4987730.240043133, 2552234.326378178)|4.869209065606343;-0.7097627423612551;0.00005116690069062457
+
+
+cameraMobile: (-3069880.2952324864, 4990284.606576605, 2554696.028337144)|4.869209358765694;-0.7097626884058883;0.000050717030904756655
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.vectors] 
+
+
+url: https://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo/assets/Wanli_2026/influ_range.geojson
+stroke: #edc39d
+fill: #edc39d90
+
+
+url: https://storage.googleapis.com/data-reporter-infographics/Wanli_2026/%E8%90%AC%E9%87%8C%E6%BA%AA%E5%A0%B0%E5%A1%9E%E6%B9%96%E6%BA%A2%E6%B5%81%E5%8F%AF%E8%83%BD%E5%BD%B1%E9%9F%BF%E7%AF%84%E5%9C%8D20260707.geojson
+stroke: #edc39d
+fill: #edc39d00
+
+
+[]
+
+
+[.markers]
+
+
+x: 121.265180
+y: 23.793936
+label: 萬里溪堰塞湖
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+markerStyle: pin
+
+
+x: 121.4329457
+y: 23.6703104
+label: 光復
+
+
+x: 121.4582092
+y: 23.7453525
+label: 鳳林
+
+
+x: 121.474454
+y: 23.696719
+label: 長橋里
+size: 16px
+
+
+x: 121.421004
+y: 23.725414
+label: 可能影響範圍
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+lineHeight: 40
+markerStyle: pin
+
+
+x: 121.491107
+y: 23.749886
+label: 7月7日後新增範圍
+size: 16px
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.45)
+lineHeight: 30
+markerStyle: pin
+
+
+
+
+[]
+
+
+
+
+=======================================================
+name: 分鏡-第一次紅色警報
+
+
+title: 6月27日第一次紅色警戒
+
+
+contents: 6月27日中午12點，依據雨量預報，預計堰塞湖可能會在24小時內溢流，發布紅色警戒，再次撤離警戒範圍內民眾。後續因為降雨量低於預測，於6月28日降為黃色警戒，6月29日恢復一般警報。
+
+
+:end
+
+
+photo: https://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo/assets/Wanli_2026/first-red-alert-0627.jpg
+caption: 圖片來源／農業部
+
+
+camera: (-3064633.4646484903, 4987730.240043133, 2552234.326378178)|4.869209065606343;-0.7097627423612551;0.00005116690069062457
+
+
+cameraMobile: (-3068788.5152391796, 4996879.504640868, 2555497.6537034116)|5.214617771453372;-0.9977167157516802;0.000049472820584206545
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.vectors] 
+
+
+url: https://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo/assets/Wanli_2026/influ_range.geojson?v2
+stroke: #f76977
+fill: #f7697780
+
+
+url: https://storage.googleapis.com/data-reporter-infographics/Wanli_2026/%E8%90%AC%E9%87%8C%E6%BA%AA%E5%A0%B0%E5%A1%9E%E6%B9%96%E6%BA%A2%E6%B5%81%E5%8F%AF%E8%83%BD%E5%BD%B1%E9%9F%BF%E7%AF%84%E5%9C%8D20260707.geojson?v2
+stroke: #f76977
+fill: #f7697700
+
+
+[]
+
+
+[.markers]
+
+
+x: 121.265180
+y: 23.793936
+label: 萬里溪堰塞湖
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+markerStyle: pin
+
+
+x: 121.4329457
+y: 23.6703104
+label: 光復
+
+
+x: 121.4582092
+y: 23.7453525
+label: 鳳林
+
+
+x: 121.474454
+y: 23.696719
+label: 長橋里
+size: 16px
+
+
+x: 121.421004
+y: 23.725414
+label: 可能影響範圍
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+lineHeight: 40
+markerStyle: pin
+
+
+x: 121.491107
+y: 23.749886
+label: 7月7日後新增範圍
+size: 16px
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.45)
+lineHeight: 30
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-第一次紅色警報_停留一格
+
+
+camera: (-3064633.4646484903, 4987730.240043133, 2552234.326378178)|4.869209065606343;-0.7097627423612551;0.00005116690069062457
+
+
+cameraMobile:  (-3069880.2952324864, 4990284.606576605, 2554696.028337144)|4.869209358765694;-0.7097626884058883;0.000050717030904756655
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.vectors] 
+
+
+url: https://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo/assets/Wanli_2026/influ_range.geojson?v2
+stroke: #f76977
+fill: #f7697780
+
+
+url: https://storage.googleapis.com/data-reporter-infographics/Wanli_2026/%E8%90%AC%E9%87%8C%E6%BA%AA%E5%A0%B0%E5%A1%9E%E6%B9%96%E6%BA%A2%E6%B5%81%E5%8F%AF%E8%83%BD%E5%BD%B1%E9%9F%BF%E7%AF%84%E5%9C%8D20260707.geojson?v2
+stroke: #f76977
+fill: #f7697700
+
+
+[]
+
+
+
+
+[.markers]
+
+
+x: 121.4329457
+y: 23.6703104
+label: 光復
+
+
+x: 121.4582092
+y: 23.7453525
+label: 鳳林
+
+
+x: 121.474454
+y: 23.696719
+label: 長橋里
+size: 16px
+
+
+x: 121.421004
+y: 23.725414
+label: 可能影響範圍
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+lineHeight: 40
+markerStyle: pin
+
+
+x: 121.491107
+y: 23.749886
+label: 7月7日後新增範圍
+size: 16px
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.45)
+lineHeight: 30
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-7/1特遣隊出發
+
+
+title: 7月1日特遣隊出發
+
+
+contents: 為了了解堰塞湖現場實際狀態，以及設置監控設施以幫助防災工作，林保署在7月1日派出9名特遣隊前往堰塞湖探勘。
+
+
+:end
+
+
+camera: (-3045585.8045454966, 4992104.875849172, 2556444.1338382517)|5.417420682211639;-0.5244191569999614;6.283114532703485
+
+
+cameraMobile: (-3041475.47628099, 4992216.772773038, 2557678.939351083)|5.532143104542081;-0.31184154547997056;0.00005553591724716256
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.markers]
+
+
+x: 121.313369
+y: 23.818095
+label: 大安山
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.300052
+y: 23.821396
+label: 大安山西峰南側谷地
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-7/1特遣隊出發_停一格
+
+
+camera: (-3045585.8045454966, 4992104.875849172, 2556444.1338382517)|5.417420682211639;-0.5244191569999614;6.283114532703485
+
+
+cameraMobile: (-3041475.47628099, 4992216.772773038, 2557678.939351083)|5.532143104542081;-0.31184154547997056;0.00005553591724716256
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.markers]
+x: 121.313369
+y: 23.818095
+label: 大安山
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.300052
+y: 23.821396
+label: 大安山西峰南側谷地
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-從大安山西峰南側谷地出發
+
+
+title: 從大安山西峰南側谷地出發
+
+
+contents: 由於萬里溪堰塞湖位於深山，附近的林道都已經中斷，因此出動空勤總隊直升機，運送吊掛特遣隊隊員至大安山西峰南側谷地，由此步行下切至堰塞湖。
+
+
+:end
+
+
+video: https://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo/assets/Wanli_2026/%E7%89%B9%E9%81%A3%E9%9A%8A%E5%87%BA%E7%99%BC_20260701mp4.mp4
+caption: 特遣隊搭乘直升機前往大安山區（影片提供／林保署萬里溪堰塞湖特遣隊）
+
+
+camera: (-3036960.9392905915, 4992771.103182285, 2559106.5418854435)|5.887860080455189;-0.5173886076003229;0.00006432996802185897
+
+
+cameraMobile: (-3039980.7101037162, 4995326.968351204, 2555509.455202313)|5.943428337506909;-0.602190476678317;0.000002194806590694043
+
+
+[.vectors]
+
+
+url: https://storage.googleapis.com/data-reporter-infographics/Wanli_2026/%E8%90%AC%E9%87%8C%E6%BA%AA%E6%8E%A2%E5%8B%98%E9%9A%8A%E8%B7%AF%E7%B7%9A_%E7%B7%A8%E8%BC%AF%E5%BE%8C_%E8%88%AA%E8%B7%A1.geojson
+strokeWidth:2
+stroke: #ffffff
+
+
+[]
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.markers]
+
+
+x: 121.300052
+y: 23.821396
+label: 大安山西峰南側谷地
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.313369
+y: 23.818095
+label: 大安山
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.290645
+y: 23.807241
+label: 特遣隊路線
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-探勘隊路線-讓鏡位順暢1/2
+
+
+camera: (-3033604.244995575, 4993447.4534677025, 2558254.2806470697)|0.41029805635293304;-0.6312885070610621;6.283085692408521
+
+
+cameraMobile: (-3033604.244995575, 4993447.4534677025, 2558254.2806470697)|0.41029805635293304;-0.6312885070610621;6.283085692408518
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.vectors]
+
+
+url: https://storage.googleapis.com/data-reporter-infographics/Wanli_2026/%E8%90%AC%E9%87%8C%E6%BA%AA%E6%8E%A2%E5%8B%98%E9%9A%8A%E8%B7%AF%E7%B7%9A_%E7%B7%A8%E8%BC%AF%E5%BE%8C_%E8%88%AA%E8%B7%A1.geojson
+strokeWidth:2
+stroke: #ffffff
+
+
+[]
+
+
+
+
+[.markers]
+
+
+x: 121.313369
+y: 23.818095
+label: 大安山
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.300052
+y: 23.821396
+label: 大安山西峰南側谷地
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.290645
+y: 23.807241
+label: 特遣隊路線
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-探勘隊路線-讓鏡位順暢2/2
+
+
+camera: (-3031702.5333676115, 4995309.698393498, 2557997.301660467)|0.8587138389645794;-0.8652038192141491;6.283012199594244
+
+
+cameraMobile: (-3031763.9415060203, 4995296.695807427, 2557949.912104095)|0.8587138717884253;-0.865203843350093;6.283012156474613
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.vectors]
+
+
+url: https://storage.googleapis.com/data-reporter-infographics/Wanli_2026/%E8%90%AC%E9%87%8C%E6%BA%AA%E6%8E%A2%E5%8B%98%E9%9A%8A%E8%B7%AF%E7%B7%9A_%E7%B7%A8%E8%BC%AF%E5%BE%8C_%E8%88%AA%E8%B7%A1.geojson
+strokeWidth:2
+stroke: #ffffff
+
+
+[]
+
+
+
+
+[.markers]
+
+
+x: 121.313369
+y: 23.818095
+label: 大安山
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.300052
+y: 23.821396
+label: 大安山西峰南側谷地
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.290645
+y: 23.807241
+label: 特遣隊路線
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.269712
+y: 23.791695
+label: 萬里溪堰塞湖
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-沿稜線下切到堰塞湖
+
+
+title: 下切1,000多公尺至湖區
+
+
+contents: 特遣隊員從海拔約2,700公尺的大安山西峰南側谷地，沿稜線下切超過 1,000公尺，抵達海拔約1,080公尺的萬里溪堰塞湖。特遣隊原訂計劃探勘5天，但由於巴威颱風來襲，因此縮減1天，在7月4日由空勤直升機吊掛撤離。此次現地探勘發現，壩體高程從1,080公尺上升為1,086公尺，估算最大蓄水量提升到510萬立方公尺。
+
+
+:end
+
+
+camera: (-3028685.0509774694, 4999087.8349042935, 2561792.67877253)|1.611072922140254;-0.560125916779473;6.283122145064333
+
+
+cameraMobile: (-3030403.803134061, 5004217.248179706, 2563765.5360646076)|1.5906243135067255;-0.778895111970948;0.0001562609370653334
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.vectors]
+
+
+url: https://storage.googleapis.com/data-reporter-infographics/Wanli_2026/%E8%90%AC%E9%87%8C%E6%BA%AA%E6%8E%A2%E5%8B%98%E9%9A%8A%E8%B7%AF%E7%B7%9A_%E7%B7%A8%E8%BC%AF%E5%BE%8C_%E8%88%AA%E8%B7%A1.geojson
+strokeWidth:2
+stroke: #ffffff
+
+
+[]
+
+
+[.markers]
+
+
+x: 121.300052
+y: 23.821396
+label: 2,700公尺
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.287786
+y: 23.806293
+label: 2,000公尺
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.277418
+y: 23.799342
+label: 1,650公尺
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+
+
+x: 121.269712
+y: 23.791695
+label: 堰塞湖海拔約1,080公尺
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-沿稜線下切到堰塞湖_停一格
+
+
+video: https://projects.twreporter.org/twreporter/ddd/2025-3d-terrain-demo/assets/Wanli_2026/%E7%89%B9%E9%81%A3%E9%9A%8A%E6%92%A4%E9%9B%A2_20260704_075922.mp4
+caption: 特遣隊吊掛撤離（影片提供／林保署萬里溪堰塞湖特遣隊）
+
+
+
+
+camera: (-3028685.0509774694, 4999087.8349042935, 2561792.67877253)|1.611072922140254;-0.560125916779473;6.283122145064333
+
+
+cameraMobile: (-3030403.803134061, 5004217.248179706, 2563765.5360646076)|1.5906243135067255;-0.778895111970948;0.0001562609370653334
+
+
+tile: Wanli_2026_0623_TASA_image
+
+
+[.vectors]
+
+
+url: https://storage.googleapis.com/data-reporter-infographics/Wanli_2026/%E8%90%AC%E9%87%8C%E6%BA%AA%E6%8E%A2%E5%8B%98%E9%9A%8A%E8%B7%AF%E7%B7%9A_%E7%B7%A8%E8%BC%AF%E5%BE%8C_%E8%88%AA%E8%B7%A1.geojson
+strokeWidth:2
+stroke: #ffffff
+
+
+[]
+
+
+[.markers]
+
+
+x: 121.300052
+y: 23.821396
+label: 2,700公尺
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.287786
+y: 23.806293
+label: 2,000公尺
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.277418
+y: 23.799342
+label: 1,650公尺
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+x: 121.269712
+y: 23.791695
+label: 堰塞湖海拔約1,080公尺
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+markerStyle: pin
+
+
+[]
+
+
+=======================================================
+name: 分鏡-溢流
+
+
+title: 7月22日堰塞湖溢流
+
+
+contents: 7月22日凌晨1點40分現場水位計偵測到 1,090.5公尺之後，水位高度就不再持續上升，而出現來回升降情形。後續以無人機空拍確認堰塞湖已經溢流，溢流水量穩定，壩體也沒有破壞情形。林務局依據目前溢流水量，初估在晴天或小雨狀況下，影響範圍局限於河道內。
+
+
+:end
+
+
+[.markers]
+
+
+x: 121.270272
+y: 23.791580
+label: 堰塞湖水位1,090.5公尺（模擬）
+color: #FFFFFF
+bgColor: rgba(0, 0, 0, 0.65)
+size: 16px
+offsetY: 0
+
+
+
+
+[]
+
+
+camera: (-3030572.183988179, 4992867.155409734, 2558405.0773578356)|1.916203411746098;-0.4942402233201273;6.283166636391269
+
+
+cameraMobile: (-3030867.632052051, 4993130.514208331, 2558531.465732774)|1.9146445311287064;-0.6599475310763472;6.283180896846701
+
+
+[.tiles]
+* Wanli_2026_0623_TASA_image
+[]
+
+
+:skip
+折線圖相關設定
+:endskip
+waterChart: no
+waterSurface: yes
+waterAnimateIn: yes
+waterAnimateInDuration: 1200
+waterPolygon: https://storage.googleapis.com/data-reporter-infographics/dev/2025-3d-terrain-demo/vectors/wanli_lake_extent.geojson
+waterWaves: yes
+waterWavesMobile: yes
+waterOverflowLevel: 1,090.5
+waterOverflowLabel: 壩體高程 1,090.5m
+waterPlayLabel: ▶ 播放變化
+waterGapLabel: 
+waterOverflowButtonLabel: 溢流 1,090.5m
+
+
+
+
+[.waterLevels]
+date: 2026-07-21
+height: 1,090.5
+[]
+
+
+=======================================================
+
+
+name: 分鏡-溢流
+
+
+title: 堰塞湖水位變化情形
+
+
+contents: 
+以下圖表是從7月1日起，每日堰塞湖的實際水位高度變化情形。底圖為不同水位高度的模擬情形，依照地形圖與海拔資訊模擬而成。堰塞湖壩體高度由最初海拔1,080公尺，三度調高為1,086公尺、1,087.5公尺、1,090.5公尺，導致預警不確定性。
+
+
+:end
+
+
+camera: (-3030572.183988179, 4992867.155409734, 2558405.0773578356)|1.916203411746098;-0.4942402233201273;6.283166636391269
+
+
+cameraMobile: (-3030867.632052051, 4993130.514208331, 2558531.465732774)|1.9146445311287064;-0.6599475310763472;6.283180896846701
+
+
+[.tiles]
+* Wanli_2026_0623_TASA_image
+[]
+
+
+:skip
+折線圖相關設定
+:endskip
+waterChart: yes
+waterSurface: yes
+waterPolygon: https://storage.googleapis.com/data-reporter-infographics/dev/2025-3d-terrain-demo/vectors/wanli_lake_extent.geojson
+waterWaves: yes
+waterWavesMobile: yes
+waterOverflowLevel: 1,090.5
+waterOverflowLabel: 壩體高程 1,090.5m
+waterPlayLabel: ▶ 播放變化
+waterGapLabel: 
+waterOverflowButtonLabel: 溢流 1,090.5m
+
+
+[.waterLevels]
+date: 2026-07-01
+height: 1,066.40
+date: 2026-07-03
+height: 1,069.40
+date: 2026-07-06
+height: 1,073.98
+date: 2026-07-07
+height: 1,075.10
+date: 2026-07-08
+height: 1,076.16
+date: 2026-07-09
+height: 1,077.17
+date: 2026-07-10
+height: 1,078.15
+date: 2026-07-11
+height: 1,080.04
+date: 2026-07-12
+height: 1,081.53
+date: 2026-07-13
+height: 1,082.74
+date: 2026-07-14
+height: 1,083.78
+date: 2026-07-15
+height: 1,084.68
+date: 2026-07-16
+height: 1,085.49
+date: 2026-07-17
+height: 1,086.21
+date: 2026-07-18
+height: 1,086.94
+date: 2026-07-19
+height: 1,088.37
+date: 2026-07-20
+height: 1,089.27
+date: 2026-07-21
+height: 1,090.5
+
+
+
+
+[]
+
+
+=======================================================
+
+
+
+
+[]
