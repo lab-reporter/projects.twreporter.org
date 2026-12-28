@@ -10,6 +10,7 @@ packages:
   - '2025-0911-lawmaker-electricity/WordCloud'
   - '2025-12-roundabouts'
   - '2025-3d-terrain-demo'
+  - '2025-3d-terrain-demo-design'
   - '2026-03-baseball'
   - 'atlas'
   - 'node-graph'
