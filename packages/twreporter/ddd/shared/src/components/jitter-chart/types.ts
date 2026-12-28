@@ -32,7 +32,8 @@ export const jitterAnnotationSchema = z.discriminatedUnion('type', [
       type: editorField(z.literal('median'), { widget: 'hidden' }),
       label: z.string().optional().meta({
         title: '中位數標籤',
-        description: '用 {{value}} 帶入各類別的中位數',
+        description:
+          '用 {{value}} 帶入各類別的中位數，{{value::,.1f}} 顯示到小數 1 位。',
       }),
     })
     .meta({ title: '各類別中位數' }),

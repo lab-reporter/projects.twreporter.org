@@ -1,5 +1,6 @@
 import Papa from 'papaparse'
-import { z, type ZodType } from 'zod'
+import type { ZodType } from 'zod'
+import { numericText } from '../text/format.ts'
 import { textReplace } from '../text/text-replace.ts'
 
 export async function fetchText(url: string, signal?: AbortSignal) {
@@ -25,13 +26,6 @@ export async function fetchJson<Value>(
   }
   return schema.parse(await response.json())
 }
-
-const csvNumber = z
-  .string()
-  .trim()
-  .regex(/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/)
-  .transform((value) => Number(value.replaceAll(',', '')))
-  .pipe(z.number())
 
 export function parseCsv(csvText: string) {
   const result = Papa.parse<Record<string, string>>(csvText, {
@@ -111,7 +105,7 @@ export function numericCell(
   column: string,
   index: number,
 ) {
-  const value = csvNumber.safeParse(row[column])
+  const value = numericText.safeParse(row[column])
   if (!value.success)
     throw new Error(`第 ${index + 1} 筆資料的「${column}」須為數字。`)
   return value.data

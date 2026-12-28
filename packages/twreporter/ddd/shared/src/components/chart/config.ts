@@ -16,7 +16,8 @@ import {
 export const tooltipTemplateSchema = editorField(
   z.string().trim().optional().meta({
     title: 'Tooltip 內容',
-    description: '用 {{欄位名稱}} 帶入同一列的資料',
+    description:
+      '用 {{欄位名稱}} 帶入同一列的資料。數字可加格式：{{欄位名稱::,}} 千分位、{{欄位名稱::,.1f}} 小數 1 位、{{欄位名稱::.1%}} 把 0.123 顯示為 12.3%。',
   }),
   { widget: 'textarea' },
 )
@@ -73,7 +74,7 @@ export const optionalColumn = editorField(z.string().trim().optional(), {
 export const groupColumn = optionalColumn.meta({ title: '分組' })
 export type TooltipRow = { label: string; value?: string }
 const tooltipSideText = z.string().optional().meta({
-  description: '可用 {{欄位名稱}} 帶入資料。',
+  description: '可用 {{欄位名稱}} 帶入資料，數字格式同 Tooltip 內容。',
 })
 export const valueColumn = column
   .default(chartDefaults.valueColumn)
