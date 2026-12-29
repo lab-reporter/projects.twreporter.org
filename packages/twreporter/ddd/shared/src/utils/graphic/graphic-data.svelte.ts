@@ -4,11 +4,7 @@ import type { ZodType } from 'zod'
 import type { ComponentProps } from '../../components/types.ts'
 import { fetchJson, fetchText, parseCsv, type CSVData } from './fetchers.ts'
 import { isInlineCsv, isInlineJson } from './inputs.ts'
-import {
-  getCmsPreviewMode,
-  syncGraphic,
-  type GraphicSources,
-} from './graphic-sync.svelte.ts'
+import { syncGraphic, type GraphicSources } from './graphic-sync.svelte.ts'
 
 export type GraphicDataProps<Input> = Pick<ComponentProps<Input>, 'config'> & {
   src?: ComponentProps['src']
@@ -28,7 +24,6 @@ export function createGraphic<Config, Input = Config>(
   props: () => GraphicDataProps<Input>,
   queryOptions?: GraphicQueryOptions,
 ) {
-  const preview = !!getCmsPreviewMode()
   let config: Config | undefined = $state()
   let sources: GraphicSource[] | undefined = $state()
   let inputError: string | undefined = $state()
@@ -78,7 +73,7 @@ export function createGraphic<Config, Input = Config>(
     ...queryOptions,
     queryKey: [name, configUrl, sourceUrls] as const,
     enabled:
-      !preview &&
+      !sync.preview &&
       !sync.connected &&
       Boolean(input.config && (configUrl || Object.keys(sourceUrls).length)),
     queryFn: async ({ signal, queryKey: [, url, urls] }) => {
@@ -100,7 +95,7 @@ export function createGraphic<Config, Input = Config>(
   }))
 
   $effect(() => {
-    if (preview || sync.connected) return
+    if (sync.preview || sync.connected) return
     const data = query.data
     const raw = input.config
     try {
@@ -120,7 +115,7 @@ export function createGraphic<Config, Input = Config>(
   })
 
   return {
-    preview,
+    preview: sync.preview,
     get config() {
       return config
     },
@@ -134,7 +129,7 @@ export function createGraphic<Config, Input = Config>(
       return sync.editable
     },
     get loading() {
-      return !sync.connected && (preview || query.isLoading)
+      return !sync.connected && (sync.preview || query.isLoading)
     },
     get error() {
       return (

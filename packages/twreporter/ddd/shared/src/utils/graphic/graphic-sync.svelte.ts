@@ -35,7 +35,7 @@ export function syncGraphic<Config>(
     type: z.literal(GraphicSyncMessage.Set),
     state: z.object({ config: configSchema, sources: sourcesSchema }),
   })
-  let editable = $state(false)
+  const mode = getCmsPreviewMode()
   let editorOrigin: string | undefined = $state()
   // Wire values suppress echoes; local values account for codec normalization,
   // such as CSV line endings changing during parsing and serialization.
@@ -64,7 +64,6 @@ export function syncGraphic<Config>(
             lastLocal.config = JSON.stringify(values.config.get())
           }
           editorOrigin = event.origin
-          editable = getCmsPreviewMode() === 'edit'
         } catch (error) {
           console.error(error)
         }
@@ -83,7 +82,7 @@ export function syncGraphic<Config>(
 
   for (const field of ['config', 'sources'] as const) {
     $effect(() => {
-      if (!editable || editorOrigin === undefined) return
+      if (mode !== 'edit' || editorOrigin === undefined) return
       const value = $state.snapshot(values[field].get())
       if (value === undefined) return
       const json = JSON.stringify(value)
@@ -98,11 +97,12 @@ export function syncGraphic<Config>(
   }
 
   return {
+    preview: mode !== undefined,
     get connected() {
       return editorOrigin !== undefined
     },
     get editable() {
-      return editable
+      return mode === 'edit' && editorOrigin !== undefined
     },
   }
 }
