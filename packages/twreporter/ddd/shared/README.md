@@ -31,7 +31,7 @@ const config = z.object({
 export const configSchema = defineEditor(config, {
   groups: [
     { title: '資料與標籤', rows: ['series', ['showLabels', 'size']] },
-    { title: '文字', story: true, rows: ['captions'] },
+    { title: '文字', essentialGroup: true, rows: ['captions'] },
   ],
   fields: {
     size: { showWhen: { showLabels: true } },
@@ -42,7 +42,7 @@ export const configSchema = defineEditor(config, {
 
 The first group opens by default. Each row takes one full-width field or two side-by-side fields. Ungrouped fields appear at the end. Use `editorField` for options that travel with a reusable field, such as CSV column suggestions.
 
-Set `story: true` on a top-level group to let editors change its fields on the Story page. The shared `contentGroup` already includes this option. All other settings stay in the Graph editor.
+Set `essentialGroup: true` on a top-level group to let editors change its fields on the Story page. The shared `contentGroup` already includes this option. All other settings stay in the Graph editor.
 
 | Option                                                        | Effect                                                                 |
 | ------------------------------------------------------------- | ---------------------------------------------------------------------- |
