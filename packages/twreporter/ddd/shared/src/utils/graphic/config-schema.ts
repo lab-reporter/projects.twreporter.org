@@ -18,7 +18,7 @@ export type EditorRows<Key> = readonly (Key | readonly [Key, Key])[]
 export type EditorGroup<Key> = {
   title: string
   rows: EditorRows<Key>
-  essentialGroup?: boolean
+  showInCmsStoryView?: boolean
 }
 type EditorGroups<Key> = readonly (
   EditorGroup<Key> | readonly EditorGroup<Key>[]
