@@ -22,8 +22,8 @@
     {#if !preview}<p class="spacer">往下捲動</p>{/if}
     <twreporter-2026-12-fishercrew-scroll-full-letter config={args.config}
     ></twreporter-2026-12-fishercrew-scroll-full-letter>
-    {#if !preview}
-      <p class="spacer">結束</p>
+    {#if !preview}<p class="spacer">結束</p>{/if}
+    {#if preview !== 'edit'}
       <EmbedCode
         componentName="scroll-full-letter"
         version={components['scroll-full-letter'].version}

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { getCmsPreviewMode } from '../../utils/graphic/graphic-sync.svelte.ts'
   import { generateAssetUrls } from './asset-urls.ts'
   import { publicUrl } from './public-url.ts'
   import type {
@@ -55,13 +54,11 @@
   )
 </script>
 
-{#if getCmsPreviewMode() !== 'story'}
-  <div class="embed-code-container">
-    <TextAreaCopy code={embedCode} label="Embed Code" />
-    <TextAreaCopy code={schemaUrl} label="Schema URL" />
-    <TextAreaCopy code={storybookIFrameUrl} label="Preview iFrame URL" />
-  </div>
-{/if}
+<div class="embed-code-container">
+  <TextAreaCopy code={embedCode} label="Embed Code" />
+  <TextAreaCopy code={schemaUrl} label="Schema URL" />
+  <TextAreaCopy code={storybookIFrameUrl} label="Preview iFrame URL" />
+</div>
 
 <style>
   .embed-code-container {
