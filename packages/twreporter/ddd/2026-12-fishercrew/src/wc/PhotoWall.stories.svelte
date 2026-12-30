@@ -12,21 +12,17 @@
     args: { config: photoWallConfigSchema.parse(defaultConfig) },
     argTypes: { config: { control: 'object' } },
   })
-
-  const editing = new URLSearchParams(location.search).has('edit')
 </script>
 
 <Story name="Default">
   {#snippet template(args)}
     <twreporter-2026-12-fishercrew-photo-wall config={args.config}
     ></twreporter-2026-12-fishercrew-photo-wall>
-    {#if !editing}
-      <EmbedCode
-        componentName="photo-wall"
-        version={components['photo-wall'].version}
-        tagName="twreporter-2026-12-fishercrew-photo-wall"
-        {...args}
-      />
-    {/if}
+    <EmbedCode
+      componentName="photo-wall"
+      version={components['photo-wall'].version}
+      tagName="twreporter-2026-12-fishercrew-photo-wall"
+      {...args}
+    />
   {/snippet}
 </Story>

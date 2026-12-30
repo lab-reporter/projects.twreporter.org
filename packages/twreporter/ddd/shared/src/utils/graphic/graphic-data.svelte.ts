@@ -24,6 +24,9 @@ export function createGraphic<Config, Input = Config>(
   props: () => GraphicDataProps<Input>,
   queryOptions?: GraphicQueryOptions,
 ) {
+  const editorMode =
+    window.parent !== window &&
+    new URLSearchParams(window.location.search).has('edit')
   let config: Config | undefined = $state()
   let sources: GraphicSource[] | undefined = $state()
   let inputError: string | undefined = $state()
@@ -73,7 +76,7 @@ export function createGraphic<Config, Input = Config>(
     ...queryOptions,
     queryKey: [name, configUrl, sourceUrls] as const,
     enabled:
-      !sync.preview &&
+      !editorMode &&
       !sync.connected &&
       Boolean(input.config && (configUrl || Object.keys(sourceUrls).length)),
     queryFn: async ({ signal, queryKey: [, url, urls] }) => {
@@ -95,7 +98,7 @@ export function createGraphic<Config, Input = Config>(
   }))
 
   $effect(() => {
-    if (sync.preview || sync.connected) return
+    if (editorMode || sync.connected) return
     const data = query.data
     const raw = input.config
     try {
@@ -115,7 +118,6 @@ export function createGraphic<Config, Input = Config>(
   })
 
   return {
-    preview: sync.preview,
     get config() {
       return config
     },
@@ -129,14 +131,11 @@ export function createGraphic<Config, Input = Config>(
       return sync.editable
     },
     get loading() {
-      return !sync.connected && (sync.preview || query.isLoading)
+      return query.isLoading || (editorMode && !sync.connected)
     },
     get error() {
       return (
-        inputError ??
-        (!sync.connected && query.isLoadingError
-          ? query.error.message
-          : undefined)
+        inputError ?? (query.isLoadingError ? query.error.message : undefined)
       )
     },
   }

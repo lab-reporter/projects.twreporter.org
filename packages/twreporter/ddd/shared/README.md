@@ -42,7 +42,7 @@ export const configSchema = defineEditor(config, {
 
 The first group opens by default. Each row takes one full-width field or two side-by-side fields. Ungrouped fields appear at the end. Use `editorField` for options that travel with a reusable field, such as CSV column suggestions.
 
-Set `showInCmsStoryView: true` on a top-level group to let editors change its fields on the Story page. The shared `contentGroup` already includes this option. All other settings stay in the Graph editor.
+Set `showInCmsStoryView: true` on a top-level group to show its fields in the Story sidebar. The shared `contentGroup` already includes this option. The Story and Graph previews support the same inline edits.
 
 | Option                                                        | Effect                                                                 |
 | ------------------------------------------------------------- | ---------------------------------------------------------------------- |

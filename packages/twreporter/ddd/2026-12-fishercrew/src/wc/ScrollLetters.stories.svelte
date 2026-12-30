@@ -1,5 +1,4 @@
 <script module lang="ts">
-  import { getCmsPreviewMode } from '@lab-reporter/ddd-shared/utils/graphic/graphic-sync.svelte.ts'
   import EmbedCode from '@lab-reporter/ddd-shared/components/editor/EmbedCode.svelte'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { components } from '../../components.config.ts'
@@ -14,7 +13,7 @@
     argTypes: { config: { control: 'object' } },
   })
 
-  const preview = getCmsPreviewMode()
+  const editing = new URLSearchParams(location.search).has('edit')
   const paragraph =
     '透過辯護律師、通譯，和記者學到的一點緬文，我們和金星號的 9 位緬甸船工展開書信往返，問題越問越多、他們也越答越細、字越寫越小。'
 </script>
@@ -29,7 +28,7 @@
       <article class="sample">
         <twreporter-2026-12-fishercrew-scroll-letters config={args.config}
         ></twreporter-2026-12-fishercrew-scroll-letters>
-        {#if !preview}
+        {#if !editing}
           {#each stepIds as id, i (i)}
             {#if i > 0}<div class="ddd-anchor" data-step={id}></div>{/if}
             {#each { length: 4 }, p (p)}

@@ -1,4 +1,5 @@
 import { onMount } from 'svelte'
+import { SvelteMap } from 'svelte/reactivity'
 import { z, type ZodType } from 'zod'
 import { configJsonSchema } from './config-schema.ts'
 import { listenForMessages } from '../browser/post-message.ts'
@@ -7,14 +8,12 @@ export const GraphicSyncMessage = {
   Set: 'graphic:set',
   Ready: 'graphic:ready',
   Update: 'graphic:update',
+  Embed: 'graphic:embed',
 } as const
 
-export function getCmsPreviewMode() {
-  if (window.parent === window) return
-  const query = new URLSearchParams(window.location.search)
-  if (query.has('edit')) return 'edit'
-  if (query.has('cmsPreview')) return 'story'
-}
+// The Storybook template and its graphic live in separate Svelte roots.
+export const cmsPreview = $state({ connected: false })
+export const embedCodes = new SvelteMap<symbol, string>()
 
 const sourcesSchema = z.array(z.object({ id: z.string(), data: z.string() }))
 export type GraphicSources = z.infer<typeof sourcesSchema>
@@ -35,7 +34,7 @@ export function syncGraphic<Config>(
     type: z.literal(GraphicSyncMessage.Set),
     state: z.object({ config: configSchema, sources: sourcesSchema }),
   })
-  const mode = getCmsPreviewMode()
+  let editable = $state(false)
   let editorOrigin: string | undefined = $state()
   // Wire values suppress echoes; local values account for codec normalization,
   // such as CSV line endings changing during parsing and serialization.
@@ -64,6 +63,7 @@ export function syncGraphic<Config>(
             lastLocal.config = JSON.stringify(values.config.get())
           }
           editorOrigin = event.origin
+          editable = new URLSearchParams(window.location.search).has('edit')
         } catch (error) {
           console.error(error)
         }
@@ -77,12 +77,27 @@ export function syncGraphic<Config>(
       },
       '*',
     )
-    return unsubscribe
+    return () => {
+      unsubscribe()
+      cmsPreview.connected = false
+    }
+  })
+
+  $effect(() => {
+    if (!editable || !editorOrigin) return
+    cmsPreview.connected = true
+    window.parent.postMessage(
+      {
+        type: GraphicSyncMessage.Embed,
+        code: [...embedCodes.values()].join('\n'),
+      },
+      editorOrigin,
+    )
   })
 
   for (const field of ['config', 'sources'] as const) {
     $effect(() => {
-      if (mode !== 'edit' || editorOrigin === undefined) return
+      if (!editable || editorOrigin === undefined) return
       const value = $state.snapshot(values[field].get())
       if (value === undefined) return
       const json = JSON.stringify(value)
@@ -97,12 +112,11 @@ export function syncGraphic<Config>(
   }
 
   return {
-    preview: mode !== undefined,
     get connected() {
       return editorOrigin !== undefined
     },
     get editable() {
-      return mode === 'edit' && editorOrigin !== undefined
+      return editable
     },
   }
 }

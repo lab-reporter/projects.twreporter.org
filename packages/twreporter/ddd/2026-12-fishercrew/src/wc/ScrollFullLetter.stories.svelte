@@ -1,5 +1,4 @@
 <script module lang="ts">
-  import { getCmsPreviewMode } from '@lab-reporter/ddd-shared/utils/graphic/graphic-sync.svelte.ts'
   import EmbedCode from '@lab-reporter/ddd-shared/components/editor/EmbedCode.svelte'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { components } from '../../components.config.ts'
@@ -14,23 +13,21 @@
     argTypes: { config: { control: 'object' } },
   })
 
-  const preview = getCmsPreviewMode()
+  const editing = new URLSearchParams(location.search).has('edit')
 </script>
 
 <Story name="Default">
   {#snippet template(args)}
-    {#if !preview}<p class="spacer">往下捲動</p>{/if}
+    {#if !editing}<p class="spacer">往下捲動</p>{/if}
     <twreporter-2026-12-fishercrew-scroll-full-letter config={args.config}
     ></twreporter-2026-12-fishercrew-scroll-full-letter>
-    {#if !preview}<p class="spacer">結束</p>{/if}
-    {#if preview !== 'edit'}
-      <EmbedCode
-        componentName="scroll-full-letter"
-        version={components['scroll-full-letter'].version}
-        tagName="twreporter-2026-12-fishercrew-scroll-full-letter"
-        {...args}
-      />
-    {/if}
+    {#if !editing}<p class="spacer">結束</p>{/if}
+    <EmbedCode
+      componentName="scroll-full-letter"
+      version={components['scroll-full-letter'].version}
+      tagName="twreporter-2026-12-fishercrew-scroll-full-letter"
+      {...args}
+    />
   {/snippet}
 </Story>
 
