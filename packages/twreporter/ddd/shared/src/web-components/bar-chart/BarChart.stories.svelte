@@ -1,6 +1,7 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import type { ComponentProps } from 'svelte'
+  import { components } from '../../../components.config.ts'
   import EmbedCode from '../../components/editor/EmbedCode.svelte'
   import BarChartElement from './BarChart.wc.svelte'
   import {
@@ -28,6 +29,7 @@
   <BarChartElement {...args} />
   <EmbedCode
     componentName="bar-chart"
+    version={components['bar-chart'].version}
     tagName="twreporter-bar-chart"
     {...args}
   />
