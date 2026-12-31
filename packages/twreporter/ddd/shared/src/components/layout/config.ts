@@ -4,6 +4,7 @@ import { defineEditor, editorField } from '../../utils/graphic/config-schema.ts'
 
 export const contentGroup = {
   title: '標題與註解',
+  showInCmsStoryView: true,
   rows: ['title', 'subtitle', 'footnotes'],
 } as const
 

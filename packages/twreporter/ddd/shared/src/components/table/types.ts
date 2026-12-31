@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { defineEditor } from '../../utils/graphic/config-schema.ts'
-import { shellConfigFields } from '../layout/config.ts'
+import { contentGroup, shellConfigFields } from '../layout/config.ts'
 
 export const columnAlignmentSchema = z.enum(['left', 'right', 'center'])
 
@@ -55,7 +55,7 @@ const config = z.object({
 export const tableConfigSchema = defineEditor(config, {
   fields: { columns: { titleKey: 'label' } },
   groups: [
-    { title: '標題與註解', rows: ['title', 'label', 'footnotes'] },
+    { ...contentGroup, rows: ['title', 'label', 'footnotes'] },
     { title: '表格欄位', rows: ['columns'] },
     {
       title: '版面與配色',

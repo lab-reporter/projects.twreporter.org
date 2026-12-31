@@ -291,7 +291,7 @@ export function chartGroups<Key extends string>(
   return [
     content(),
     data<Key>(options.data),
-    style<Key>(options.style.title, options.style.rows),
+    options.style,
     ...(options.labels ? [labels<Key>(options.labels)] : []),
     options.legend ?? legend(),
     axes<Key>(options.axes),

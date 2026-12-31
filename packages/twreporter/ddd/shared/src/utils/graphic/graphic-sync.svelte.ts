@@ -1,4 +1,5 @@
 import { onMount } from 'svelte'
+import { SvelteMap } from 'svelte/reactivity'
 import { z, type ZodType } from 'zod'
 import { configJsonSchema } from './config-schema.ts'
 import { listenForMessages } from '../browser/post-message.ts'
@@ -7,7 +8,12 @@ export const GraphicSyncMessage = {
   Set: 'graphic:set',
   Ready: 'graphic:ready',
   Update: 'graphic:update',
+  Embed: 'graphic:embed',
 } as const
+
+// The Storybook template and its graphic live in separate Svelte roots.
+export const cmsPreview = $state({ connected: false })
+export const embedCodes = new SvelteMap<symbol, string>()
 
 const sourcesSchema = z.array(z.object({ id: z.string(), data: z.string() }))
 export type GraphicSources = z.infer<typeof sourcesSchema>
@@ -71,7 +77,22 @@ export function syncGraphic<Config>(
       },
       '*',
     )
-    return unsubscribe
+    return () => {
+      unsubscribe()
+      cmsPreview.connected = false
+    }
+  })
+
+  $effect(() => {
+    if (!editable || !editorOrigin) return
+    cmsPreview.connected = true
+    window.parent.postMessage(
+      {
+        type: GraphicSyncMessage.Embed,
+        code: [...embedCodes.values()].join('\n'),
+      },
+      editorOrigin,
+    )
   })
 
   for (const field of ['config', 'sources'] as const) {
