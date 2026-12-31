@@ -181,46 +181,6 @@ importers:
       cesium:
         specifier: ~1.140.0
         version: 1.140.0
-      vite-plugin-static-copy:
-        specifier: ^3.1.4
-        version: 3.4.0(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15))
-    devDependencies:
-      '@sveltejs/vite-plugin-svelte':
-        specifier: ^6.2.1
-        version: 6.2.4(svelte@5.56.10)(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15))
-      '@tsconfig/svelte':
-        specifier: ^5.0.5
-        version: 5.0.9
-      '@types/node':
-        specifier: ^24.6.0
-        version: 24.12.2
-      svelte:
-        specifier: ^5.39.6
-        version: 5.56.10
-      svelte-check:
-        specifier: ^4.3.2
-        version: 4.8.0(picomatch@4.0.7)(svelte@5.56.10)(typescript@5.9.3)
-      typescript:
-        specifier: ~5.9.3
-        version: 5.9.3
-      vite:
-        specifier: ^7.1.7
-        version: 7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15)
-
-  2025-3d-terrain-demo-design:
-    dependencies:
-      '@reuters-graphics/graphics-components':
-        specifier: ^3.6.0
-        version: 3.10.1(@sveltejs/vite-plugin-svelte@6.2.4(svelte@5.56.10)(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15)))(@types/node@24.12.2)(lightningcss@1.33.0)(svelte@5.56.10)(tsx@4.23.15)(typescript@5.9.3)(vite@7.3.8(@types/node@24.12.2)(lightningcss@1.33.0)(tsx@4.23.15))
-      '@tanstack/svelte-query':
-        specifier: ^6.0.3
-        version: 6.4.10(svelte@5.56.10)
-      archieml:
-        specifier: ^0.5.0
-        version: 0.5.0
-      cesium:
-        specifier: ~1.140.0
-        version: 1.140.0
       dompurify:
         specifier: ^3.4.11
         version: 3.5.1

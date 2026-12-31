@@ -33,6 +33,9 @@ export default defineConfig(({ mode }) => {
     define: {
       CESIUM_BASE_URL: JSON.stringify(env.VITE_CESIUM_BASE_URL),
     },
+    server: {
+      port: process.env.PORT ? Number(process.env.PORT) : 5173,
+    },
     base: appBase,
     build: {
       rollupOptions: {
