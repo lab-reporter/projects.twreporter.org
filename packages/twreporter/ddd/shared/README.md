@@ -59,6 +59,24 @@ Set `showInCmsStoryView: true` on a top-level group to show its fields in the St
 
 Conditions use the sibling's default when its value is missing. Hiding a field keeps its saved value. Configure each nested object with its own `defineEditor` call to preserve declaration order after a database round trip.
 
+### Upload media or paste a URL
+
+Use `imageUrlSchema` for image URLs. For an existing string field, set `asset` to `'image'`, `'video'` or `'audio'`. For a list, set it on the item schema.
+
+```ts
+import { imageUrlSchema } from '@lab-reporter/ddd-shared/utils/graphic/config-schema.ts'
+
+const clip = defineEditor(
+  z.object({
+    src: z.url().meta({ title: '影片 URL' }),
+    poster: imageUrlSchema.optional().meta({ title: '封面 URL' }),
+  }),
+  { fields: { src: { asset: 'video' } } },
+)
+```
+
+The CMS previews the media and saves its URL as a string. Publishing copies referenced uploads to the graph’s assets directory and replaces their draft URLs in the published config. External URLs stay unchanged.
+
 ### Suggest CSV values in list items
 
 `column: true` suggests CSV headers. Use `csvHints` on a list to suggest values from the selected column. For example, the jitter chart uses separate columns for colors and point styles.

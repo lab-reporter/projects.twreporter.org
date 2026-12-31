@@ -81,6 +81,8 @@ type FieldOptions<
   placeholder?: string
   layout?: 'two-column' | 'single-column' | 'no-title'
   column?: ForString<Value, boolean>
+  /** Show a preview and uploader alongside the editable URL. */
+  asset?: ForString<Value, 'image' | 'video' | 'audio'>
   /** Map list item fields to CSV column bindings on the root config. */
   csvHints?: NonNullable<Value> extends readonly (infer Item extends object)[]
     ? Partial<Record<StringKeys<Item>, CsvHint<StringKeys<z.output<Root>>>>>
@@ -111,6 +113,8 @@ export function editorField<Schema extends z.ZodType>(
 ) {
   return schema.meta(fieldMetadata(options))
 }
+
+export const imageUrlSchema = editorField(z.url(), { asset: 'image' })
 
 function fieldMetadata<Value, Siblings, Root extends z.ZodObject>({
   showWhen,

@@ -1,5 +1,6 @@
 import {
   defineEditor,
+  imageUrlSchema,
   type OptionsFrom,
 } from '@lab-reporter/ddd-shared/utils/graphic/config-schema.ts'
 import { z } from 'zod'
@@ -13,16 +14,21 @@ const letterSchema = defineEditor(
       .url()
       .or(z.string().regex(/^\.\/assets\/[\w-]+\.(png|webp)$/))
       .meta({ title: '圖片 URL' }),
-    translation: z.url().optional().meta({
+    translation: imageUrlSchema.optional().meta({
       title: '放大鏡翻譯圖片 URL',
       description: '尺寸須與原圖相同',
     }),
   }),
-  { fields: { translation: { placeholder: '沿用原圖' } } },
+  {
+    fields: {
+      src: { asset: 'image' },
+      translation: { placeholder: '沿用原圖' },
+    },
+  },
 )
 
 const assets = z.object({
-  background: z.url().meta({ title: '桌機背景紋理 URL' }),
+  background: imageUrlSchema.meta({ title: '桌機背景紋理 URL' }),
   letters: z.array(letterSchema).meta({ title: '信件' }),
 })
 
