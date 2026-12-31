@@ -75,7 +75,7 @@ const clip = defineEditor(
 )
 ```
 
-The CMS previews the media and saves its URL as a string. Publishing copies referenced uploads to the graph’s assets directory and replaces their draft URLs in the published config. External URLs stay unchanged.
+Uploads are public immediately, even if you discard the edit. The CMS adds a content hash to the filename so a replacement gets a new URL. Publishing keeps both uploaded and custom URLs unchanged.
 
 ### Suggest CSV values in list items
 
