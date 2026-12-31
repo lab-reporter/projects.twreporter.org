@@ -31,11 +31,13 @@ export const components = {
   'bar-chart': {
     entry: 'src/web-components/bar-chart/index.ts',
     outputDirectory: 'components/bar-chart',
+    version: 1,
     configSchema: barChartConfigSchema,
   },
   table: {
     entry: 'src/web-components/table/index.ts',
     outputDirectory: 'components/table',
+    version: 1,
     configSchema: tableConfigSchema,
   },
   'full-screen-wrapper': {

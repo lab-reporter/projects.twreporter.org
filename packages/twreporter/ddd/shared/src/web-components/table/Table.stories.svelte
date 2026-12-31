@@ -2,6 +2,7 @@
   import EmbedCode from '../../components/editor/EmbedCode.svelte'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import Papa from 'papaparse'
+  import { components } from '../../../components.config.ts'
   import TableElement from './Table.wc.svelte'
 
   const { Story } = defineMeta({
@@ -90,6 +91,11 @@
 <Story name="Default">
   {#snippet template(args)}
     <TableElement {...args} />
-    <EmbedCode componentName="table" tagName="twreporter-table" {...args} />
+    <EmbedCode
+      componentName="table"
+      version={components.table.version}
+      tagName="twreporter-table"
+      {...args}
+    />
   {/snippet}
 </Story>
