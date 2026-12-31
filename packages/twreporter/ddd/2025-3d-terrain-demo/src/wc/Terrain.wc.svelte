@@ -5,8 +5,13 @@
   import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query'
   import Cesium from '../Cesium.svelte'
   import CesiumEdit from '../CesiumEdit.svelte'
+  import CesiumDesign from '../CesiumDesign.svelte'
 
-  let { docId, edit = false }: { docId?: string; edit?: boolean } = $props()
+  let {
+    docId,
+    edit = false,
+    design = false,
+  }: { docId?: string; edit?: boolean; design?: boolean } = $props()
 
   const queryClient = new QueryClient()
   const containerId = `cesium-container-${crypto.randomUUID()}`
@@ -37,7 +42,9 @@
 <link rel="stylesheet" href={cesiumWidgetsCss} crossorigin="anonymous" />
 
 <QueryClientProvider client={queryClient}>
-  {#if edit}
+  {#if design}
+    <CesiumDesign {containerId} {docId} />
+  {:else if edit}
     <CesiumEdit {containerId} {docId} />
   {:else}
     <Cesium {containerId} {docId} />
