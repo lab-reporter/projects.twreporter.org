@@ -1,6 +1,7 @@
 <script lang="ts">
   import * as Cesium from 'cesium'
   import { rectangles, useCesium } from './lib/runes/cesium.svelte'
+  import { parseCamera } from './lib/content'
 
   let { containerId, docId }: { containerId: string; docId?: string } =
     $props()
@@ -39,6 +40,26 @@
     position && perspective ? `${position}|${perspective}` : ''
   )
   let copied: boolean = $state(false)
+  let pasteInput: string = $state('')
+  let pasteError: string = $state('')
+
+  function applyPastedCamera() {
+    if (!viewer || !pasteInput.trim()) return
+    try {
+      const { position: pos, orientation } = parseCamera(pasteInput.trim())
+      viewer.camera.setView({
+        destination: Cesium.Cartesian3.fromArray([pos.x, pos.y, pos.z]),
+        orientation: {
+          heading: orientation.heading,
+          pitch: orientation.pitch,
+          roll: orientation.roll,
+        },
+      })
+      pasteError = ''
+    } catch {
+      pasteError = '參數格式錯誤，請確認格式為 (x, y, z)|heading;pitch;roll'
+    }
+  }
 </script>
 
 <div bind:this={mapElement} id={containerId} class="map"></div>
@@ -93,6 +114,17 @@
       <span>已複製成功</span>
     {/if}
   </div>
+  <h1>套用鏡頭參數</h1>
+  <textarea
+    bind:value={pasteInput}
+    placeholder="貼上鏡頭參數，例如：(x, y, z)|heading;pitch;roll"
+  ></textarea>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button onclick={applyPastedCamera}>套用</button>
+    {#if pasteError}
+      <span class="error">{pasteError}</span>
+    {/if}
+  </div>
 </div>
 
 <style>
@@ -145,6 +177,11 @@
     border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 2px;
     padding: 4px 8px;
+  }
+
+  .error {
+    color: #ff6b6b !important;
+    font-size: 0.6rem;
   }
 
   .camera-control {

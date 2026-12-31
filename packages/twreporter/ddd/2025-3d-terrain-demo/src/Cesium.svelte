@@ -20,18 +20,25 @@
   const cardState = new CardState({
     getViewer: () => viewer,
     getContent: () => content,
+    getVisible: () => cesium.visible,
   })
 
   // Inspect content from ArchieML in development
   $inspect(content)
+
+  // 開發模式除錯掛鉤（production build 會被 tree-shake 掉）
+  if (import.meta.env.DEV) {
+    ;(window as unknown as Record<string, unknown>).__cardState = cardState
+  }
 </script>
 
 {#if cardState.hasCards}
   <ScrollerBase
     top={0}
-    threshold={0.33}
+    threshold={0.4}
     bottom={1}
     bind:index={cardState.activeIndex}
+    bind:offset={cardState.scrollOffset}
     query="div.step"
   >
     {#snippet backgroundSnippet()}
@@ -46,7 +53,12 @@
     {#snippet foregroundSnippet()}
       {#each cardState.cards as card}
         <div class="step">
-          <CardContent {card} />
+          <CardContent
+            {card}
+            cardStyle={content?.cardStyle}
+            waterIndex={cardState.waterLevelIndex}
+            onWaterChange={(i) => (cardState.waterLevelIndex = i)}
+          />
         </div>
       {/each}
     {/snippet}
