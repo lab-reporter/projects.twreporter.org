@@ -59,7 +59,7 @@ Set `showInCmsStoryView: true` on a top-level group to show its fields in the St
 
 Conditions use the sibling's default when its value is missing. Hiding a field keeps its saved value. Configure each nested object with its own `defineEditor` call to preserve declaration order after a database round trip.
 
-### Upload media or paste a URL
+### Define media URL fields
 
 Use `imageUrlSchema` for image URLs. For an existing string field, set `asset` to `'image'`, `'video'` or `'audio'`. For a list, set it on the item schema.
 
@@ -74,8 +74,6 @@ const clip = defineEditor(
   { fields: { src: { asset: 'video' } } },
 )
 ```
-
-Uploads are public immediately, even if you discard the edit. The CMS adds a content hash to the filename so a replacement gets a new URL. Publishing keeps both uploaded and custom URLs unchanged.
 
 ### Suggest CSV values in list items
 
